@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "appTitle": "Rasikh",
+  "tabToday": "Today",
+  "tabProgress": "Progress",
+  "tabPlan": "Plan",
+  "tabMore": "More",
+  "placeholderToday": "Today's tasks will appear here.",
+  "placeholderProgress": "The memorization map and stats will appear here.",
+  "placeholderPlan": "The plan summary and editor will appear here.",
+  "placeholderMore": "History, settings and export will appear here.",
+  "infoButtonTooltip": "Explain"
+}

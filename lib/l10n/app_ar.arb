@@ -1,0 +1,43 @@
+{
+  "@@locale": "ar",
+  "appTitle": "راسخ",
+  "@appTitle": {
+    "description": "App name."
+  },
+  "tabToday": "اليوم",
+  "@tabToday": {
+    "description": "Bottom navigation tab: today's tasks."
+  },
+  "tabProgress": "التقدّم",
+  "@tabProgress": {
+    "description": "Bottom navigation tab: memorization map and stats."
+  },
+  "tabPlan": "الخطة",
+  "@tabPlan": {
+    "description": "Bottom navigation tab: the active plan."
+  },
+  "tabMore": "المزيد",
+  "@tabMore": {
+    "description": "Bottom navigation tab: history, settings, export, about."
+  },
+  "placeholderToday": "مهام اليوم ستظهر هنا.",
+  "@placeholderToday": {
+    "description": "Temporary text on the Today tab until it is built."
+  },
+  "placeholderProgress": "خريطة الحفظ والإحصاءات ستظهر هنا.",
+  "@placeholderProgress": {
+    "description": "Temporary text on the Progress tab until it is built."
+  },
+  "placeholderPlan": "ملخّص الخطة ومحرّرها سيظهران هنا.",
+  "@placeholderPlan": {
+    "description": "Temporary text on the Plan tab until it is built."
+  },
+  "placeholderMore": "السجلّ والإعدادات والتصدير ستظهر هنا.",
+  "@placeholderMore": {
+    "description": "Temporary text on the More tab until it is built."
+  },
+  "infoButtonTooltip": "شرح",
+  "@infoButtonTooltip": {
+    "description": "Tooltip of the (i) button that shows or hides a section explanation."
+  }
+}
