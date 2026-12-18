@@ -21,5 +21,20 @@
   "dayMonth": "{day} {month}",
   "twoDates": "{first}, {second}",
   "weekdayDate": "{weekday}, {date}",
-  "listSeparator": ", "
+  "listSeparator": ", ",
+  "stepperIncrease": "Increase",
+  "stepperDecrease": "Decrease",
+  "rangeByAyahs": "By ayahs",
+  "rangeByPages": "By pages",
+  "rangeSurah": "Surah",
+  "rangeFromAyah": "From ayah",
+  "rangeToAyah": "To ayah",
+  "rangeFromPage": "From page",
+  "rangeToPage": "To page",
+  "rangeAsSuggested": "As suggested",
+  "rangeHalf": "Half",
+  "rangeMore": "A bit more",
+  "surahSearchHint": "Search by surah name or number",
+  "save": "Save",
+  "cancel": "Cancel"
 }

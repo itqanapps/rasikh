@@ -226,6 +226,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'، '**
   String get listSeparator;
+
+  /// Accessibility label of the + button of a number stepper.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة'**
+  String get stepperIncrease;
+
+  /// Accessibility label of the − button of a number stepper.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنقاص'**
+  String get stepperDecrease;
+
+  /// Range picker mode: a surah and ayah numbers.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالآيات'**
+  String get rangeByAyahs;
+
+  /// Range picker mode: mushaf pages.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالصفحات'**
+  String get rangeByPages;
+
+  /// Label of the surah selector in the range picker.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة'**
+  String get rangeSurah;
+
+  /// Range picker: first ayah.
+  ///
+  /// In ar, this message translates to:
+  /// **'من آية'**
+  String get rangeFromAyah;
+
+  /// Range picker: last ayah.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى آية'**
+  String get rangeToAyah;
+
+  /// Range picker: first page.
+  ///
+  /// In ar, this message translates to:
+  /// **'من صفحة'**
+  String get rangeFromPage;
+
+  /// Range picker: last page.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى صفحة'**
+  String get rangeToPage;
+
+  /// Quick choice: reset to the suggested range.
+  ///
+  /// In ar, this message translates to:
+  /// **'كما اقتُرح'**
+  String get rangeAsSuggested;
+
+  /// Quick choice: half of the suggested range.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصفه'**
+  String get rangeHalf;
+
+  /// Quick choice: a bit more than the suggestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر قليلًا'**
+  String get rangeMore;
+
+  /// Hint of the search field in the surah list.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم السورة أو رقمها'**
+  String get surahSearchHint;
+
+  /// Generic save button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// Generic cancel button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate

@@ -27,6 +27,13 @@ ThemeData buildTheme(Brightness brightness, {required bool arabic}) {
       );
   final base = ThemeData(brightness: brightness, colorScheme: scheme);
   final textTheme = buildTextTheme(base.textTheme, arabic: arabic);
+  final buttonShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(AppRadii.button),
+  );
+  final buttonText = textTheme.labelLarge!.copyWith(
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+  );
 
   return base.copyWith(
     scaffoldBackgroundColor: c.background,
@@ -46,6 +53,38 @@ ThemeData buildTheme(Brightness brightness, {required bool arabic}) {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadii.card),
         side: BorderSide(color: c.line),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 44),
+        shape: buttonShape,
+        textStyle: buttonText,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 44),
+        shape: buttonShape,
+        textStyle: buttonText.copyWith(fontWeight: FontWeight.w500),
+        backgroundColor: c.surface,
+        foregroundColor: c.ink,
+        side: BorderSide(color: c.line),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(44, 44),
+        shape: buttonShape,
+        textStyle: buttonText.copyWith(fontWeight: FontWeight.w500),
+        foregroundColor: c.muted,
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(

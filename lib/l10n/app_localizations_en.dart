@@ -129,4 +129,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listSeparator => ', ';
+
+  @override
+  String get stepperIncrease => 'Increase';
+
+  @override
+  String get stepperDecrease => 'Decrease';
+
+  @override
+  String get rangeByAyahs => 'By ayahs';
+
+  @override
+  String get rangeByPages => 'By pages';
+
+  @override
+  String get rangeSurah => 'Surah';
+
+  @override
+  String get rangeFromAyah => 'From ayah';
+
+  @override
+  String get rangeToAyah => 'To ayah';
+
+  @override
+  String get rangeFromPage => 'From page';
+
+  @override
+  String get rangeToPage => 'To page';
+
+  @override
+  String get rangeAsSuggested => 'As suggested';
+
+  @override
+  String get rangeHalf => 'Half';
+
+  @override
+  String get rangeMore => 'A bit more';
+
+  @override
+  String get surahSearchHint => 'Search by surah name or number';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
 }

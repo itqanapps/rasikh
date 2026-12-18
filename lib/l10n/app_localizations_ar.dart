@@ -136,4 +136,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listSeparator => '، ';
+
+  @override
+  String get stepperIncrease => 'زيادة';
+
+  @override
+  String get stepperDecrease => 'إنقاص';
+
+  @override
+  String get rangeByAyahs => 'بالآيات';
+
+  @override
+  String get rangeByPages => 'بالصفحات';
+
+  @override
+  String get rangeSurah => 'السورة';
+
+  @override
+  String get rangeFromAyah => 'من آية';
+
+  @override
+  String get rangeToAyah => 'إلى آية';
+
+  @override
+  String get rangeFromPage => 'من صفحة';
+
+  @override
+  String get rangeToPage => 'إلى صفحة';
+
+  @override
+  String get rangeAsSuggested => 'كما اقتُرح';
+
+  @override
+  String get rangeHalf => 'نصفه';
+
+  @override
+  String get rangeMore => 'أكثر قليلًا';
+
+  @override
+  String get surahSearchHint => 'ابحث باسم السورة أو رقمها';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
 }

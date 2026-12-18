@@ -167,5 +167,65 @@
   "listSeparator": "، ",
   "@listSeparator": {
     "description": "Separator between items of a list, with its trailing space."
+  },
+  "stepperIncrease": "زيادة",
+  "@stepperIncrease": {
+    "description": "Accessibility label of the + button of a number stepper."
+  },
+  "stepperDecrease": "إنقاص",
+  "@stepperDecrease": {
+    "description": "Accessibility label of the − button of a number stepper."
+  },
+  "rangeByAyahs": "بالآيات",
+  "@rangeByAyahs": {
+    "description": "Range picker mode: a surah and ayah numbers."
+  },
+  "rangeByPages": "بالصفحات",
+  "@rangeByPages": {
+    "description": "Range picker mode: mushaf pages."
+  },
+  "rangeSurah": "السورة",
+  "@rangeSurah": {
+    "description": "Label of the surah selector in the range picker."
+  },
+  "rangeFromAyah": "من آية",
+  "@rangeFromAyah": {
+    "description": "Range picker: first ayah."
+  },
+  "rangeToAyah": "إلى آية",
+  "@rangeToAyah": {
+    "description": "Range picker: last ayah."
+  },
+  "rangeFromPage": "من صفحة",
+  "@rangeFromPage": {
+    "description": "Range picker: first page."
+  },
+  "rangeToPage": "إلى صفحة",
+  "@rangeToPage": {
+    "description": "Range picker: last page."
+  },
+  "rangeAsSuggested": "كما اقتُرح",
+  "@rangeAsSuggested": {
+    "description": "Quick choice: reset to the suggested range."
+  },
+  "rangeHalf": "نصفه",
+  "@rangeHalf": {
+    "description": "Quick choice: half of the suggested range."
+  },
+  "rangeMore": "أكثر قليلًا",
+  "@rangeMore": {
+    "description": "Quick choice: a bit more than the suggestion."
+  },
+  "surahSearchHint": "ابحث باسم السورة أو رقمها",
+  "@surahSearchHint": {
+    "description": "Hint of the search field in the surah list."
+  },
+  "save": "حفظ",
+  "@save": {
+    "description": "Generic save button."
+  },
+  "cancel": "إلغاء",
+  "@cancel": {
+    "description": "Generic cancel button."
   }
 }
