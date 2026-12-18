@@ -20,10 +20,6 @@
   "@tabMore": {
     "description": "Bottom navigation tab: history, settings, export, about."
   },
-  "placeholderToday": "مهام اليوم ستظهر هنا.",
-  "@placeholderToday": {
-    "description": "Temporary text on the Today tab until it is built."
-  },
   "placeholderProgress": "خريطة الحفظ والإحصاءات ستظهر هنا.",
   "@placeholderProgress": {
     "description": "Temporary text on the Progress tab until it is built."
@@ -227,5 +223,697 @@
   "cancel": "إلغاء",
   "@cancel": {
     "description": "Generic cancel button."
+  },
+  "trackNew": "حفظ جديد",
+  "@trackNew": {
+    "description": "Task label: new memorization track."
+  },
+  "trackNear": "مراجعة قريبة",
+  "@trackNear": {
+    "description": "Task label: near revision track (recently memorized)."
+  },
+  "trackFar": "مراجعة بعيدة",
+  "@trackFar": {
+    "description": "Task label: far revision track (rotation over older material)."
+  },
+  "trackNameNew": "الحفظ الجديد",
+  "@trackNameNew": {
+    "description": "The new memorization track inside a sentence."
+  },
+  "trackNameNear": "المراجعة القريبة",
+  "@trackNameNear": {
+    "description": "The near revision track inside a sentence."
+  },
+  "trackNameFar": "المراجعة البعيدة",
+  "@trackNameFar": {
+    "description": "The far revision track inside a sentence."
+  },
+  "eventImported": "محفوظ سابقًا",
+  "@eventImported": {
+    "description": "History row label: material imported as already memorized."
+  },
+  "eventUnmarked": "أُزيل من المحفوظ",
+  "@eventUnmarked": {
+    "description": "History row label: material marked as not memorized."
+  },
+  "eventSkipped": "ليس اليوم: {track}",
+  "@eventSkipped": {
+    "description": "History row label: a track put off for the day.",
+    "placeholders": {
+      "track": {
+        "type": "String"
+      }
+    }
+  },
+  "todayOptions": "خيارات اليوم",
+  "@todayOptions": {
+    "description": "Tooltip of the Today overflow menu button."
+  },
+  "menuRestFull": "راحة كاملة اليوم",
+  "@menuRestFull": {
+    "description": "Overflow menu: make today a full rest day."
+  },
+  "menuRestFullHint": "لا حفظ ولا مراجعة",
+  "@menuRestFullHint": {
+    "description": "Subtitle of the full rest menu item."
+  },
+  "menuRestNoNew": "بلا حفظ جديد اليوم",
+  "@menuRestNoNew": {
+    "description": "Overflow menu: pause new memorization today only."
+  },
+  "menuRestNoNewHint": "المراجعة مستمرة",
+  "@menuRestNoNewHint": {
+    "description": "Subtitle of the no-new-memorization menu item."
+  },
+  "menuRestUndo": "إلغاء الراحة",
+  "@menuRestUndo": {
+    "description": "Overflow menu: undo the rest set for today."
+  },
+  "menuLog": "تسجيل حفظ أو مراجعة يدويًا",
+  "@menuLog": {
+    "description": "Overflow menu: record progress by hand."
+  },
+  "todayWird": "ورد اليوم",
+  "@todayWird": {
+    "description": "Header above today's tasks."
+  },
+  "todayRemaining": "متبقٍ {left} من {total}",
+  "@todayRemaining": {
+    "description": "How many of today's tasks are left. Numbers are formatted.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAllDoneShort": "تمّ الكل",
+  "@todayAllDoneShort": {
+    "description": "Shown next to the header when every task is done."
+  },
+  "todayAllDone": "اكتمل ورد اليوم. بارك الله فيك.",
+  "@todayAllDone": {
+    "description": "Quiet confirmation when all tasks are done."
+  },
+  "todayNothingPlanned": "لا مهام مقترحة اليوم.",
+  "@todayNothingPlanned": {
+    "description": "Today has no tasks (plan exists)."
+  },
+  "todayNothingPlannedHint": "حدّد ما تحفظه من «التقدّم»، أو فعّل الحفظ الجديد من «الخطة».",
+  "@todayNothingPlannedHint": {
+    "description": "Hint under the nothing-planned message."
+  },
+  "todayNoPlan": "لا خطة بعد",
+  "@todayNoPlan": {
+    "description": "Title when there is no plan."
+  },
+  "todayNoPlanBody": "أنشئ خطة بسيطة في دقيقة، ويمكنك تعديلها متى شئت.",
+  "@todayNoPlanBody": {
+    "description": "Body when there is no plan."
+  },
+  "todaySetUpPlan": "إعداد الخطة",
+  "@todaySetUpPlan": {
+    "description": "Button that opens the first-run setup."
+  },
+  "restDayTitle": "يوم راحة",
+  "@restDayTitle": {
+    "description": "Rest day state title and day strip label."
+  },
+  "restDayBody": "لا مهام اليوم. الخطة تنتظرك، ونكمل حين تعود.",
+  "@restDayBody": {
+    "description": "Body of the rest day state."
+  },
+  "restNoNewBanner": "اليوم بلا حفظ جديد، والمراجعة مستمرة.",
+  "@restNoNewBanner": {
+    "description": "Banner when only new memorization is paused today."
+  },
+  "undo": "تراجع",
+  "@undo": {
+    "description": "Generic undo button."
+  },
+  "taskDone": "تم",
+  "@taskDone": {
+    "description": "Task action: done as suggested."
+  },
+  "taskAdjust": "تعديل",
+  "@taskAdjust": {
+    "description": "Task action: record a different range."
+  },
+  "taskNotToday": "ليس اليوم",
+  "@taskNotToday": {
+    "description": "Task action: put the task off."
+  },
+  "taskWhyNew": "مقترح",
+  "@taskWhyNew": {
+    "description": "Why a new memorization task is shown."
+  },
+  "taskWhyFar": "اليوم {day} من {length}",
+  "@taskWhyFar": {
+    "description": "Far revision: day of the rotation cycle. Numbers are formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "taskWhyFarCycle": "الدورة {cycle}",
+  "@taskWhyFarCycle": {
+    "description": "Far revision when the cycle length is unknown.",
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "selectorMemDays": "{count, plural, =1{آخر يوم حفظ} =2{آخر يومَي حفظ} few{آخر {n} أيام حفظ} other{آخر {n} يوم حفظ}}",
+  "@selectorMemDays": {
+    "description": "Near rule material: the last N days the user memorized on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "selectorCalDays": "{count, plural, =1{آخر يوم} =2{آخر يومين} few{آخر {n} أيام} other{آخر {n} يومًا}}",
+  "@selectorCalDays": {
+    "description": "Near rule material: the last N calendar days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "selectorLastPages": "{count, plural, =1{آخر صفحة} =2{آخر صفحتين} few{آخر {n} صفحات} other{آخر {n} صفحة}}",
+  "@selectorLastPages": {
+    "description": "Near rule material: the last N pages memorized.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "skippedLine": "أُجّلت {track} إلى ما بعد اليوم.",
+  "@skippedLine": {
+    "description": "Undo line after \"not today\". track is e.g. \"المراجعة البعيدة\".",
+    "placeholders": {
+      "track": {
+        "type": "String"
+      }
+    }
+  },
+  "skipTitle": "تأجيل {track}؟",
+  "@skipTitle": {
+    "description": "Title of the not-today confirmation.",
+    "placeholders": {
+      "track": {
+        "type": "String"
+      }
+    }
+  },
+  "skipBodyNew": "لا بأس. يبدأ اقتراح الغد من حيث توقفت، ولا يتراكم عليك شيء.",
+  "@skipBodyNew": {
+    "description": "Consequence of skipping new memorization."
+  },
+  "skipBodyNear": "تبقى هذه الآيات «قيد التثبيت» في الخريطة حتى تراجعها مرة، ثم تنتقل إلى المراجعة البعيدة كالمعتاد.",
+  "@skipBodyNear": {
+    "description": "Consequence of skipping near revision."
+  },
+  "skipBodyFarShift": "بحسب خطتك (أزِح الجدول): تكمل غدًا من حيث توقفت، وتنتهي الدورة بعد موعدها بيوم.",
+  "@skipBodyFarShift": {
+    "description": "Consequence of skipping far revision with the shift policy."
+  },
+  "skipBodyFarSpread": "بحسب خطتك (وزّع الباقي): تكمل غدًا من حيث توقفت، ويُوزَّع الباقي على ما بقي من أيام الدورة.",
+  "@skipBodyFarSpread": {
+    "description": "Consequence of skipping far revision with the spread policy."
+  },
+  "skipBodyFarSkip": "بحسب خطتك (تخطَّ): يُترك ورد اليوم للدورة القادمة، وتكمل غدًا من موضع الغد.",
+  "@skipBodyFarSkip": {
+    "description": "Consequence of skipping far revision with the skip policy."
+  },
+  "skipConfirm": "نعم، ليس اليوم",
+  "@skipConfirm": {
+    "description": "Confirm button of the not-today sheet."
+  },
+  "adjustTitleNew": "ماذا حفظت فعلًا؟",
+  "@adjustTitleNew": {
+    "description": "Adjust sheet title for new memorization."
+  },
+  "adjustTitleRevision": "ماذا راجعت فعلًا؟",
+  "@adjustTitleRevision": {
+    "description": "Adjust sheet title for revision."
+  },
+  "adjustSuggested": "المقترح كان {range}. سجّل ما أنجزته، قلّ أو كثر.",
+  "@adjustSuggested": {
+    "description": "Adjust sheet subtitle. range is a Quran range.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "dayDone": "ما أُنجز",
+  "@dayDone": {
+    "description": "Day details kind label for a past day."
+  },
+  "dayPlanned": "مخطّط وقابل للتغيير",
+  "@dayPlanned": {
+    "description": "Day details kind label for a future day."
+  },
+  "dayEmpty": "لم يُسجَّل شيء في هذا اليوم.",
+  "@dayEmpty": {
+    "description": "Past day with no entries."
+  },
+  "dayNothingPlanned": "لا شيء مقترح لهذا اليوم.",
+  "@dayNothingPlanned": {
+    "description": "Future day with no tasks."
+  },
+  "dayNoPreview": "لا معاينة لهذا اليوم بعد.",
+  "@dayNoPreview": {
+    "description": "Future day beyond the projection."
+  },
+  "dayMakeRest": "اجعله يوم راحة",
+  "@dayMakeRest": {
+    "description": "Future day action."
+  },
+  "dayCancelRest": "إلغاء يوم الراحة",
+  "@dayCancelRest": {
+    "description": "Rest day action."
+  },
+  "dayRestFromPlan": "يوم راحة بحسب خطتك.",
+  "@dayRestFromPlan": {
+    "description": "Rest day that comes from the plan (e.g. a weekday)."
+  },
+  "dayAdd": "إضافة",
+  "@dayAdd": {
+    "description": "Past day action: record progress for that day."
+  },
+  "dayBackToToday": "العودة إلى اليوم",
+  "@dayBackToToday": {
+    "description": "Button that selects today again."
+  },
+  "entryEdit": "تعديل المقطع",
+  "@entryEdit": {
+    "description": "Entry menu: change the range of a record."
+  },
+  "entryDelete": "حذف",
+  "@entryDelete": {
+    "description": "Entry menu: delete a record."
+  },
+  "entryDeleted": "حُذف السجل.",
+  "@entryDeleted": {
+    "description": "Snack bar after deleting a record."
+  },
+  "entryMenu": "خيارات السجل",
+  "@entryMenu": {
+    "description": "Tooltip of the entry menu button."
+  },
+  "logTitle": "تسجيل يدوي",
+  "@logTitle": {
+    "description": "Manual log sheet title."
+  },
+  "logMemorized": "حفظ",
+  "@logMemorized": {
+    "description": "Manual log type: memorization."
+  },
+  "logRevised": "مراجعة",
+  "@logRevised": {
+    "description": "Manual log type: revision."
+  },
+  "daysLabel": "الأيام",
+  "@daysLabel": {
+    "description": "Accessibility label of the day strip."
+  },
+  "onboardingStep": "الخطوة {step} من {total}",
+  "@onboardingStep": {
+    "description": "Accessibility label of the setup progress dots. Numbers are formatted.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNext": "التالي",
+  "@onboardingNext": {
+    "description": "Setup: next step."
+  },
+  "onboardingBack": "رجوع",
+  "@onboardingBack": {
+    "description": "Setup: previous step."
+  },
+  "onboardingSkip": "تخطَّ",
+  "@onboardingSkip": {
+    "description": "Setup: skip this step."
+  },
+  "onboardingFinish": "ابدأ",
+  "@onboardingFinish": {
+    "description": "Setup: last step button."
+  },
+  "welcomeTagline": "رفيق هادئ لحفظ القرآن ومراجعته. يقترح، ولا يُلزم.",
+  "@welcomeTagline": {
+    "description": "Welcome screen tagline."
+  },
+  "welcomeLanguage": "اللغة",
+  "@welcomeLanguage": {
+    "description": "Welcome: language choice label."
+  },
+  "welcomeStart": "ابدأ الإعداد",
+  "@welcomeStart": {
+    "description": "Welcome: start setup."
+  },
+  "welcomeSkipSetup": "تخطَّ الإعداد",
+  "@welcomeSkipSetup": {
+    "description": "Welcome: skip the whole setup."
+  },
+  "welcomeHint": "بضع أسئلة قصيرة لنقترح عليك خطة. كل خطوة اختيارية، وكل شيء قابل للتعديل لاحقًا.",
+  "@welcomeHint": {
+    "description": "Welcome: what setup does."
+  },
+  "importTitle": "ماذا تحفظ من قبل؟",
+  "@importTitle": {
+    "description": "Setup step: existing memorization."
+  },
+  "importSubtitle": "حدّد ما تحفظه الآن لندخله في المراجعة. لا حاجة للدقة؛ يمكنك التعديل في أي وقت.",
+  "@importSubtitle": {
+    "description": "Setup: existing memorization explanation."
+  },
+  "importByJuz": "بالأجزاء",
+  "@importByJuz": {
+    "description": "Setup: pick by juz."
+  },
+  "importBySurah": "بالسور",
+  "@importBySurah": {
+    "description": "Setup: pick by surah."
+  },
+  "importCustom": "تحديد بالصفحات أو بمقطع مخصّص",
+  "@importCustom": {
+    "description": "Setup: open the range picker."
+  },
+  "importCustomTitle": "مقطع تحفظه",
+  "@importCustomTitle": {
+    "description": "Range picker sheet title in setup."
+  },
+  "importStrengthTitle": "كيف حاله الآن؟",
+  "@importStrengthTitle": {
+    "description": "Setup: strength of the imported material."
+  },
+  "importSolid": "متقن",
+  "@importSolid": {
+    "description": "Imported material is known well."
+  },
+  "importSolidHint": "يدخل المراجعة البعيدة",
+  "@importSolidHint": {
+    "description": "What solid means."
+  },
+  "importWeak": "يحتاج مراجعة",
+  "@importWeak": {
+    "description": "Imported material needs revision."
+  },
+  "importWeakHint": "يُعطى أولوية أولًا",
+  "@importWeakHint": {
+    "description": "What weak means."
+  },
+  "importNone": "لم أحفظ شيئًا بعد",
+  "@importNone": {
+    "description": "Setup: nothing memorized."
+  },
+  "importNothing": "لم تحدّد شيئًا بعد",
+  "@importNothing": {
+    "description": "Setup summary when nothing is selected."
+  },
+  "importSelected": "محدّد: {parts}",
+  "@importSelected": {
+    "description": "Setup summary of what is selected.",
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "juzCount": "{count, plural, =1{جزء واحد} =2{جزءان} few{{n} أجزاء} many{{n} جزءًا} other{{n} جزء}}",
+  "@juzCount": {
+    "description": "A number of ajza (juz).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "surahCount": "{count, plural, =1{سورة واحدة} =2{سورتان} few{{n} سور} many{{n} سورة} other{{n} سورة}}",
+  "@surahCount": {
+    "description": "A number of surahs.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeCount": "{count, plural, =1{مقطع واحد} =2{مقطعان} few{{n} مقاطع} many{{n} مقطعًا} other{{n} مقطع}}",
+  "@rangeCount": {
+    "description": "A number of ranges.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "juzCell": "الجزء {n}",
+  "@juzCell": {
+    "description": "Accessibility label of a juz cell.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "surahCell": "السورة {n}، {name}",
+  "@surahCell": {
+    "description": "Accessibility label of a surah cell.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeRange": "إزالة",
+  "@removeRange": {
+    "description": "Remove a custom range."
+  },
+  "newTitle": "هل تحفظ جديدًا؟",
+  "@newTitle": {
+    "description": "Setup step: new memorization."
+  },
+  "newSubtitle": "نقترح عليك كل يوم مقدارًا تحفظه، وتؤكّد أنت ما حفظته فعلًا.",
+  "@newSubtitle": {
+    "description": "Setup: new memorization explanation."
+  },
+  "newYes": "نعم",
+  "@newYes": {
+    "description": "Setup: memorize new material."
+  },
+  "newYesHint": "أحفظ مقدارًا كل يوم",
+  "@newYesHint": {
+    "description": "Setup: yes hint."
+  },
+  "newNo": "ليس الآن",
+  "@newNo": {
+    "description": "Setup: revision only."
+  },
+  "newNoHint": "أراجع ما أحفظه فقط",
+  "@newNoHint": {
+    "description": "Setup: no hint."
+  },
+  "newUnitAyahs": "آيات",
+  "@newUnitAyahs": {
+    "description": "Daily amount unit."
+  },
+  "newUnitPages": "صفحات",
+  "@newUnitPages": {
+    "description": "Daily amount unit."
+  },
+  "newAmount": "المقدار اليومي",
+  "@newAmount": {
+    "description": "Daily amount stepper label."
+  },
+  "newStart": "أول ورد",
+  "@newStart": {
+    "description": "Label before the first suggested range."
+  },
+  "newChangeStart": "تغيير البداية",
+  "@newChangeStart": {
+    "description": "Button to change where new memorization starts."
+  },
+  "newStartTitle": "من أين تبدأ؟",
+  "@newStartTitle": {
+    "description": "Start point sheet title."
+  },
+  "presetTitle": "كيف تحب أن تراجع؟",
+  "@presetTitle": {
+    "description": "Setup step: revision preset."
+  },
+  "presetSubtitle": "اختر نقطة بداية. كل شيء قابل للتعديل لاحقًا من «الخطة».",
+  "@presetSubtitle": {
+    "description": "Setup: preset explanation."
+  },
+  "presetStarter": "للمبتدئ",
+  "@presetStarter": {
+    "description": "Preset name."
+  },
+  "presetStarterDesc": "مراجعة آخر {near} أيام حفظ يوميًا، والجمعة لمراجعة آخر {week} أيام، والباقي كل {cycle} يومًا.",
+  "@presetStarterDesc": {
+    "description": "Starter preset description. Numbers are formatted.",
+    "placeholders": {
+      "near": {
+        "type": "String"
+      },
+      "week": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "presetSsm": "جديد، قريب، بعيد",
+  "@presetSsm": {
+    "description": "Preset name (new, near, far)."
+  },
+  "presetSsmDesc": "صفحة جديدة يوميًا، ومراجعة آخر {pages} صفحة، و{amount} صفحة يوميًا من القديم.",
+  "@presetSsmDesc": {
+    "description": "Sabaq/sabqi/manzil preset description. Numbers are formatted.",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "presetWeekly": "ختمة أسبوعية",
+  "@presetWeekly": {
+    "description": "Preset name."
+  },
+  "presetWeeklyDesc": "للحافظ: مراجعة كل المحفوظ في {days} أيام.",
+  "@presetWeeklyDesc": {
+    "description": "Weekly khatm description. Number is formatted.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "presetMonthly": "ختمة شهرية",
+  "@presetMonthly": {
+    "description": "Preset name."
+  },
+  "presetMonthlyDesc": "للحافظ: مراجعة كل المحفوظ في {days} يومًا، جزء يوميًا تقريبًا.",
+  "@presetMonthlyDesc": {
+    "description": "Monthly khatm description. Number is formatted.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "presetCustom": "مخصّص",
+  "@presetCustom": {
+    "description": "Preset name."
+  },
+  "presetCustomDesc": "ابدأ من الصفر وابنِ قواعدك بنفسك.",
+  "@presetCustomDesc": {
+    "description": "Custom preset description."
+  },
+  "presetCustomize": "تخصيص",
+  "@presetCustomize": {
+    "description": "Setup: customize the plan."
+  },
+  "presetTypicalDay": "يوم نموذجي",
+  "@presetTypicalDay": {
+    "description": "Preset preview header."
+  },
+  "presetPreviewCustom": "بحسب قواعدك",
+  "@presetPreviewCustom": {
+    "description": "Custom preset preview."
+  },
+  "presetPreviewEmpty": "لا مهام بعد. حدّد ما تحفظه أو فعّل الحفظ الجديد.",
+  "@presetPreviewEmpty": {
+    "description": "Preset preview with no tasks."
+  },
+  "trackShortNew": "حفظ",
+  "@trackShortNew": {
+    "description": "Very short track label in previews."
+  },
+  "trackShortNear": "قريبة",
+  "@trackShortNear": {
+    "description": "Very short track label in previews."
+  },
+  "trackShortFar": "بعيدة",
+  "@trackShortFar": {
+    "description": "Very short track label in previews."
+  },
+  "restTitle": "أيام الراحة",
+  "@restTitle": {
+    "description": "Setup step: rest days."
+  },
+  "restSubtitle": "في أيام الراحة لا حفظ ولا مراجعة. يمكنك إضافة المزيد لاحقًا من «الخطة».",
+  "@restSubtitle": {
+    "description": "Setup: rest days explanation."
+  },
+  "notifyTitle": "التذكير اليومي",
+  "@notifyTitle": {
+    "description": "Setup step: notification."
+  },
+  "notifySubtitle": "تذكير واحد في اليوم بالوقت الذي تختاره، ولا تذكير في أيام الراحة أو بعد إتمام الورد.",
+  "@notifySubtitle": {
+    "description": "Setup: notification explanation."
+  },
+  "notifyEnabled": "ذكّرني كل يوم",
+  "@notifyEnabled": {
+    "description": "Notification switch."
+  },
+  "notifyTime": "الوقت",
+  "@notifyTime": {
+    "description": "Notification time label."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of the Arabic language, always in Arabic."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, always in English."
+  },
+  "placeholderToday": "مهام اليوم ستظهر هنا.",
+  "@placeholderToday": {
+    "description": "Temporary text on the Today tab until it is built."
   }
 }

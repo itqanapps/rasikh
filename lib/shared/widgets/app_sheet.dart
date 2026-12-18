@@ -11,6 +11,8 @@ Future<T?> showAppSheet<T>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
+  // Above the bottom navigation bar, like a full-screen sheet.
+  useRootNavigator: true,
   builder: builder,
 );
 

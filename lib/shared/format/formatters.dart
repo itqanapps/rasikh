@@ -16,6 +16,13 @@ extension FormattersRef on WidgetRef {
   /// Formats an integer in the user's digit style.
   String number(int value) => formatInt(value, digits);
 
+  /// A time of day as 24-hour `HH:mm` in the user's digit style.
+  String time(TimeOfDay t) => applyDigitStyle(
+    '${t.hour.toString().padLeft(2, '0')}:'
+    '${t.minute.toString().padLeft(2, '0')}',
+    digits,
+  );
+
   /// Range and amount formatter for the current locale and digit style.
   RangeFormatter rangeFormatter(BuildContext context) =>
       RangeFormatter(AppLocalizations.of(context), digits);

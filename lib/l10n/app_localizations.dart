@@ -125,12 +125,6 @@ abstract class AppLocalizations {
   /// **'المزيد'**
   String get tabMore;
 
-  /// Temporary text on the Today tab until it is built.
-  ///
-  /// In ar, this message translates to:
-  /// **'مهام اليوم ستظهر هنا.'**
-  String get placeholderToday;
-
   /// Temporary text on the Progress tab until it is built.
   ///
   /// In ar, this message translates to:
@@ -316,6 +310,828 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إلغاء'**
   String get cancel;
+
+  /// Task label: new memorization track.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ جديد'**
+  String get trackNew;
+
+  /// Task label: near revision track (recently memorized).
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة قريبة'**
+  String get trackNear;
+
+  /// Task label: far revision track (rotation over older material).
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة بعيدة'**
+  String get trackFar;
+
+  /// The new memorization track inside a sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ الجديد'**
+  String get trackNameNew;
+
+  /// The near revision track inside a sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة القريبة'**
+  String get trackNameNear;
+
+  /// The far revision track inside a sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة البعيدة'**
+  String get trackNameFar;
+
+  /// History row label: material imported as already memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'محفوظ سابقًا'**
+  String get eventImported;
+
+  /// History row label: material marked as not memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُزيل من المحفوظ'**
+  String get eventUnmarked;
+
+  /// History row label: a track put off for the day.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس اليوم: {track}'**
+  String eventSkipped(String track);
+
+  /// Tooltip of the Today overflow menu button.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات اليوم'**
+  String get todayOptions;
+
+  /// Overflow menu: make today a full rest day.
+  ///
+  /// In ar, this message translates to:
+  /// **'راحة كاملة اليوم'**
+  String get menuRestFull;
+
+  /// Subtitle of the full rest menu item.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا حفظ ولا مراجعة'**
+  String get menuRestFullHint;
+
+  /// Overflow menu: pause new memorization today only.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا حفظ جديد اليوم'**
+  String get menuRestNoNew;
+
+  /// Subtitle of the no-new-memorization menu item.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة مستمرة'**
+  String get menuRestNoNewHint;
+
+  /// Overflow menu: undo the rest set for today.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الراحة'**
+  String get menuRestUndo;
+
+  /// Overflow menu: record progress by hand.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل حفظ أو مراجعة يدويًا'**
+  String get menuLog;
+
+  /// Header above today's tasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم'**
+  String get todayWird;
+
+  /// How many of today's tasks are left. Numbers are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقٍ {left} من {total}'**
+  String todayRemaining(String left, String total);
+
+  /// Shown next to the header when every task is done.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمّ الكل'**
+  String get todayAllDoneShort;
+
+  /// Quiet confirmation when all tasks are done.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل ورد اليوم. بارك الله فيك.'**
+  String get todayAllDone;
+
+  /// Today has no tasks (plan exists).
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مهام مقترحة اليوم.'**
+  String get todayNothingPlanned;
+
+  /// Hint under the nothing-planned message.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد ما تحفظه من «التقدّم»، أو فعّل الحفظ الجديد من «الخطة».'**
+  String get todayNothingPlannedHint;
+
+  /// Title when there is no plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا خطة بعد'**
+  String get todayNoPlan;
+
+  /// Body when there is no plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ خطة بسيطة في دقيقة، ويمكنك تعديلها متى شئت.'**
+  String get todayNoPlanBody;
+
+  /// Button that opens the first-run setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد الخطة'**
+  String get todaySetUpPlan;
+
+  /// Rest day state title and day strip label.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم راحة'**
+  String get restDayTitle;
+
+  /// Body of the rest day state.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مهام اليوم. الخطة تنتظرك، ونكمل حين تعود.'**
+  String get restDayBody;
+
+  /// Banner when only new memorization is paused today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم بلا حفظ جديد، والمراجعة مستمرة.'**
+  String get restNoNewBanner;
+
+  /// Generic undo button.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get undo;
+
+  /// Task action: done as suggested.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get taskDone;
+
+  /// Task action: record a different range.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get taskAdjust;
+
+  /// Task action: put the task off.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس اليوم'**
+  String get taskNotToday;
+
+  /// Why a new memorization task is shown.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح'**
+  String get taskWhyNew;
+
+  /// Far revision: day of the rotation cycle. Numbers are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم {day} من {length}'**
+  String taskWhyFar(String day, String length);
+
+  /// Far revision when the cycle length is unknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدورة {cycle}'**
+  String taskWhyFarCycle(String cycle);
+
+  /// Near rule material: the last N days the user memorized on.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{آخر يوم حفظ} =2{آخر يومَي حفظ} few{آخر {n} أيام حفظ} other{آخر {n} يوم حفظ}}'**
+  String selectorMemDays(int count, String n);
+
+  /// Near rule material: the last N calendar days.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{آخر يوم} =2{آخر يومين} few{آخر {n} أيام} other{آخر {n} يومًا}}'**
+  String selectorCalDays(int count, String n);
+
+  /// Near rule material: the last N pages memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{آخر صفحة} =2{آخر صفحتين} few{آخر {n} صفحات} other{آخر {n} صفحة}}'**
+  String selectorLastPages(int count, String n);
+
+  /// Undo line after "not today". track is e.g. "المراجعة البعيدة".
+  ///
+  /// In ar, this message translates to:
+  /// **'أُجّلت {track} إلى ما بعد اليوم.'**
+  String skippedLine(String track);
+
+  /// Title of the not-today confirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأجيل {track}؟'**
+  String skipTitle(String track);
+
+  /// Consequence of skipping new memorization.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بأس. يبدأ اقتراح الغد من حيث توقفت، ولا يتراكم عليك شيء.'**
+  String get skipBodyNew;
+
+  /// Consequence of skipping near revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقى هذه الآيات «قيد التثبيت» في الخريطة حتى تراجعها مرة، ثم تنتقل إلى المراجعة البعيدة كالمعتاد.'**
+  String get skipBodyNear;
+
+  /// Consequence of skipping far revision with the shift policy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحسب خطتك (أزِح الجدول): تكمل غدًا من حيث توقفت، وتنتهي الدورة بعد موعدها بيوم.'**
+  String get skipBodyFarShift;
+
+  /// Consequence of skipping far revision with the spread policy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحسب خطتك (وزّع الباقي): تكمل غدًا من حيث توقفت، ويُوزَّع الباقي على ما بقي من أيام الدورة.'**
+  String get skipBodyFarSpread;
+
+  /// Consequence of skipping far revision with the skip policy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحسب خطتك (تخطَّ): يُترك ورد اليوم للدورة القادمة، وتكمل غدًا من موضع الغد.'**
+  String get skipBodyFarSkip;
+
+  /// Confirm button of the not-today sheet.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم، ليس اليوم'**
+  String get skipConfirm;
+
+  /// Adjust sheet title for new memorization.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا حفظت فعلًا؟'**
+  String get adjustTitleNew;
+
+  /// Adjust sheet title for revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا راجعت فعلًا؟'**
+  String get adjustTitleRevision;
+
+  /// Adjust sheet subtitle. range is a Quran range.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقترح كان {range}. سجّل ما أنجزته، قلّ أو كثر.'**
+  String adjustSuggested(String range);
+
+  /// Day details kind label for a past day.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما أُنجز'**
+  String get dayDone;
+
+  /// Day details kind label for a future day.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخطّط وقابل للتغيير'**
+  String get dayPlanned;
+
+  /// Past day with no entries.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسجَّل شيء في هذا اليوم.'**
+  String get dayEmpty;
+
+  /// Future day with no tasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء مقترح لهذا اليوم.'**
+  String get dayNothingPlanned;
+
+  /// Future day beyond the projection.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا معاينة لهذا اليوم بعد.'**
+  String get dayNoPreview;
+
+  /// Future day action.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجعله يوم راحة'**
+  String get dayMakeRest;
+
+  /// Rest day action.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء يوم الراحة'**
+  String get dayCancelRest;
+
+  /// Rest day that comes from the plan (e.g. a weekday).
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم راحة بحسب خطتك.'**
+  String get dayRestFromPlan;
+
+  /// Past day action: record progress for that day.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get dayAdd;
+
+  /// Button that selects today again.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى اليوم'**
+  String get dayBackToToday;
+
+  /// Entry menu: change the range of a record.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المقطع'**
+  String get entryEdit;
+
+  /// Entry menu: delete a record.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get entryDelete;
+
+  /// Snack bar after deleting a record.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف السجل.'**
+  String get entryDeleted;
+
+  /// Tooltip of the entry menu button.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات السجل'**
+  String get entryMenu;
+
+  /// Manual log sheet title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل يدوي'**
+  String get logTitle;
+
+  /// Manual log type: memorization.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get logMemorized;
+
+  /// Manual log type: revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة'**
+  String get logRevised;
+
+  /// Accessibility label of the day strip.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام'**
+  String get daysLabel;
+
+  /// Accessibility label of the setup progress dots. Numbers are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة {step} من {total}'**
+  String onboardingStep(String step, String total);
+
+  /// Setup: next step.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get onboardingNext;
+
+  /// Setup: previous step.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get onboardingBack;
+
+  /// Setup: skip this step.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطَّ'**
+  String get onboardingSkip;
+
+  /// Setup: last step button.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get onboardingFinish;
+
+  /// Welcome screen tagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفيق هادئ لحفظ القرآن ومراجعته. يقترح، ولا يُلزم.'**
+  String get welcomeTagline;
+
+  /// Welcome: language choice label.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get welcomeLanguage;
+
+  /// Welcome: start setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الإعداد'**
+  String get welcomeStart;
+
+  /// Welcome: skip the whole setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطَّ الإعداد'**
+  String get welcomeSkipSetup;
+
+  /// Welcome: what setup does.
+  ///
+  /// In ar, this message translates to:
+  /// **'بضع أسئلة قصيرة لنقترح عليك خطة. كل خطوة اختيارية، وكل شيء قابل للتعديل لاحقًا.'**
+  String get welcomeHint;
+
+  /// Setup step: existing memorization.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تحفظ من قبل؟'**
+  String get importTitle;
+
+  /// Setup: existing memorization explanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد ما تحفظه الآن لندخله في المراجعة. لا حاجة للدقة؛ يمكنك التعديل في أي وقت.'**
+  String get importSubtitle;
+
+  /// Setup: pick by juz.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالأجزاء'**
+  String get importByJuz;
+
+  /// Setup: pick by surah.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالسور'**
+  String get importBySurah;
+
+  /// Setup: open the range picker.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد بالصفحات أو بمقطع مخصّص'**
+  String get importCustom;
+
+  /// Range picker sheet title in setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقطع تحفظه'**
+  String get importCustomTitle;
+
+  /// Setup: strength of the imported material.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف حاله الآن؟'**
+  String get importStrengthTitle;
+
+  /// Imported material is known well.
+  ///
+  /// In ar, this message translates to:
+  /// **'متقن'**
+  String get importSolid;
+
+  /// What solid means.
+  ///
+  /// In ar, this message translates to:
+  /// **'يدخل المراجعة البعيدة'**
+  String get importSolidHint;
+
+  /// Imported material needs revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج مراجعة'**
+  String get importWeak;
+
+  /// What weak means.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُعطى أولوية أولًا'**
+  String get importWeakHint;
+
+  /// Setup: nothing memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم أحفظ شيئًا بعد'**
+  String get importNone;
+
+  /// Setup summary when nothing is selected.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحدّد شيئًا بعد'**
+  String get importNothing;
+
+  /// Setup summary of what is selected.
+  ///
+  /// In ar, this message translates to:
+  /// **'محدّد: {parts}'**
+  String importSelected(String parts);
+
+  /// A number of ajza (juz).
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{جزء واحد} =2{جزءان} few{{n} أجزاء} many{{n} جزءًا} other{{n} جزء}}'**
+  String juzCount(int count, String n);
+
+  /// A number of surahs.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سورة واحدة} =2{سورتان} few{{n} سور} many{{n} سورة} other{{n} سورة}}'**
+  String surahCount(int count, String n);
+
+  /// A number of ranges.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مقطع واحد} =2{مقطعان} few{{n} مقاطع} many{{n} مقطعًا} other{{n} مقطع}}'**
+  String rangeCount(int count, String n);
+
+  /// Accessibility label of a juz cell.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {n}'**
+  String juzCell(String n);
+
+  /// Accessibility label of a surah cell.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة {n}، {name}'**
+  String surahCell(String n, String name);
+
+  /// Remove a custom range.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة'**
+  String get removeRange;
+
+  /// Setup step: new memorization.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تحفظ جديدًا؟'**
+  String get newTitle;
+
+  /// Setup: new memorization explanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقترح عليك كل يوم مقدارًا تحفظه، وتؤكّد أنت ما حفظته فعلًا.'**
+  String get newSubtitle;
+
+  /// Setup: memorize new material.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get newYes;
+
+  /// Setup: yes hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحفظ مقدارًا كل يوم'**
+  String get newYesHint;
+
+  /// Setup: revision only.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get newNo;
+
+  /// Setup: no hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أراجع ما أحفظه فقط'**
+  String get newNoHint;
+
+  /// Daily amount unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'آيات'**
+  String get newUnitAyahs;
+
+  /// Daily amount unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات'**
+  String get newUnitPages;
+
+  /// Daily amount stepper label.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقدار اليومي'**
+  String get newAmount;
+
+  /// Label before the first suggested range.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول ورد'**
+  String get newStart;
+
+  /// Button to change where new memorization starts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير البداية'**
+  String get newChangeStart;
+
+  /// Start point sheet title.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين تبدأ؟'**
+  String get newStartTitle;
+
+  /// Setup step: revision preset.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تحب أن تراجع؟'**
+  String get presetTitle;
+
+  /// Setup: preset explanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نقطة بداية. كل شيء قابل للتعديل لاحقًا من «الخطة».'**
+  String get presetSubtitle;
+
+  /// Preset name.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمبتدئ'**
+  String get presetStarter;
+
+  /// Starter preset description. Numbers are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة آخر {near} أيام حفظ يوميًا، والجمعة لمراجعة آخر {week} أيام، والباقي كل {cycle} يومًا.'**
+  String presetStarterDesc(String near, String week, String cycle);
+
+  /// Preset name (new, near, far).
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد، قريب، بعيد'**
+  String get presetSsm;
+
+  /// Sabaq/sabqi/manzil preset description. Numbers are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة جديدة يوميًا، ومراجعة آخر {pages} صفحة، و{amount} صفحة يوميًا من القديم.'**
+  String presetSsmDesc(String pages, String amount);
+
+  /// Preset name.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة أسبوعية'**
+  String get presetWeekly;
+
+  /// Weekly khatm description. Number is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'للحافظ: مراجعة كل المحفوظ في {days} أيام.'**
+  String presetWeeklyDesc(String days);
+
+  /// Preset name.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة شهرية'**
+  String get presetMonthly;
+
+  /// Monthly khatm description. Number is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'للحافظ: مراجعة كل المحفوظ في {days} يومًا، جزء يوميًا تقريبًا.'**
+  String presetMonthlyDesc(String days);
+
+  /// Preset name.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخصّص'**
+  String get presetCustom;
+
+  /// Custom preset description.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ من الصفر وابنِ قواعدك بنفسك.'**
+  String get presetCustomDesc;
+
+  /// Setup: customize the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص'**
+  String get presetCustomize;
+
+  /// Preset preview header.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم نموذجي'**
+  String get presetTypicalDay;
+
+  /// Custom preset preview.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحسب قواعدك'**
+  String get presetPreviewCustom;
+
+  /// Preset preview with no tasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مهام بعد. حدّد ما تحفظه أو فعّل الحفظ الجديد.'**
+  String get presetPreviewEmpty;
+
+  /// Very short track label in previews.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get trackShortNew;
+
+  /// Very short track label in previews.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريبة'**
+  String get trackShortNear;
+
+  /// Very short track label in previews.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعيدة'**
+  String get trackShortFar;
+
+  /// Setup step: rest days.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام الراحة'**
+  String get restTitle;
+
+  /// Setup: rest days explanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'في أيام الراحة لا حفظ ولا مراجعة. يمكنك إضافة المزيد لاحقًا من «الخطة».'**
+  String get restSubtitle;
+
+  /// Setup step: notification.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكير اليومي'**
+  String get notifyTitle;
+
+  /// Setup: notification explanation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير واحد في اليوم بالوقت الذي تختاره، ولا تذكير في أيام الراحة أو بعد إتمام الورد.'**
+  String get notifySubtitle;
+
+  /// Notification switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكّرني كل يوم'**
+  String get notifyEnabled;
+
+  /// Notification time label.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get notifyTime;
+
+  /// Name of the Arabic language, always in Arabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// Name of the English language, always in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Temporary text on the Today tab until it is built.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام اليوم ستظهر هنا.'**
+  String get placeholderToday;
 }
 
 class _AppLocalizationsDelegate

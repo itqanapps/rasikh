@@ -1,0 +1,122 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/router.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/format/plan_text.dart';
+import '../../shared/widgets/directional_chevron.dart';
+import 'onboarding_controller.dart';
+import 'steps/memorized_step.dart';
+import 'steps/new_step.dart';
+import 'steps/notification_step.dart';
+import 'steps/preset_step.dart';
+import 'steps/rest_days_step.dart';
+import 'steps/welcome_step.dart';
+import 'widgets/step_dots.dart';
+
+/// First-run setup: six short steps, each skippable, ending on Today.
+class OnboardingScreen extends ConsumerStatefulWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  var _step = OnboardingStep.welcome;
+  var _busy = false;
+
+  void _go(int delta) =>
+      setState(() => _step = OnboardingStep.values[_step.index + delta]);
+
+  void _next() {
+    if (_step == OnboardingStep.notification) {
+      _finish();
+    } else {
+      _go(1);
+    }
+  }
+
+  void _skip() {
+    ref.read(onboardingProvider.notifier).resetStep(_step);
+    _next();
+  }
+
+  Future<void> _finish() async {
+    setState(() => _busy = true);
+    final l10n = AppLocalizations.of(context);
+    final controller = ref.read(onboardingProvider.notifier);
+    await controller.finish(
+      planName: l10n.presetName(ref.read(onboardingProvider).preset),
+    );
+    if (mounted) context.go(AppRoutes.today);
+  }
+
+  Future<void> _skipAll() async {
+    await ref.read(onboardingProvider.notifier).skipAll();
+    if (mounted) context.go(AppRoutes.today);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // Keep the answers while the steps change.
+    ref.watch(onboardingProvider);
+    final step = switch (_step) {
+      OnboardingStep.welcome => WelcomeStep(onNext: _next, onSkipAll: _skipAll),
+      OnboardingStep.memorized => MemorizedStep(onNext: _next),
+      OnboardingStep.newMemorization => NewStep(onNext: _next),
+      OnboardingStep.preset => PresetStep(onNext: _next),
+      OnboardingStep.restDays => RestDaysStep(onNext: _next),
+      OnboardingStep.notification => NotificationStep(
+        onFinish: _finish,
+        busy: _busy,
+      ),
+    };
+
+    return PopScope(
+      canPop: _step == OnboardingStep.welcome,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _go(-1);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_step != OnboardingStep.welcome)
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(8, 12, 12, 0),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => _go(-1),
+                        tooltip: l10n.onboardingBack,
+                        icon: const DirectionalChevron(
+                          direction: ChevronDirection.back,
+                          size: 24,
+                        ),
+                      ),
+                      StepDots(
+                        step: _step.index + 1,
+                        total: OnboardingStep.values.length,
+                      ),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: _busy ? null : _skip,
+                        child: Text(l10n.onboardingSkip),
+                      ),
+                    ],
+                  ),
+                ),
+              Expanded(
+                child: KeyedSubtree(key: ValueKey(_step), child: step),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

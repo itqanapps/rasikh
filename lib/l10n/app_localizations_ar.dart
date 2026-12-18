@@ -25,9 +25,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabMore => 'المزيد';
 
   @override
-  String get placeholderToday => 'مهام اليوم ستظهر هنا.';
-
-  @override
   String get placeholderProgress => 'خريطة الحفظ والإحصاءات ستظهر هنا.';
 
   @override
@@ -181,4 +178,523 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancel => 'إلغاء';
+
+  @override
+  String get trackNew => 'حفظ جديد';
+
+  @override
+  String get trackNear => 'مراجعة قريبة';
+
+  @override
+  String get trackFar => 'مراجعة بعيدة';
+
+  @override
+  String get trackNameNew => 'الحفظ الجديد';
+
+  @override
+  String get trackNameNear => 'المراجعة القريبة';
+
+  @override
+  String get trackNameFar => 'المراجعة البعيدة';
+
+  @override
+  String get eventImported => 'محفوظ سابقًا';
+
+  @override
+  String get eventUnmarked => 'أُزيل من المحفوظ';
+
+  @override
+  String eventSkipped(String track) {
+    return 'ليس اليوم: $track';
+  }
+
+  @override
+  String get todayOptions => 'خيارات اليوم';
+
+  @override
+  String get menuRestFull => 'راحة كاملة اليوم';
+
+  @override
+  String get menuRestFullHint => 'لا حفظ ولا مراجعة';
+
+  @override
+  String get menuRestNoNew => 'بلا حفظ جديد اليوم';
+
+  @override
+  String get menuRestNoNewHint => 'المراجعة مستمرة';
+
+  @override
+  String get menuRestUndo => 'إلغاء الراحة';
+
+  @override
+  String get menuLog => 'تسجيل حفظ أو مراجعة يدويًا';
+
+  @override
+  String get todayWird => 'ورد اليوم';
+
+  @override
+  String todayRemaining(String left, String total) {
+    return 'متبقٍ $left من $total';
+  }
+
+  @override
+  String get todayAllDoneShort => 'تمّ الكل';
+
+  @override
+  String get todayAllDone => 'اكتمل ورد اليوم. بارك الله فيك.';
+
+  @override
+  String get todayNothingPlanned => 'لا مهام مقترحة اليوم.';
+
+  @override
+  String get todayNothingPlannedHint =>
+      'حدّد ما تحفظه من «التقدّم»، أو فعّل الحفظ الجديد من «الخطة».';
+
+  @override
+  String get todayNoPlan => 'لا خطة بعد';
+
+  @override
+  String get todayNoPlanBody =>
+      'أنشئ خطة بسيطة في دقيقة، ويمكنك تعديلها متى شئت.';
+
+  @override
+  String get todaySetUpPlan => 'إعداد الخطة';
+
+  @override
+  String get restDayTitle => 'يوم راحة';
+
+  @override
+  String get restDayBody => 'لا مهام اليوم. الخطة تنتظرك، ونكمل حين تعود.';
+
+  @override
+  String get restNoNewBanner => 'اليوم بلا حفظ جديد، والمراجعة مستمرة.';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get taskDone => 'تم';
+
+  @override
+  String get taskAdjust => 'تعديل';
+
+  @override
+  String get taskNotToday => 'ليس اليوم';
+
+  @override
+  String get taskWhyNew => 'مقترح';
+
+  @override
+  String taskWhyFar(String day, String length) {
+    return 'اليوم $day من $length';
+  }
+
+  @override
+  String taskWhyFarCycle(String cycle) {
+    return 'الدورة $cycle';
+  }
+
+  @override
+  String selectorMemDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آخر $n يوم حفظ',
+      few: 'آخر $n أيام حفظ',
+      two: 'آخر يومَي حفظ',
+      one: 'آخر يوم حفظ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selectorCalDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آخر $n يومًا',
+      few: 'آخر $n أيام',
+      two: 'آخر يومين',
+      one: 'آخر يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selectorLastPages(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آخر $n صفحة',
+      few: 'آخر $n صفحات',
+      two: 'آخر صفحتين',
+      one: 'آخر صفحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skippedLine(String track) {
+    return 'أُجّلت $track إلى ما بعد اليوم.';
+  }
+
+  @override
+  String skipTitle(String track) {
+    return 'تأجيل $track؟';
+  }
+
+  @override
+  String get skipBodyNew =>
+      'لا بأس. يبدأ اقتراح الغد من حيث توقفت، ولا يتراكم عليك شيء.';
+
+  @override
+  String get skipBodyNear =>
+      'تبقى هذه الآيات «قيد التثبيت» في الخريطة حتى تراجعها مرة، ثم تنتقل إلى المراجعة البعيدة كالمعتاد.';
+
+  @override
+  String get skipBodyFarShift =>
+      'بحسب خطتك (أزِح الجدول): تكمل غدًا من حيث توقفت، وتنتهي الدورة بعد موعدها بيوم.';
+
+  @override
+  String get skipBodyFarSpread =>
+      'بحسب خطتك (وزّع الباقي): تكمل غدًا من حيث توقفت، ويُوزَّع الباقي على ما بقي من أيام الدورة.';
+
+  @override
+  String get skipBodyFarSkip =>
+      'بحسب خطتك (تخطَّ): يُترك ورد اليوم للدورة القادمة، وتكمل غدًا من موضع الغد.';
+
+  @override
+  String get skipConfirm => 'نعم، ليس اليوم';
+
+  @override
+  String get adjustTitleNew => 'ماذا حفظت فعلًا؟';
+
+  @override
+  String get adjustTitleRevision => 'ماذا راجعت فعلًا؟';
+
+  @override
+  String adjustSuggested(String range) {
+    return 'المقترح كان $range. سجّل ما أنجزته، قلّ أو كثر.';
+  }
+
+  @override
+  String get dayDone => 'ما أُنجز';
+
+  @override
+  String get dayPlanned => 'مخطّط وقابل للتغيير';
+
+  @override
+  String get dayEmpty => 'لم يُسجَّل شيء في هذا اليوم.';
+
+  @override
+  String get dayNothingPlanned => 'لا شيء مقترح لهذا اليوم.';
+
+  @override
+  String get dayNoPreview => 'لا معاينة لهذا اليوم بعد.';
+
+  @override
+  String get dayMakeRest => 'اجعله يوم راحة';
+
+  @override
+  String get dayCancelRest => 'إلغاء يوم الراحة';
+
+  @override
+  String get dayRestFromPlan => 'يوم راحة بحسب خطتك.';
+
+  @override
+  String get dayAdd => 'إضافة';
+
+  @override
+  String get dayBackToToday => 'العودة إلى اليوم';
+
+  @override
+  String get entryEdit => 'تعديل المقطع';
+
+  @override
+  String get entryDelete => 'حذف';
+
+  @override
+  String get entryDeleted => 'حُذف السجل.';
+
+  @override
+  String get entryMenu => 'خيارات السجل';
+
+  @override
+  String get logTitle => 'تسجيل يدوي';
+
+  @override
+  String get logMemorized => 'حفظ';
+
+  @override
+  String get logRevised => 'مراجعة';
+
+  @override
+  String get daysLabel => 'الأيام';
+
+  @override
+  String onboardingStep(String step, String total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingBack => 'رجوع';
+
+  @override
+  String get onboardingSkip => 'تخطَّ';
+
+  @override
+  String get onboardingFinish => 'ابدأ';
+
+  @override
+  String get welcomeTagline =>
+      'رفيق هادئ لحفظ القرآن ومراجعته. يقترح، ولا يُلزم.';
+
+  @override
+  String get welcomeLanguage => 'اللغة';
+
+  @override
+  String get welcomeStart => 'ابدأ الإعداد';
+
+  @override
+  String get welcomeSkipSetup => 'تخطَّ الإعداد';
+
+  @override
+  String get welcomeHint =>
+      'بضع أسئلة قصيرة لنقترح عليك خطة. كل خطوة اختيارية، وكل شيء قابل للتعديل لاحقًا.';
+
+  @override
+  String get importTitle => 'ماذا تحفظ من قبل؟';
+
+  @override
+  String get importSubtitle =>
+      'حدّد ما تحفظه الآن لندخله في المراجعة. لا حاجة للدقة؛ يمكنك التعديل في أي وقت.';
+
+  @override
+  String get importByJuz => 'بالأجزاء';
+
+  @override
+  String get importBySurah => 'بالسور';
+
+  @override
+  String get importCustom => 'تحديد بالصفحات أو بمقطع مخصّص';
+
+  @override
+  String get importCustomTitle => 'مقطع تحفظه';
+
+  @override
+  String get importStrengthTitle => 'كيف حاله الآن؟';
+
+  @override
+  String get importSolid => 'متقن';
+
+  @override
+  String get importSolidHint => 'يدخل المراجعة البعيدة';
+
+  @override
+  String get importWeak => 'يحتاج مراجعة';
+
+  @override
+  String get importWeakHint => 'يُعطى أولوية أولًا';
+
+  @override
+  String get importNone => 'لم أحفظ شيئًا بعد';
+
+  @override
+  String get importNothing => 'لم تحدّد شيئًا بعد';
+
+  @override
+  String importSelected(String parts) {
+    return 'محدّد: $parts';
+  }
+
+  @override
+  String juzCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n جزء',
+      many: '$n جزءًا',
+      few: '$n أجزاء',
+      two: 'جزءان',
+      one: 'جزء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n سورة',
+      many: '$n سورة',
+      few: '$n سور',
+      two: 'سورتان',
+      one: 'سورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rangeCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n مقطع',
+      many: '$n مقطعًا',
+      few: '$n مقاطع',
+      two: 'مقطعان',
+      one: 'مقطع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String juzCell(String n) {
+    return 'الجزء $n';
+  }
+
+  @override
+  String surahCell(String n, String name) {
+    return 'السورة $n، $name';
+  }
+
+  @override
+  String get removeRange => 'إزالة';
+
+  @override
+  String get newTitle => 'هل تحفظ جديدًا؟';
+
+  @override
+  String get newSubtitle =>
+      'نقترح عليك كل يوم مقدارًا تحفظه، وتؤكّد أنت ما حفظته فعلًا.';
+
+  @override
+  String get newYes => 'نعم';
+
+  @override
+  String get newYesHint => 'أحفظ مقدارًا كل يوم';
+
+  @override
+  String get newNo => 'ليس الآن';
+
+  @override
+  String get newNoHint => 'أراجع ما أحفظه فقط';
+
+  @override
+  String get newUnitAyahs => 'آيات';
+
+  @override
+  String get newUnitPages => 'صفحات';
+
+  @override
+  String get newAmount => 'المقدار اليومي';
+
+  @override
+  String get newStart => 'أول ورد';
+
+  @override
+  String get newChangeStart => 'تغيير البداية';
+
+  @override
+  String get newStartTitle => 'من أين تبدأ؟';
+
+  @override
+  String get presetTitle => 'كيف تحب أن تراجع؟';
+
+  @override
+  String get presetSubtitle =>
+      'اختر نقطة بداية. كل شيء قابل للتعديل لاحقًا من «الخطة».';
+
+  @override
+  String get presetStarter => 'للمبتدئ';
+
+  @override
+  String presetStarterDesc(String near, String week, String cycle) {
+    return 'مراجعة آخر $near أيام حفظ يوميًا، والجمعة لمراجعة آخر $week أيام، والباقي كل $cycle يومًا.';
+  }
+
+  @override
+  String get presetSsm => 'جديد، قريب، بعيد';
+
+  @override
+  String presetSsmDesc(String pages, String amount) {
+    return 'صفحة جديدة يوميًا، ومراجعة آخر $pages صفحة، و$amount صفحة يوميًا من القديم.';
+  }
+
+  @override
+  String get presetWeekly => 'ختمة أسبوعية';
+
+  @override
+  String presetWeeklyDesc(String days) {
+    return 'للحافظ: مراجعة كل المحفوظ في $days أيام.';
+  }
+
+  @override
+  String get presetMonthly => 'ختمة شهرية';
+
+  @override
+  String presetMonthlyDesc(String days) {
+    return 'للحافظ: مراجعة كل المحفوظ في $days يومًا، جزء يوميًا تقريبًا.';
+  }
+
+  @override
+  String get presetCustom => 'مخصّص';
+
+  @override
+  String get presetCustomDesc => 'ابدأ من الصفر وابنِ قواعدك بنفسك.';
+
+  @override
+  String get presetCustomize => 'تخصيص';
+
+  @override
+  String get presetTypicalDay => 'يوم نموذجي';
+
+  @override
+  String get presetPreviewCustom => 'بحسب قواعدك';
+
+  @override
+  String get presetPreviewEmpty =>
+      'لا مهام بعد. حدّد ما تحفظه أو فعّل الحفظ الجديد.';
+
+  @override
+  String get trackShortNew => 'حفظ';
+
+  @override
+  String get trackShortNear => 'قريبة';
+
+  @override
+  String get trackShortFar => 'بعيدة';
+
+  @override
+  String get restTitle => 'أيام الراحة';
+
+  @override
+  String get restSubtitle =>
+      'في أيام الراحة لا حفظ ولا مراجعة. يمكنك إضافة المزيد لاحقًا من «الخطة».';
+
+  @override
+  String get notifyTitle => 'التذكير اليومي';
+
+  @override
+  String get notifySubtitle =>
+      'تذكير واحد في اليوم بالوقت الذي تختاره، ولا تذكير في أيام الراحة أو بعد إتمام الورد.';
+
+  @override
+  String get notifyEnabled => 'ذكّرني كل يوم';
+
+  @override
+  String get notifyTime => 'الوقت';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get placeholderToday => 'مهام اليوم ستظهر هنا.';
 }

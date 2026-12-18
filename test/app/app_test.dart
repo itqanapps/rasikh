@@ -1,31 +1,32 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rasikh/app/app.dart';
-import 'package:rasikh/data/providers.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
 
 import '../data/test_db.dart';
+import '../helpers/app.dart';
 
 void main() {
-  testWidgets('starts on Today in Arabic RTL and switches tabs', (
+  testWidgets('a fresh install opens first-run setup in Arabic RTL', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(memoryDatabase())],
-        child: const RasikhApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+    await pumpApp(tester, memoryDatabase());
 
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.text('مهام اليوم ستظهر هنا.'), findsOneWidget);
+    expect(find.text('ابدأ الإعداد'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
     final direction = Directionality.of(
       tester.element(find.byType(Scaffold).last),
     );
     expect(direction, TextDirection.rtl);
+  });
+
+  testWidgets('after setup the tabs work', (tester) async {
+    final db = memoryDatabase();
+    await SettingsRepository(db).set(SettingKeys.onboardingDone, true);
+    await pumpApp(tester, db);
+
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('مهام اليوم ستظهر هنا.'), findsOneWidget);
 
     await tester.tap(find.text('الخطة'));
     await tester.pumpAndSettle();
@@ -40,11 +41,8 @@ void main() {
     final db = memoryDatabase();
     final settings = SettingsRepository(db);
     await settings.set(SettingKeys.language, AppLanguage.en);
-    final container = testContainer(db: db, initial: await settings.load());
-    await tester.pumpWidget(
-      UncontrolledProviderScope(container: container, child: const RasikhApp()),
-    );
-    await tester.pumpAndSettle();
+    await settings.set(SettingKeys.onboardingDone, true);
+    await pumpApp(tester, db);
 
     expect(find.text("Today's tasks will appear here."), findsOneWidget);
     expect(find.text('Progress'), findsOneWidget);
