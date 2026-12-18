@@ -46,7 +46,8 @@ Task? planNewMemorization(NewTrack track, MaterialState state) {
 ///
 /// It follows the end of the most recent `Memorized` event, skipping
 /// memorized material and wrapping to the start of the Quran; with no
-/// `Memorized` event it is the first unmemorized ayah.
+/// `Memorized` event it is the first unmemorized ayah at or after the
+/// track's `startAt` (or from the start of the Quran).
 int? newMemorizationCursor(MaterialState state) {
   final unmemorized = RangeSet.single(Quran.all).subtract(state.memorized);
   if (unmemorized.isEmpty) return null;
@@ -54,7 +55,9 @@ int? newMemorizationCursor(MaterialState state) {
   for (final e in state.sorted) {
     if (e is Memorized) latest = e;
   }
-  final after = latest == null ? 1 : latest.range.end + 1;
+  final after = latest == null
+      ? (state.plan.newTrack.startAt ?? 1)
+      : latest.range.end + 1;
   return (after <= Quran.ayahCount
           ? unmemorized.firstAtOrAfter(after)
           : null) ??

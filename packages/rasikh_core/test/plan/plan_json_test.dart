@@ -98,6 +98,26 @@ void main() {
     });
   });
 
+  test('round-trips the new-memorization start point', () {
+    final plan = full.copyWith(
+      newTrack: const NewTrack(enabled: true, startAt: 5105),
+    );
+    expect(roundTrip(plan), plan);
+    expect(plan.toJson()['newTrack'], {
+      'enabled': true,
+      'amount': {'unit': 'ayahs', 'value': 5},
+      'startAt': 5105,
+    });
+    expect(
+      () => NewTrack.fromJson({
+        'enabled': true,
+        'amount': {'unit': 'ayahs', 'value': 5},
+        'startAt': 7000,
+      }),
+      throwsFormatException,
+    );
+  });
+
   test('round-trips every preset', () {
     for (final preset in PlanPreset.values) {
       final plan = preset.build(id: 'p', name: preset.name, createdAt: created);

@@ -1,5 +1,6 @@
 import '../calendar/local_date.dart';
 import '../json.dart';
+import '../quran/quran.dart';
 import 'rest_day.dart';
 import 'rule.dart';
 
@@ -50,6 +51,7 @@ final class NewTrack {
     required this.enabled,
     this.unit = AmountUnit.ayahs,
     this.value = 5,
+    this.startAt,
   });
 
   /// Parses the settings; throws a [FormatException] if invalid.
@@ -57,10 +59,15 @@ final class NewTrack {
     final amount = objectField(json, 'amount');
     final value = field<int>(amount, 'value');
     if (value < 1) throw FormatException('Amount must be positive', value);
+    final startAt = optionalField<int>(json, 'startAt');
+    if (startAt != null && (startAt < 1 || startAt > Quran.ayahCount)) {
+      throw FormatException('Invalid start ayah', startAt);
+    }
     return NewTrack(
       enabled: field<bool>(json, 'enabled'),
       unit: enumField(amount, 'unit', AmountUnit.values),
       value: value,
+      startAt: startAt,
     );
   }
 
@@ -76,10 +83,15 @@ final class NewTrack {
   /// Daily amount in [unit].
   final int value;
 
+  /// Global ayah index where new memorization starts while nothing has been
+  /// memorized yet, or null for the first unmemorized ayah of the Quran.
+  final int? startAt;
+
   /// JSON representation.
   Json toJson() => {
     'enabled': enabled,
     'amount': {'unit': unit.name, 'value': value},
+    'startAt': ?startAt,
   };
 
   @override
@@ -87,10 +99,11 @@ final class NewTrack {
       other is NewTrack &&
       other.enabled == enabled &&
       other.unit == unit &&
-      other.value == value;
+      other.value == value &&
+      other.startAt == startAt;
 
   @override
-  int get hashCode => Object.hash(enabled, unit, value);
+  int get hashCode => Object.hash(enabled, unit, value, startAt);
 }
 
 /// A memorization and revision plan.

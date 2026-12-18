@@ -43,6 +43,38 @@ void main() {
       );
     });
 
+    test('starts at startAt while nothing is memorized', () {
+      final plan = planWith(
+        NewTrack(enabled: true, startAt: AyahRef(67, 1).index),
+      );
+      expect(
+        newTask(plan, Log(), day1)!.ranges,
+        RangeSet.single(span(67, 1, 67, 5)),
+      );
+    });
+
+    test('startAt skips memorized material', () {
+      final plan = planWith(
+        NewTrack(enabled: true, startAt: AyahRef(67, 1).index),
+      );
+      final log = Log()..imported(day1, span(67, 1, 67, 10));
+      expect(
+        newTask(plan, log, day1)!.ranges,
+        RangeSet.single(span(67, 11, 67, 15)),
+      );
+    });
+
+    test('memorization history takes precedence over startAt', () {
+      final plan = planWith(
+        NewTrack(enabled: true, startAt: AyahRef(67, 1).index),
+      );
+      final log = Log()..memorized(day1, span(2, 1, 2, 5));
+      expect(
+        newTask(plan, log, day2)!.ranges,
+        RangeSet.single(span(2, 6, 2, 10)),
+      );
+    });
+
     test('follows the most recent memorization, not the first gap', () {
       final log = Log()
         ..memorized(day1, span(2, 1, 2, 5))

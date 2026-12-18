@@ -6,6 +6,7 @@ library;
 export 'src/calendar/hijri.dart';
 export 'src/calendar/local_date.dart';
 export 'src/collection/collection.dart';
+export 'src/engine/activity.dart' show Activity;
 export 'src/engine/build_day_plan.dart' show buildDayPlan;
 export 'src/engine/day_plan.dart';
 export 'src/engine/item_states.dart';
