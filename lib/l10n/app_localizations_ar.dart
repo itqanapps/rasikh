@@ -694,7 +694,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
-
-  @override
-  String get placeholderToday => 'مهام اليوم ستظهر هنا.';
 }

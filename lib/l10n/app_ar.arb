@@ -911,9 +911,5 @@
   "languageEnglish": "English",
   "@languageEnglish": {
     "description": "Name of the English language, always in English."
-  },
-  "placeholderToday": "مهام اليوم ستظهر هنا.",
-  "@placeholderToday": {
-    "description": "Temporary text on the Today tab until it is built."
   }
 }

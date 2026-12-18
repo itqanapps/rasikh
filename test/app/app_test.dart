@@ -26,7 +26,7 @@ void main() {
     await pumpApp(tester, db);
 
     expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.text('مهام اليوم ستظهر هنا.'), findsOneWidget);
+    expect(find.text('لا خطة بعد'), findsOneWidget);
 
     await tester.tap(find.text('الخطة'));
     await tester.pumpAndSettle();
@@ -44,7 +44,7 @@ void main() {
     await settings.set(SettingKeys.onboardingDone, true);
     await pumpApp(tester, db);
 
-    expect(find.text("Today's tasks will appear here."), findsOneWidget);
+    expect(find.text('No plan yet'), findsOneWidget);
     expect(find.text('Progress'), findsOneWidget);
     final direction = Directionality.of(
       tester.element(find.byType(Scaffold).last),

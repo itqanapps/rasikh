@@ -171,6 +171,5 @@
   "notifyEnabled": "Remind me every day",
   "notifyTime": "Time",
   "languageArabic": "العربية",
-  "languageEnglish": "English",
-  "placeholderToday": "Today's tasks will appear here."
+  "languageEnglish": "English"
 }

@@ -1126,12 +1126,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'English'**
   String get languageEnglish;
-
-  /// Temporary text on the Today tab until it is built.
-  ///
-  /// In ar, this message translates to:
-  /// **'مهام اليوم ستظهر هنا.'**
-  String get placeholderToday;
 }
 
 class _AppLocalizationsDelegate

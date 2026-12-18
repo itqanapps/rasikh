@@ -674,7 +674,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
-
-  @override
-  String get placeholderToday => 'Today\'s tasks will appear here.';
 }

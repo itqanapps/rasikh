@@ -51,6 +51,7 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, 'ابدأ');
 
+    expect(find.text('ورد اليوم'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
 
     final plan = (await PlanRepository(db).active())!;
@@ -81,7 +82,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tapText(tester, 'تخطَّ');
     }
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('ورد اليوم'), findsOneWidget);
     final plan = (await PlanRepository(db).active())!;
     expect(plan.rules, hasLength(3));
     expect(await EventsRepository(db).all(), isEmpty);
@@ -92,8 +93,12 @@ void main() {
     await pumpApp(tester, db);
     await tapText(tester, 'تخطَّ الإعداد');
 
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('لا خطة بعد'), findsOneWidget);
     expect(await PlanRepository(db).active(), isNull);
+
+    // Setup can be opened again from Today.
+    await tapText(tester, 'إعداد الخطة');
+    expect(find.text('ابدأ الإعداد'), findsOneWidget);
   });
 
   testWidgets('language choice switches the UI to English', (tester) async {
