@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart' show ThemeMode, TimeOfDay;
+import 'package:rasikh_core/rasikh_core.dart' show CalendarSystem;
 
 import '../shared/format/digits.dart';
+
+export 'package:rasikh_core/rasikh_core.dart' show CalendarSystem;
 
 /// UI language.
 enum AppLanguage { ar, en }
 
 /// Which calendars dates are shown in.
 enum CalendarDisplay { hijri, gregorian, both }
-
-/// A calendar system.
-enum CalendarSystem { hijri, gregorian }
 
 /// A typed app setting stored as a string under [key].
 ///

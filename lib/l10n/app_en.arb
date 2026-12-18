@@ -9,5 +9,17 @@
   "placeholderProgress": "The memorization map and stats will appear here.",
   "placeholderPlan": "The plan summary and editor will appear here.",
   "placeholderMore": "History, settings and export will appear here.",
-  "infoButtonTooltip": "Explain"
+  "infoButtonTooltip": "Explain",
+  "rangesAndMore": "{shown}, and {count, plural, =1{1 more range} other{{countText} more ranges}}",
+  "pageNote": "p. {page}",
+  "pageSpanNote": "pp. {from}–{to}",
+  "pageCount": "{count, plural, =1{1 page} other{{text} pages}}",
+  "ayahCount": "{count, plural, =1{1 ayah} other{{text} ayahs}}",
+  "weekdayShortPattern": "EEE",
+  "hijriMonth": "{month, select, 1{Muharram} 2{Safar} 3{Rabi' al-Awwal} 4{Rabi' al-Akhir} 5{Jumada al-Ula} 6{Jumada al-Akhirah} 7{Rajab} 8{Sha'ban} 9{Ramadan} 10{Shawwal} 11{Dhu al-Qa'dah} 12{Dhu al-Hijjah} other{}}",
+  "dayMonthYear": "{day} {month} {year}",
+  "dayMonth": "{day} {month}",
+  "twoDates": "{first}, {second}",
+  "weekdayDate": "{weekday}, {date}",
+  "listSeparator": ", "
 }

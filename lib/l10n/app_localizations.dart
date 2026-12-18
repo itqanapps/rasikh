@@ -154,6 +154,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'شرح'**
   String get infoButtonTooltip;
+
+  /// A list of Quran ranges followed by how many more are not listed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{shown}، و{count, plural, =1{مقطع آخر} =2{مقطعان آخران} few{{countText} مقاطع أخرى} many{{countText} مقطعًا آخر} other{{countText} مقطع آخر}}'**
+  String rangesAndMore(String shown, int count, String countText);
+
+  /// The mushaf page of a range. page is already formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ص {page}'**
+  String pageNote(String page);
+
+  /// The mushaf pages a range spans. Numbers are already formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ص {from}–{to}'**
+  String pageSpanNote(String from, String to);
+
+  /// An amount of pages; text is the formatted number (may be fractional, e.g. 1.5).
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{صفحة واحدة} =2{صفحتان} few{{text} صفحات} many{{text} صفحة} other{{text} صفحة}}'**
+  String pageCount(num count, String text);
+
+  /// A number of ayahs; text is the formatted number.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{آية واحدة} =2{آيتان} few{{text} آيات} many{{text} آية} other{{text} آية}}'**
+  String ayahCount(int count, String text);
+
+  /// intl DateFormat pattern for the short weekday label in the day strip. Do not translate the letters, only pick a pattern.
+  ///
+  /// In ar, this message translates to:
+  /// **'EEEEE'**
+  String get weekdayShortPattern;
+
+  /// Name of a Hijri month (1..12).
+  ///
+  /// In ar, this message translates to:
+  /// **'{month, select, 1{محرم} 2{صفر} 3{ربيع الأول} 4{ربيع الآخر} 5{جمادى الأولى} 6{جمادى الآخرة} 7{رجب} 8{شعبان} 9{رمضان} 10{شوال} 11{ذو القعدة} 12{ذو الحجة} other{}}'**
+  String hijriMonth(String month);
+
+  /// A date: day number, month name, year.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} {month} {year}'**
+  String dayMonthYear(String day, String month, String year);
+
+  /// A date without year.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} {month}'**
+  String dayMonth(String day, String month);
+
+  /// The same day in two calendars, prominent first.
+  ///
+  /// In ar, this message translates to:
+  /// **'{first}، {second}'**
+  String twoDates(String first, String second);
+
+  /// A date with its weekday name.
+  ///
+  /// In ar, this message translates to:
+  /// **'{weekday} {date}'**
+  String weekdayDate(String weekday, String date);
+
+  /// Separator between items of a list, with its trailing space.
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listSeparator;
 }
 
 class _AppLocalizationsDelegate

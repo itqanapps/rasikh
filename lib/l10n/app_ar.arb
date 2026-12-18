@@ -39,5 +39,133 @@
   "infoButtonTooltip": "شرح",
   "@infoButtonTooltip": {
     "description": "Tooltip of the (i) button that shows or hides a section explanation."
+  },
+  "rangesAndMore": "{shown}، و{count, plural, =1{مقطع آخر} =2{مقطعان آخران} few{{countText} مقاطع أخرى} many{{countText} مقطعًا آخر} other{{countText} مقطع آخر}}",
+  "@rangesAndMore": {
+    "description": "A list of Quran ranges followed by how many more are not listed.",
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "pageNote": "ص {page}",
+  "@pageNote": {
+    "description": "The mushaf page of a range. page is already formatted.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "pageSpanNote": "ص {from}–{to}",
+  "@pageSpanNote": {
+    "description": "The mushaf pages a range spans. Numbers are already formatted.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pageCount": "{count, plural, =1{صفحة واحدة} =2{صفحتان} few{{text} صفحات} many{{text} صفحة} other{{text} صفحة}}",
+  "@pageCount": {
+    "description": "An amount of pages; text is the formatted number (may be fractional, e.g. 1.5).",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahCount": "{count, plural, =1{آية واحدة} =2{آيتان} few{{text} آيات} many{{text} آية} other{{text} آية}}",
+  "@ayahCount": {
+    "description": "A number of ayahs; text is the formatted number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayShortPattern": "EEEEE",
+  "@weekdayShortPattern": {
+    "description": "intl DateFormat pattern for the short weekday label in the day strip. Do not translate the letters, only pick a pattern."
+  },
+  "hijriMonth": "{month, select, 1{محرم} 2{صفر} 3{ربيع الأول} 4{ربيع الآخر} 5{جمادى الأولى} 6{جمادى الآخرة} 7{رجب} 8{شعبان} 9{رمضان} 10{شوال} 11{ذو القعدة} 12{ذو الحجة} other{}}",
+  "@hijriMonth": {
+    "description": "Name of a Hijri month (1..12).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMonthYear": "{day} {month} {year}",
+  "@dayMonthYear": {
+    "description": "A date: day number, month name, year.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMonth": "{day} {month}",
+  "@dayMonth": {
+    "description": "A date without year.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "twoDates": "{first}، {second}",
+  "@twoDates": {
+    "description": "The same day in two calendars, prominent first.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayDate": "{weekday} {date}",
+  "@weekdayDate": {
+    "description": "A date with its weekday name.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "listSeparator": "، ",
+  "@listSeparator": {
+    "description": "Separator between items of a list, with its trailing space."
   }
 }

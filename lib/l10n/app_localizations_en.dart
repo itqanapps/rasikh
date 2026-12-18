@@ -40,4 +40,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoButtonTooltip => 'Explain';
+
+  @override
+  String rangesAndMore(String shown, int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText more ranges',
+      one: '1 more range',
+    );
+    return '$shown, and $_temp0';
+  }
+
+  @override
+  String pageNote(String page) {
+    return 'p. $page';
+  }
+
+  @override
+  String pageSpanNote(String from, String to) {
+    return 'pp. $from–$to';
+  }
+
+  @override
+  String pageCount(num count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayahCount(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$text ayahs',
+      one: '1 ayah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekdayShortPattern => 'EEE';
+
+  @override
+  String hijriMonth(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Muharram',
+      '2': 'Safar',
+      '3': 'Rabi\' al-Awwal',
+      '4': 'Rabi\' al-Akhir',
+      '5': 'Jumada al-Ula',
+      '6': 'Jumada al-Akhirah',
+      '7': 'Rajab',
+      '8': 'Sha\'ban',
+      '9': 'Ramadan',
+      '10': 'Shawwal',
+      '11': 'Dhu al-Qa\'dah',
+      '12': 'Dhu al-Hijjah',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String dayMonthYear(String day, String month, String year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String dayMonth(String day, String month) {
+    return '$day $month';
+  }
+
+  @override
+  String twoDates(String first, String second) {
+    return '$first, $second';
+  }
+
+  @override
+  String weekdayDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
+  String get listSeparator => ', ';
 }
