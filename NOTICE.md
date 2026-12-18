@@ -20,4 +20,4 @@ The full license text sits next to each family as `OFL.txt`. Files were renamed 
 
 Page, juz, hizb and rub' boundaries, ayah counts and surah names for the Madani 604-page mushaf
 are derived from [quran_android](https://github.com/quran/quran_android) (Quran for Android),
-licensed under the GNU General Public License v3.0. (Added in a later development phase.)
+licensed under the GNU General Public License v3.0.
