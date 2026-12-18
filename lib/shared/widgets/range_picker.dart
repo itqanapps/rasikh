@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh_core/rasikh_core.dart';
@@ -96,7 +98,7 @@ class _RangePickerState extends ConsumerState<RangePicker> {
       if (_unit == RangeUnit.pages) {
         _toPage = (_toPage + 1).clamp(_fromPage, _layout.pageCount);
       } else {
-        final extra = (s.length * 0.4).ceil().clamp(1, 1 << 20);
+        final extra = math.max(1, (s.length * 0.4).ceil());
         _toAyah = (_toAyah + extra).clamp(
           _fromAyah,
           Quran.surah(_surah).ayahCount,
