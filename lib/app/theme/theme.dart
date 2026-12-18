@@ -1,0 +1,78 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'tokens.dart';
+import 'typography.dart';
+
+/// Builds the app theme for [brightness] from the design tokens.
+///
+/// [arabic] selects the UI font order (see [buildTextTheme]).
+ThemeData buildTheme(Brightness brightness, {required bool arabic}) {
+  final c = brightness == Brightness.light ? AppColors.light : AppColors.dark;
+  final scheme =
+      ColorScheme.fromSeed(
+        seedColor: c.primary,
+        brightness: brightness,
+      ).copyWith(
+        primary: c.primary,
+        onPrimary: brightness == Brightness.light ? Colors.white : c.background,
+        primaryContainer: c.primarySoft,
+        onPrimaryContainer: c.primary,
+        surface: c.surface,
+        onSurface: c.ink,
+        onSurfaceVariant: c.muted,
+        outline: c.line,
+        outlineVariant: c.line,
+        inverseSurface: c.ink,
+        onInverseSurface: c.background,
+      );
+  final base = ThemeData(brightness: brightness, colorScheme: scheme);
+  final textTheme = buildTextTheme(base.textTheme, arabic: arabic);
+
+  return base.copyWith(
+    scaffoldBackgroundColor: c.background,
+    textTheme: textTheme,
+    dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
+    appBarTheme: AppBarTheme(
+      backgroundColor: c.background,
+      foregroundColor: c.ink,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+    ),
+    cardTheme: CardThemeData(
+      color: c.surface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadii.card),
+        side: BorderSide(color: c.line),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: c.navBar,
+      surfaceTintColor: Colors.transparent,
+      indicatorColor: c.primarySoft,
+      elevation: 0,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected) ? c.primary : c.muted,
+        ),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => textTheme.labelMedium!.copyWith(
+          fontSize: 12,
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w600
+              : FontWeight.w400,
+          color: states.contains(WidgetState.selected) ? c.primary : c.muted,
+        ),
+      ),
+    ),
+    extensions: [c],
+  );
+}
+
+/// Shortcuts to the app's theme extensions.
+extension AppThemeContext on BuildContext {
+  AppColors get colors => Theme.of(this).extension<AppColors>()!;
+}
