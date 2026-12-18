@@ -21,3 +21,8 @@ The full license text sits next to each family as `OFL.txt`. Files were renamed 
 Page, juz, hizb and rub' boundaries, ayah counts and surah names for the Madani 604-page mushaf
 are derived from [quran_android](https://github.com/quran/quran_android) (Quran for Android),
 licensed under the GNU General Public License v3.0.
+
+## SQLite (public domain)
+
+`third_party/sqlite/` holds the unmodified [SQLite](https://sqlite.org) amalgamation, which is in
+the public domain. It is compiled into the app as its database engine.

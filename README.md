@@ -19,10 +19,19 @@ flutter run                  # on a connected device or emulator
 flutter build apk --debug
 ```
 
+After changing the database schema (`lib/data/database.dart`), regenerate code and
+schema snapshots:
+
+```sh
+dart run build_runner build
+dart run drift_dev make-migrations
+```
+
 ## Layout
 
 - `lib/`: the Flutter app (UI, storage).
 - `packages/rasikh_core/`: pure Dart core (Quran structure, scheduling engine).
+- `third_party/sqlite/`: SQLite source, compiled at build time (no prebuilt binaries).
 
 ## License
 
