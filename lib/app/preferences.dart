@@ -1,26 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The UI locale. Arabic by default; later backed by the settings repository.
-final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
-  LocaleNotifier.new,
+import '../data/providers.dart';
+import '../shared/format/digits.dart';
+
+/// The UI locale, from the stored language setting (Arabic by default).
+final localeProvider = Provider<Locale>(
+  (ref) => Locale(ref.watch(settingsProvider.select((s) => s.language)).name),
 );
 
-class LocaleNotifier extends Notifier<Locale> {
-  @override
-  Locale build() => const Locale('ar');
-
-  void set(Locale locale) => state = locale;
-}
-
-/// Light, dark or follow the system (default).
-final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
-  ThemeModeNotifier.new,
+/// Light, dark or follow the system (default), from settings.
+final themeModeProvider = Provider<ThemeMode>(
+  (ref) => ref.watch(settingsProvider.select((s) => s.themeMode)),
 );
 
-class ThemeModeNotifier extends Notifier<ThemeMode> {
-  @override
-  ThemeMode build() => ThemeMode.system;
-
-  void set(ThemeMode mode) => state = mode;
-}
+/// How numbers are displayed (Arabic-Indic by default), from settings.
+final digitStyleProvider = Provider<DigitStyle>(
+  (ref) => ref.watch(settingsProvider.select((s) => s.digits)),
+);

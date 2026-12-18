@@ -1,5 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 /// How numbers are displayed.
 enum DigitStyle {
   /// Arabic-Indic digits: ٠١٢٣٤٥٦٧٨٩ (default).
@@ -31,16 +29,3 @@ String applyDigitStyle(String input, DigitStyle style) {
 /// Formats an integer in [style], without grouping separators.
 String formatInt(int value, DigitStyle style) =>
     applyDigitStyle(value.toString(), style);
-
-/// The current digit style. Defaults to Arabic-Indic; later backed by
-/// the settings repository.
-final digitStyleProvider = NotifierProvider<DigitStyleNotifier, DigitStyle>(
-  DigitStyleNotifier.new,
-);
-
-class DigitStyleNotifier extends Notifier<DigitStyle> {
-  @override
-  DigitStyle build() => DigitStyle.arabicIndic;
-
-  void set(DigitStyle style) => state = style;
-}

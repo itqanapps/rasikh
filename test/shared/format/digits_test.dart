@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rasikh/shared/format/digits.dart';
 
@@ -31,13 +30,5 @@ void main() {
     expect(formatInt(604, DigitStyle.arabicIndic), '٦٠٤');
     expect(formatInt(-7, DigitStyle.arabicIndic), '-٧');
     expect(formatInt(6236, DigitStyle.western), '6236');
-  });
-
-  test('digitStyleProvider defaults to Arabic-Indic and can be changed', () {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    expect(container.read(digitStyleProvider), DigitStyle.arabicIndic);
-    container.read(digitStyleProvider.notifier).set(DigitStyle.western);
-    expect(container.read(digitStyleProvider), DigitStyle.western);
   });
 }

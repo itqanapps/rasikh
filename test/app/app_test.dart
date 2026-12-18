@@ -2,13 +2,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/app/app.dart';
-import 'package:rasikh/app/preferences.dart';
+import 'package:rasikh/data/providers.dart';
+import 'package:rasikh/data/settings.dart';
+import 'package:rasikh/data/settings_repository.dart';
+
+import '../data/test_db.dart';
 
 void main() {
   testWidgets('starts on Today in Arabic RTL and switches tabs', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: RasikhApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(memoryDatabase())],
+        child: const RasikhApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(NavigationBar), findsOneWidget);
@@ -28,9 +37,10 @@ void main() {
   });
 
   testWidgets('English locale is LTR', (tester) async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    container.read(localeProvider.notifier).set(const Locale('en'));
+    final db = memoryDatabase();
+    final settings = SettingsRepository(db);
+    await settings.set(SettingKeys.language, AppLanguage.en);
+    final container = testContainer(db: db, initial: await settings.load());
     await tester.pumpWidget(
       UncontrolledProviderScope(container: container, child: const RasikhApp()),
     );
