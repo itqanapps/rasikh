@@ -53,3 +53,6 @@ app.*.map.json
 
 # Firebase project config for beta builds (kept out of the public repository)
 google-services.json
+
+# Local assistant tooling config
+/.mcp.json
