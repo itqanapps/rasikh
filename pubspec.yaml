@@ -38,8 +38,10 @@ flutter:
   # Android build flavor used when none is given (see android/app/build.gradle.kts).
   default-flavor: fdroid
 
-  # Font licenses, shown on the license page.
+  # Font licenses, shown on the license page, and the in-app logo tiles.
   assets:
+    - assets/brand/app_mark_light.png
+    - assets/brand/app_mark_dark.png
     - assets/fonts/amiri/OFL.txt
     - assets/fonts/inter/OFL.txt
     - assets/fonts/noto_kufi_arabic/OFL.txt
