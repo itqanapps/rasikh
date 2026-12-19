@@ -2599,5 +2599,61 @@
   "recommendedWhyNothing": "لم تحدّد ما تحفظه بعد. تظهر المراجعة حين تضيفه من «التقدّم».",
   "@recommendedWhyNothing": {
     "description": "Setup: recommended plan when nothing is memorized and no new memorization."
+  },
+  "tourStepOf": "{n} من {total}",
+  "@tourStepOf": {
+    "description": "App tour: step counter.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tourSkip": "تخطَّ الجولة",
+  "@tourSkip": {
+    "description": "App tour: end the tour now."
+  },
+  "tourNext": "التالي",
+  "@tourNext": {
+    "description": "App tour: next step."
+  },
+  "tourDone": "فهمت",
+  "@tourDone": {
+    "description": "App tour: last step button."
+  },
+  "tourTaskTitle": "ورد اليوم",
+  "@tourTaskTitle": {
+    "description": "App tour: title of the step about today's tasks."
+  },
+  "tourTaskBody": "يقترح راسخ كل يوم ما تحفظه وما تراجعه. «تم» يسجّل ما أنجزته، و«تعديل» يغيّر المقطع إن قرأت غيره، و«ليس اليوم» يؤجّله دون حرج.",
+  "@tourTaskBody": {
+    "description": "App tour: today's tasks and their actions."
+  },
+  "tourDaysTitle": "شريط الأيام",
+  "@tourDaysTitle": {
+    "description": "App tour: title of the step about the day strip."
+  },
+  "tourDaysBody": "الأيام الماضية تُظهر ما أنجزته، والقادمة ما هو مخطّط. اضغط يومًا لتراه أو تعدّله، أو لتجعله يوم راحة.",
+  "@tourDaysBody": {
+    "description": "App tour: the day strip."
+  },
+  "tourProgressBody": "خريطة حفظك بالسور والأجزاء والأحزاب، وإحصاءاتك.",
+  "@tourProgressBody": {
+    "description": "App tour: the Progress tab."
+  },
+  "tourPlanBody": "خطتك بكلمات واضحة. من هنا تغيّر مقدار الحفظ وقواعد المراجعة وأيام الراحة.",
+  "@tourPlanBody": {
+    "description": "App tour: the Plan tab."
+  },
+  "tourMoreBody": "السجل والإعدادات والتذكير والنسخ الاحتياطي. ومن هنا تعيد هذه الجولة متى شئت.",
+  "@tourMoreBody": {
+    "description": "App tour: the More tab."
+  },
+  "tourReplay": "إعادة جولة التعريف",
+  "@tourReplay": {
+    "description": "More: row that starts the app tour again."
   }
 }

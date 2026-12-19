@@ -504,5 +504,17 @@
   "recommendedWhyWeekly": "Because you are only revising and the amount is small: you go over all of it every week.",
   "recommendedWhyJuz": "Because you are only revising: a juz a day, so you go over everything in as many days as you have juz.",
   "recommendedWhyMonthly": "Because you know all or most of the Quran: a khatm every month, about a juz a day.",
-  "recommendedWhyNothing": "You haven't marked anything as memorized yet. Revision appears once you add it in Progress."
+  "recommendedWhyNothing": "You haven't marked anything as memorized yet. Revision appears once you add it in Progress.",
+  "tourStepOf": "{n} of {total}",
+  "tourSkip": "Skip tour",
+  "tourNext": "Next",
+  "tourDone": "Got it",
+  "tourTaskTitle": "Today's tasks",
+  "tourTaskBody": "Each day Rasikh suggests what to memorize and revise. Done records it, Adjust changes the range if you read something else, and Not today puts it off, no harm done.",
+  "tourDaysTitle": "Your days",
+  "tourDaysBody": "Past days show what you did, coming days what is planned. Tap a day to see or change it, or to make it a rest day.",
+  "tourProgressBody": "Your memorization map by surah, juz and hizb, and your statistics.",
+  "tourPlanBody": "Your plan in plain words. Change the daily amount, the revision rules and rest days here.",
+  "tourMoreBody": "History, settings, reminders and backups. You can replay this tour from here any time.",
+  "tourReplay": "Replay app tour"
 }

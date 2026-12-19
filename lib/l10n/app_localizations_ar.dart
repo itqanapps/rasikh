@@ -1953,4 +1953,47 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recommendedWhyNothing =>
       'لم تحدّد ما تحفظه بعد. تظهر المراجعة حين تضيفه من «التقدّم».';
+
+  @override
+  String tourStepOf(String n, String total) {
+    return '$n من $total';
+  }
+
+  @override
+  String get tourSkip => 'تخطَّ الجولة';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourDone => 'فهمت';
+
+  @override
+  String get tourTaskTitle => 'ورد اليوم';
+
+  @override
+  String get tourTaskBody =>
+      'يقترح راسخ كل يوم ما تحفظه وما تراجعه. «تم» يسجّل ما أنجزته، و«تعديل» يغيّر المقطع إن قرأت غيره، و«ليس اليوم» يؤجّله دون حرج.';
+
+  @override
+  String get tourDaysTitle => 'شريط الأيام';
+
+  @override
+  String get tourDaysBody =>
+      'الأيام الماضية تُظهر ما أنجزته، والقادمة ما هو مخطّط. اضغط يومًا لتراه أو تعدّله، أو لتجعله يوم راحة.';
+
+  @override
+  String get tourProgressBody =>
+      'خريطة حفظك بالسور والأجزاء والأحزاب، وإحصاءاتك.';
+
+  @override
+  String get tourPlanBody =>
+      'خطتك بكلمات واضحة. من هنا تغيّر مقدار الحفظ وقواعد المراجعة وأيام الراحة.';
+
+  @override
+  String get tourMoreBody =>
+      'السجل والإعدادات والتذكير والنسخ الاحتياطي. ومن هنا تعيد هذه الجولة متى شئت.';
+
+  @override
+  String get tourReplay => 'إعادة جولة التعريف';
 }

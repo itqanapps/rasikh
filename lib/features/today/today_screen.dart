@@ -5,6 +5,7 @@ import '../../app/clock.dart';
 import '../../app/theme/typography.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/format/formatters.dart';
+import '../tour/tour_controller.dart';
 import 'today_controller.dart';
 import 'widgets/day_details.dart';
 import 'widgets/day_strip.dart';
@@ -65,7 +66,10 @@ class TodayScreen extends ConsumerWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 8, bottom: 12),
-                      child: DayStrip(view: view),
+                      child: KeyedSubtree(
+                        key: ref.watch(tourKeysProvider).dayStrip,
+                        child: DayStrip(view: view),
+                      ),
                     ),
                     Expanded(
                       child: ListView(

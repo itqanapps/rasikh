@@ -183,6 +183,14 @@ abstract final class SettingKeys {
     _boolToString,
   );
 
+  /// Whether the app tour was shown (finished or skipped).
+  static const tourSeen = Setting<bool>(
+    'tourSeen',
+    false,
+    _parseBool,
+    _boolToString,
+  );
+
   /// Show a prompt when a new version is found. On by default.
   static const updatePrompts = Setting<bool>(
     'updatePrompts',
@@ -218,6 +226,7 @@ abstract final class SettingKeys {
   /// Settings that belong to this installation rather than to the user's
   /// data: not exported, and kept when a backup is imported.
   static const deviceOnly = [
+    tourSeen,
     updatePrompts,
     updateLastCheck,
     updateRemindAfter,
@@ -258,6 +267,7 @@ final class AppSettings {
   bool get estimatedCompletion => get(SettingKeys.estimatedCompletion);
   String get mushafLayout => get(SettingKeys.mushafLayout);
   bool get onboardingDone => get(SettingKeys.onboardingDone);
+  bool get tourSeen => get(SettingKeys.tourSeen);
   bool get updatePrompts => get(SettingKeys.updatePrompts);
   DateTime? get updateLastCheck => get(SettingKeys.updateLastCheck);
   DateTime? get updateRemindAfter => get(SettingKeys.updateRemindAfter);

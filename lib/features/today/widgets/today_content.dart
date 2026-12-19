@@ -9,6 +9,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
 import '../../../shared/format/plan_text.dart';
+import '../../tour/tour_controller.dart';
 import '../today_actions.dart';
 import '../today_view.dart';
 import 'task_card.dart';
@@ -98,7 +99,17 @@ class TodayContent extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
         ],
         for (final t in tasks) ...[
-          t.done ? DoneTaskRow(task: t) : TaskCard(view: view, task: t.task),
+          if (t.done)
+            DoneTaskRow(task: t)
+          else
+            TaskCard(
+              // The app tour points at the first open task.
+              key: t == tasks.firstWhere((t) => !t.done)
+                  ? ref.watch(tourKeysProvider).task
+                  : null,
+              view: view,
+              task: t.task,
+            ),
           const SizedBox(height: AppSpacing.md),
         ],
         for (final s in view.skippedToday)

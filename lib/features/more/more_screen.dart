@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_info.dart';
+import '../../app/router.dart';
 import '../../app/theme/typography.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/list_card.dart';
@@ -12,6 +14,7 @@ import '../history/history_screen.dart';
 import '../progress/stats_screen.dart';
 import '../settings/reminder_settings.dart';
 import '../settings/settings_sections.dart';
+import '../tour/tour_controller.dart';
 import '../updates/update_settings.dart';
 import '../../services/updates/update_source.dart';
 
@@ -74,6 +77,13 @@ class MoreScreen extends ConsumerWidget {
             settingsGap,
             ListCard(
               children: [
+                ListRow(
+                  title: l10n.tourReplay,
+                  onTap: () {
+                    context.go(AppRoutes.today);
+                    ref.read(tourProvider.notifier).start();
+                  },
+                ),
                 ListRow(
                   title: l10n.feedbackTitle,
                   onTap: () => openFeedback(context),

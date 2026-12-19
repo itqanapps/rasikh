@@ -3124,6 +3124,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم تحدّد ما تحفظه بعد. تظهر المراجعة حين تضيفه من «التقدّم».'**
   String get recommendedWhyNothing;
+
+  /// App tour: step counter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} من {total}'**
+  String tourStepOf(String n, String total);
+
+  /// App tour: end the tour now.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطَّ الجولة'**
+  String get tourSkip;
+
+  /// App tour: next step.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get tourNext;
+
+  /// App tour: last step button.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت'**
+  String get tourDone;
+
+  /// App tour: title of the step about today's tasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم'**
+  String get tourTaskTitle;
+
+  /// App tour: today's tasks and their actions.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقترح راسخ كل يوم ما تحفظه وما تراجعه. «تم» يسجّل ما أنجزته، و«تعديل» يغيّر المقطع إن قرأت غيره، و«ليس اليوم» يؤجّله دون حرج.'**
+  String get tourTaskBody;
+
+  /// App tour: title of the step about the day strip.
+  ///
+  /// In ar, this message translates to:
+  /// **'شريط الأيام'**
+  String get tourDaysTitle;
+
+  /// App tour: the day strip.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام الماضية تُظهر ما أنجزته، والقادمة ما هو مخطّط. اضغط يومًا لتراه أو تعدّله، أو لتجعله يوم راحة.'**
+  String get tourDaysBody;
+
+  /// App tour: the Progress tab.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة حفظك بالسور والأجزاء والأحزاب، وإحصاءاتك.'**
+  String get tourProgressBody;
+
+  /// App tour: the Plan tab.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطتك بكلمات واضحة. من هنا تغيّر مقدار الحفظ وقواعد المراجعة وأيام الراحة.'**
+  String get tourPlanBody;
+
+  /// App tour: the More tab.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل والإعدادات والتذكير والنسخ الاحتياطي. ومن هنا تعيد هذه الجولة متى شئت.'**
+  String get tourMoreBody;
+
+  /// More: row that starts the app tour again.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة جولة التعريف'**
+  String get tourReplay;
 }
 
 class _AppLocalizationsDelegate

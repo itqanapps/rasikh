@@ -1926,4 +1926,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recommendedWhyNothing =>
       'You haven\'t marked anything as memorized yet. Revision appears once you add it in Progress.';
+
+  @override
+  String tourStepOf(String n, String total) {
+    return '$n of $total';
+  }
+
+  @override
+  String get tourSkip => 'Skip tour';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourDone => 'Got it';
+
+  @override
+  String get tourTaskTitle => 'Today\'s tasks';
+
+  @override
+  String get tourTaskBody =>
+      'Each day Rasikh suggests what to memorize and revise. Done records it, Adjust changes the range if you read something else, and Not today puts it off, no harm done.';
+
+  @override
+  String get tourDaysTitle => 'Your days';
+
+  @override
+  String get tourDaysBody =>
+      'Past days show what you did, coming days what is planned. Tap a day to see or change it, or to make it a rest day.';
+
+  @override
+  String get tourProgressBody =>
+      'Your memorization map by surah, juz and hizb, and your statistics.';
+
+  @override
+  String get tourPlanBody =>
+      'Your plan in plain words. Change the daily amount, the revision rules and rest days here.';
+
+  @override
+  String get tourMoreBody =>
+      'History, settings, reminders and backups. You can replay this tour from here any time.';
+
+  @override
+  String get tourReplay => 'Replay app tour';
 }
