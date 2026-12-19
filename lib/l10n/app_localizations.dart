@@ -1175,6 +1175,12 @@ abstract class AppLocalizations {
   /// **'{name}، {state}'**
   String mapCellLabel(String name, String state);
 
+  /// Accessible label of a map legend item: tapping it highlights only the cells in that state (tapping again shows all).
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار «{state}» فقط'**
+  String mapShowOnly(String state);
+
   /// Progress tile under the memorized juz amount; percent is formatted.
   ///
   /// In ar, this message translates to:

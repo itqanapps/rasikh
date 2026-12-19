@@ -28,6 +28,18 @@ class MapDivision extends Notifier<QuranDivision> {
   void select(QuranDivision division) => state = division;
 }
 
+/// The map state picked in the legend to highlight, if any.
+final mapHighlightProvider = NotifierProvider<MapHighlight, UnitState?>(
+  MapHighlight.new,
+);
+
+class MapHighlight extends Notifier<UnitState?> {
+  @override
+  UnitState? build() => null;
+
+  void select(UnitState? state) => this.state = state;
+}
+
 /// The Progress tab: summary, memorization map and a link to the stats.
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -37,6 +49,7 @@ class ProgressScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final view = ref.watch(progressViewProvider);
     final division = ref.watch(mapDivisionProvider);
+    final highlight = ref.watch(mapHighlightProvider);
     final c = context.colors;
 
     return Scaffold(
@@ -64,9 +77,12 @@ class ProgressScreen extends ConsumerWidget {
                 selected: division,
                 onChanged: ref.read(mapDivisionProvider.notifier).select,
               ),
-              const SizedBox(height: 14),
-              const MapLegend(),
-              const SizedBox(height: 14),
+              const SizedBox(height: 4),
+              MapLegend(
+                selected: highlight,
+                onSelect: ref.read(mapHighlightProvider.notifier).select,
+              ),
+              const SizedBox(height: 4),
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
@@ -77,6 +93,7 @@ class ProgressScreen extends ConsumerWidget {
                 child: MemorizationMap(
                   view: view,
                   division: division,
+                  highlight: highlight,
                   onTap: (unit) =>
                       showUnitSheet(context, division: division, unit: unit),
                 ),

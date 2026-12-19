@@ -23,31 +23,97 @@ String unitName(
   _ => l10n.hizbCell(n(unit)),
 };
 
-/// The legend of the map states, with the same shapes as the cells.
+/// The legend of the map states. Tapping an item highlights the cells in
+/// that state; tapping it again shows all.
 class MapLegend extends StatelessWidget {
-  const MapLegend({super.key});
+  const MapLegend({super.key, required this.selected, required this.onSelect});
+
+  /// The highlighted state, if any.
+  final UnitState? selected;
+  final ValueChanged<UnitState?> onSelect;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     return Wrap(
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.xs,
       children: [
         for (final state in UnitState.values)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              StateSwatch(state: state),
-              const SizedBox(width: 6),
-              Text(
-                l10n.unitStateLabel(state),
-                style: TextStyle(fontSize: 12, color: c.inkSoft),
-              ),
-            ],
+          _LegendItem(
+            state: state,
+            label: l10n.unitStateLabel(state),
+            selected: state == selected,
+            onTap: () => onSelect(state == selected ? null : state),
+            colors: c,
+            semanticLabel: l10n.mapShowOnly(l10n.unitStateLabel(state)),
           ),
       ],
+    );
+  }
+}
+
+class _LegendItem extends StatelessWidget {
+  const _LegendItem({
+    required this.state,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.colors,
+    required this.semanticLabel,
+  });
+
+  final UnitState state;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final AppColors colors;
+  final String semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = colors;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadii.cardSmall),
+        child: SizedBox(
+          height: 48,
+          child: Center(
+            widthFactor: 1,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              height: 32,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
+                color: selected ? c.primarySoft : Colors.transparent,
+                border: Border.all(
+                  color: selected ? c.primary : Colors.transparent,
+                ),
+                borderRadius: BorderRadius.circular(AppRadii.cardSmall),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  StateSwatch(state: state),
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: selected ? FontWeight.w600 : null,
+                      color: selected ? c.ink : c.inkSoft,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -59,11 +125,15 @@ class MemorizationMap extends ConsumerWidget {
     required this.view,
     required this.division,
     required this.onTap,
+    this.highlight,
   });
 
   final ProgressView view;
   final QuranDivision division;
   final ValueChanged<int> onTap;
+
+  /// When set, cells in other states are dimmed.
+  final UnitState? highlight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,29 +154,33 @@ class MemorizationMap extends ConsumerWidget {
         button: true,
         label: l10n.mapCellLabel(name, l10n.unitStateLabel(state)),
         excludeSemantics: true,
-        child: CustomPaint(
-          painter: UnitStatePainter(
-            state: state,
-            colors: c,
-            textDirection: Directionality.of(context),
-            radius: 8,
-            edgeGap: 9,
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            shape: shape,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => onTap(unit),
-              child: SizedBox(
-                height: height,
-                child: Center(
-                  child: Text(
-                    ref.number(unit),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: onUnitState(c, state),
+        child: AnimatedOpacity(
+          opacity: highlight == null || highlight == state ? 1 : 0.2,
+          duration: const Duration(milliseconds: 150),
+          child: CustomPaint(
+            painter: UnitStatePainter(
+              state: state,
+              colors: c,
+              textDirection: Directionality.of(context),
+              radius: 8,
+              edgeGap: 9,
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              shape: shape,
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => onTap(unit),
+                child: SizedBox(
+                  height: height,
+                  child: Center(
+                    child: Text(
+                      ref.number(unit),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: onUnitState(c, state),
+                      ),
                     ),
                   ),
                 ),

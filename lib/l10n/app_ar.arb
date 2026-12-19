@@ -962,6 +962,15 @@
       }
     }
   },
+  "mapShowOnly": "إظهار «{state}» فقط",
+  "@mapShowOnly": {
+    "description": "Accessible label of a map legend item: tapping it highlights only the cells in that state (tapping again shows all).",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "summaryJuz": "جزء محفوظ ({percent}٪)",
   "@summaryJuz": {
     "description": "Progress tile under the memorized juz amount; percent is formatted.",

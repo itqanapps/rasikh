@@ -61,6 +61,15 @@ void main() {
     ),
   );
 
+  double opacityOf(WidgetTester tester, String label) => tester
+      .widget<AnimatedOpacity>(
+        find.descendant(
+          of: find.bySemanticsLabel(label),
+          matching: find.byType(AnimatedOpacity),
+        ),
+      )
+      .opacity;
+
   testWidgets('partial cells are half filled, due cells carry a mark', (
     tester,
   ) async {
@@ -108,6 +117,75 @@ void main() {
       tester.renderObject<RenderBox>(cellPaint('الجزء ٣٠، راسخ')),
       isNot(paints..path()),
     );
+
+    // The legend uses the same shapes.
+    expect(
+      find.descendant(
+        of: find.bySemanticsLabel('إظهار «جزئي» فقط'),
+        matching: find.byType(StateSwatch),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('legend tap highlights one state', (tester) async {
+    final db = memoryDatabase();
+    await seedWithDue(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+    const showDue = 'إظهار «يحتاج مراجعة» فقط';
+    const showEstablished = 'إظهار «راسخ» فقط';
+    const mulk = 'سورة الملك، يحتاج مراجعة';
+    const nas = 'سورة الناس، راسخ';
+    const fatiha = 'سورة الفاتحة، قيد التثبيت';
+
+    expect(tester.getSize(find.bySemanticsLabel(showDue)).height, 48);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(showDue)),
+      isSemantics(isButton: true, hasSelectedState: true, isSelected: false),
+    );
+    expect(opacityOf(tester, nas), 1);
+
+    await tap(tester, find.bySemanticsLabel(showDue));
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(showDue)),
+      isSemantics(isButton: true, hasSelectedState: true, isSelected: true),
+    );
+    expect(opacityOf(tester, mulk), 1);
+    expect(opacityOf(tester, nas), lessThan(0.5));
+    expect(opacityOf(tester, fatiha), lessThan(0.5));
+
+    // Dimmed cells stay tappable.
+    await tap(tester, find.bySemanticsLabel(nas));
+    expect(find.text('روجعت اليوم'), findsOneWidget);
+    await tester.tapAt(const Offset(200, 50));
+    await tester.pumpAndSettle();
+
+    // Another item switches.
+    await tap(tester, find.bySemanticsLabel(showEstablished));
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(showDue)),
+      isSemantics(isButton: true, hasSelectedState: true, isSelected: false),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(showEstablished)),
+      isSemantics(isButton: true, hasSelectedState: true, isSelected: true),
+    );
+    expect(opacityOf(tester, nas), 1);
+    expect(opacityOf(tester, mulk), lessThan(0.5));
+
+    // It holds across divisions.
+    await tap(tester, find.text('جزء'));
+    expect(opacityOf(tester, 'الجزء ٣٠، راسخ'), 1);
+    expect(opacityOf(tester, 'الجزء ١، جزئي'), lessThan(0.5));
+
+    // Tapping it again shows all.
+    await tap(tester, find.bySemanticsLabel(showEstablished));
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(showEstablished)),
+      isSemantics(isButton: true, hasSelectedState: true, isSelected: false),
+    );
+    expect(opacityOf(tester, 'الجزء ١، جزئي'), 1);
   });
 
   testWidgets('empty map offers to mark what is memorized', (tester) async {

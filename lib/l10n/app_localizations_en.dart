@@ -704,6 +704,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String mapShowOnly(String state) {
+    return 'Show only $state';
+  }
+
+  @override
   String summaryJuz(String percent) {
     return 'juz memorized ($percent%)';
   }

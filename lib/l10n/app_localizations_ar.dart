@@ -726,6 +726,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String mapShowOnly(String state) {
+    return 'إظهار «$state» فقط';
+  }
+
+  @override
   String summaryJuz(String percent) {
     return 'جزء محفوظ ($percent٪)';
   }

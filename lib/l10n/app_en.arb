@@ -180,6 +180,7 @@
   "surahUnit": "Surah {name}",
   "hizbCell": "Hizb {n}",
   "mapCellLabel": "{name}, {state}",
+  "mapShowOnly": "Show only {state}",
   "summaryJuz": "juz memorized ({percent}%)",
   "summaryConsolidating": "pages consolidating",
   "summaryDue": "pages need revision",
