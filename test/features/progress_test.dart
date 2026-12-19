@@ -1,8 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rasikh/app/theme/tokens.dart';
+import 'package:rasikh/data/database.dart';
 import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/plan_repository.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
+import 'package:rasikh/features/progress/widgets/map_style.dart';
+import 'package:rasikh/features/progress/widgets/unit_state_shape.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../data/test_db.dart';
@@ -33,6 +38,76 @@ void main() {
     await tap(tester, find.text('جزء'));
     expect(find.bySemanticsLabel('الجزء ٣٠، راسخ'), findsOneWidget);
     expect(find.bySemanticsLabel('الجزء ١، جزئي'), findsOneWidget);
+  });
+
+  /// The starter seed plus al-Mulk imported as weak, which makes it due.
+  Future<void> seedWithDue(AppDatabase db) async {
+    await seedStarter(db);
+    await EventsRepository(db).add(
+      Imported(
+        id: 'i2',
+        date: LocalDate(2026, 12, 10),
+        createdAt: DateTime.utc(2026, 12, 10),
+        range: Quran.surah(67).range,
+        strength: Strength.weak,
+      ),
+    );
+  }
+
+  Finder cellPaint(String label) => find.descendant(
+    of: find.bySemanticsLabel(label),
+    matching: find.byWidgetPredicate(
+      (w) => w is CustomPaint && w.painter is UnitStatePainter,
+    ),
+  );
+
+  testWidgets('partial cells are half filled, due cells carry a mark', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedWithDue(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+    const c = AppColors.light;
+
+    // Due: the fill, the inner ring and a dot in the top end (left in RTL)
+    // corner.
+    final due = tester.renderObject<RenderBox>(
+      cellPaint('سورة الملك، يحتاج مراجعة'),
+    );
+    final ring = dueRingColor(c.mapDue);
+    expect(
+      due,
+      paints
+        ..rect(color: c.mapDue)
+        ..rrect(color: ring)
+        ..circle(x: 6, y: 6, radius: 2.5, color: ring),
+    );
+    expect(
+      tester.renderObject<RenderBox>(cellPaint('سورة الناس، راسخ')),
+      isNot(paints..circle()),
+    );
+
+    // Partial: the not-started fill with the start (right in RTL) half in
+    // the partial fill.
+    await tap(tester, find.text('جزء'));
+    final partial = tester.renderObject<RenderBox>(cellPaint('الجزء ١، جزئي'));
+    final size = partial.size;
+    expect(
+      partial,
+      paints
+        ..rect(color: c.mapNotStarted)
+        ..path(
+          color: c.mapPartial,
+          includes: [Offset(size.width - 3, size.height - 3)],
+          excludes: [const Offset(3, 3)],
+        )
+        ..line(color: partialEdgeColor(c)),
+    );
+    expect(
+      tester.renderObject<RenderBox>(cellPaint('الجزء ٣٠، راسخ')),
+      isNot(paints..path()),
+    );
   });
 
   testWidgets('empty map offers to mark what is memorized', (tester) async {

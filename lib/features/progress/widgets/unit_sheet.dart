@@ -15,6 +15,7 @@ import '../progress_actions.dart';
 import '../progress_view.dart';
 import 'map_style.dart';
 import 'memorization_map.dart';
+import 'unit_state_shape.dart';
 
 /// Shows the details of a map unit with actions to change its state.
 Future<void> showUnitSheet(
@@ -52,7 +53,6 @@ class _UnitSheet extends ConsumerWidget {
     final info = view.unitInfo(division, unit);
     final today = ref.watch(todayProvider);
     final dates = ref.dateFormatter(context);
-    final fill = unitStateColor(c, info.state);
     final actions = ref.read(progressActionsProvider);
 
     String ago(LocalDate date) {
@@ -105,14 +105,21 @@ class _UnitSheet extends ConsumerWidget {
         children: [
           Expanded(child: title),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(6, 4, 10, 4),
             decoration: BoxDecoration(
-              color: fill,
-              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: c.line),
+              borderRadius: BorderRadius.circular(AppRadii.cardSmall),
             ),
-            child: Text(
-              l10n.unitStateLabel(info.state),
-              style: TextStyle(fontSize: 12, color: onUnitStateColor(c, fill)),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StateSwatch(state: info.state, size: 16),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.unitStateLabel(info.state),
+                  style: TextStyle(fontSize: 12, color: c.inkSoft),
+                ),
+              ],
             ),
           ),
         ],

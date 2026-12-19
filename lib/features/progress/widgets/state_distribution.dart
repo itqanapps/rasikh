@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
 import '../progress_view.dart';
 import 'map_style.dart';
+import 'unit_state_shape.dart';
 
 /// How the mushaf divides into item states, as one stacked bar with a
 /// page count per state.
@@ -61,14 +62,7 @@ class StateDistribution extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
               children: [
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: unitStateColor(c, unitStateOf(s)),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                ),
+                StateSwatch(state: unitStateOf(s)),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(

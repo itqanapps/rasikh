@@ -9,6 +9,7 @@ import '../../../shared/format/formatters.dart';
 import '../../../shared/format/ranges.dart';
 import '../progress_view.dart';
 import 'map_style.dart';
+import 'unit_state_shape.dart';
 
 /// Accessible name of a map unit, e.g. «سورة الملك» or «الجزء ٣».
 String unitName(
@@ -22,7 +23,7 @@ String unitName(
   _ => l10n.hizbCell(n(unit)),
 };
 
-/// The legend of the map colors.
+/// The legend of the map states, with the same shapes as the cells.
 class MapLegend extends StatelessWidget {
   const MapLegend({super.key});
 
@@ -38,8 +39,8 @@ class MapLegend extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _Swatch(state: state, size: 10),
-              const SizedBox(width: 5),
+              StateSwatch(state: state),
+              const SizedBox(width: 6),
               Text(
                 l10n.unitStateLabel(state),
                 style: TextStyle(fontSize: 12, color: c.inkSoft),
@@ -47,29 +48,6 @@ class MapLegend extends StatelessWidget {
             ],
           ),
       ],
-    );
-  }
-}
-
-class _Swatch extends StatelessWidget {
-  const _Swatch({required this.state, required this.size});
-
-  final UnitState state;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final fill = unitStateColor(context.colors, state);
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(3),
-        border: state == UnitState.due
-            ? Border.all(color: dueRingColor(fill), width: 1.5)
-            : null,
-      ),
     );
   }
 }
@@ -98,32 +76,38 @@ class MemorizationMap extends ConsumerWidget {
 
     Widget cell(int unit) {
       final state = view.unitState(division, unit);
-      final fill = unitStateColor(c, state);
       final name = unitName(l10n, division, unit, ref.number);
+      final shape = RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      );
       return Semantics(
         button: true,
         label: l10n.mapCellLabel(name, l10n.unitStateLabel(state)),
         excludeSemantics: true,
-        child: Material(
-          color: fill,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-            side: state == UnitState.due
-                ? BorderSide(color: dueRingColor(fill), width: 2)
-                : BorderSide.none,
+        child: CustomPaint(
+          painter: UnitStatePainter(
+            state: state,
+            colors: c,
+            textDirection: Directionality.of(context),
+            radius: 8,
+            edgeGap: 9,
           ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => onTap(unit),
-            child: SizedBox(
-              height: height,
-              child: Center(
-                child: Text(
-                  ref.number(unit),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: onUnitStateColor(c, fill),
+          child: Material(
+            type: MaterialType.transparency,
+            shape: shape,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => onTap(unit),
+              child: SizedBox(
+                height: height,
+                child: Center(
+                  child: Text(
+                    ref.number(unit),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: onUnitState(c, state),
+                    ),
                   ),
                 ),
               ),
