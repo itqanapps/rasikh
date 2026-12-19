@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Firebase App Distribution's install and sign-in activities are
+             AppCompat activities without a theme of their own, so they would
+             inherit the app's non-AppCompat theme and crash on start. -->
+        <activity
+            android:name="com.google.firebase.appdistribution.impl.InstallActivity"
+            android:theme="@style/FirebaseTransparentTheme" />
+        <activity
+            android:name="com.google.firebase.appdistribution.impl.SignInResultActivity"
+            android:theme="@style/FirebaseTransparentTheme" />
+    </application>
+</manifest>
