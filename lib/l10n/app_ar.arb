@@ -2202,5 +2202,62 @@
   "aboutPrivacy": "لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.",
   "@aboutPrivacy": {
     "description": "About note."
+  },
+  "reminderTitle": "ورد اليوم",
+  "@reminderTitle": {
+    "description": "Title of the daily reminder notification."
+  },
+  "reminderNew": "حفظ: {range}",
+  "@reminderNew": {
+    "description": "Reminder body: only new memorization; range is a formatted Quran range.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderRevise": "مراجعة: {ranges}",
+  "@reminderRevise": {
+    "description": "Reminder body: only revision; ranges are formatted Quran ranges.",
+    "placeholders": {
+      "ranges": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderNewAndRevisions": "حفظ: {range}، و{count, plural, =1{مراجعة} =2{مراجعتان} few{{countText} مراجعات} many{{countText} مراجعة} other{{countText} مراجعة}}",
+  "@reminderNewAndRevisions": {
+    "description": "Reminder body: new memorization plus a number of revision tasks; countText is the formatted number.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderChannelDescription": "تذكير واحد في اليوم بورد الحفظ والمراجعة.",
+  "@reminderChannelDescription": {
+    "description": "Android notification channel description, shown in system settings."
+  },
+  "notifyPermissionWhy": "سيطلب الجهاز إذنًا لعرض الإشعارات، ولا يُستخدم إلا لهذا التذكير.",
+  "@notifyPermissionWhy": {
+    "description": "One-line explanation before the system notification permission prompt."
+  },
+  "notifyPermissionDenied": "لم يُسمح بالإشعارات، فبقي التذكير متوقفًا. يمكنك السماح بها لاحقًا من إعدادات الجهاز.",
+  "@notifyPermissionDenied": {
+    "description": "Shown when the user denies the notification permission."
+  },
+  "notifyBlocked": "الإشعارات متوقفة لراسخ في إعدادات الجهاز، فلن يصل التذكير.",
+  "@notifyBlocked": {
+    "description": "Settings note: reminders are on but the system blocks notifications."
+  },
+  "notifyAllow": "السماح",
+  "@notifyAllow": {
+    "description": "Button: ask the system to allow notifications."
   }
 }

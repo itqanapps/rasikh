@@ -1647,4 +1647,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutPrivacy => 'لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.';
+
+  @override
+  String get reminderTitle => 'ورد اليوم';
+
+  @override
+  String reminderNew(String range) {
+    return 'حفظ: $range';
+  }
+
+  @override
+  String reminderRevise(String ranges) {
+    return 'مراجعة: $ranges';
+  }
+
+  @override
+  String reminderNewAndRevisions(String range, int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText مراجعة',
+      many: '$countText مراجعة',
+      few: '$countText مراجعات',
+      two: 'مراجعتان',
+      one: 'مراجعة',
+    );
+    return 'حفظ: $range، و$_temp0';
+  }
+
+  @override
+  String get reminderChannelDescription =>
+      'تذكير واحد في اليوم بورد الحفظ والمراجعة.';
+
+  @override
+  String get notifyPermissionWhy =>
+      'سيطلب الجهاز إذنًا لعرض الإشعارات، ولا يُستخدم إلا لهذا التذكير.';
+
+  @override
+  String get notifyPermissionDenied =>
+      'لم يُسمح بالإشعارات، فبقي التذكير متوقفًا. يمكنك السماح بها لاحقًا من إعدادات الجهاز.';
+
+  @override
+  String get notifyBlocked =>
+      'الإشعارات متوقفة لراسخ في إعدادات الجهاز، فلن يصل التذكير.';
+
+  @override
+  String get notifyAllow => 'السماح';
 }

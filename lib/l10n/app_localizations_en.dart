@@ -1620,4 +1620,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutPrivacy =>
       'Rasikh collects no data and does not connect to the internet.';
+
+  @override
+  String get reminderTitle => 'Today\'s plan';
+
+  @override
+  String reminderNew(String range) {
+    return 'Memorize: $range';
+  }
+
+  @override
+  String reminderRevise(String ranges) {
+    return 'Revise: $ranges';
+  }
+
+  @override
+  String reminderNewAndRevisions(String range, int count, String countText) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countText revisions',
+      one: 'one revision',
+    );
+    return 'Memorize: $range, plus $_temp0';
+  }
+
+  @override
+  String get reminderChannelDescription =>
+      'One reminder a day with the day\'s memorization and revision.';
+
+  @override
+  String get notifyPermissionWhy =>
+      'Your device will ask to allow notifications. They are used only for this reminder.';
+
+  @override
+  String get notifyPermissionDenied =>
+      'Notifications were not allowed, so the reminder stays off. You can allow them later in the device settings.';
+
+  @override
+  String get notifyBlocked =>
+      'Notifications for Rasikh are off in the device settings, so reminders will not arrive.';
+
+  @override
+  String get notifyAllow => 'Allow';
 }

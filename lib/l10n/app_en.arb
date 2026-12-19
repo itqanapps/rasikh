@@ -419,5 +419,14 @@
   "aboutCreditSqliteHint": "The database engine, in the public domain.",
   "aboutPackages": "Package licenses",
   "aboutLegalese": "GPL-3.0-or-later",
-  "aboutPrivacy": "Rasikh collects no data and does not connect to the internet."
+  "aboutPrivacy": "Rasikh collects no data and does not connect to the internet.",
+  "reminderTitle": "Today's plan",
+  "reminderNew": "Memorize: {range}",
+  "reminderRevise": "Revise: {ranges}",
+  "reminderNewAndRevisions": "Memorize: {range}, plus {count, plural, =1{one revision} other{{countText} revisions}}",
+  "reminderChannelDescription": "One reminder a day with the day's memorization and revision.",
+  "notifyPermissionWhy": "Your device will ask to allow notifications. They are used only for this reminder.",
+  "notifyPermissionDenied": "Notifications were not allowed, so the reminder stays off. You can allow them later in the device settings.",
+  "notifyBlocked": "Notifications for Rasikh are off in the device settings, so reminders will not arrive.",
+  "notifyAllow": "Allow"
 }

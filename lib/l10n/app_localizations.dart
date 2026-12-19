@@ -2614,6 +2614,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.'**
   String get aboutPrivacy;
+
+  /// Title of the daily reminder notification.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم'**
+  String get reminderTitle;
+
+  /// Reminder body: only new memorization; range is a formatted Quran range.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ: {range}'**
+  String reminderNew(String range);
+
+  /// Reminder body: only revision; ranges are formatted Quran ranges.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة: {ranges}'**
+  String reminderRevise(String ranges);
+
+  /// Reminder body: new memorization plus a number of revision tasks; countText is the formatted number.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ: {range}، و{count, plural, =1{مراجعة} =2{مراجعتان} few{{countText} مراجعات} many{{countText} مراجعة} other{{countText} مراجعة}}'**
+  String reminderNewAndRevisions(String range, int count, String countText);
+
+  /// Android notification channel description, shown in system settings.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير واحد في اليوم بورد الحفظ والمراجعة.'**
+  String get reminderChannelDescription;
+
+  /// One-line explanation before the system notification permission prompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيطلب الجهاز إذنًا لعرض الإشعارات، ولا يُستخدم إلا لهذا التذكير.'**
+  String get notifyPermissionWhy;
+
+  /// Shown when the user denies the notification permission.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسمح بالإشعارات، فبقي التذكير متوقفًا. يمكنك السماح بها لاحقًا من إعدادات الجهاز.'**
+  String get notifyPermissionDenied;
+
+  /// Settings note: reminders are on but the system blocks notifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات متوقفة لراسخ في إعدادات الجهاز، فلن يصل التذكير.'**
+  String get notifyBlocked;
+
+  /// Button: ask the system to allow notifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'السماح'**
+  String get notifyAllow;
 }
 
 class _AppLocalizationsDelegate
