@@ -6,6 +6,7 @@ import '../../app/theme/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../format/formatters.dart';
 import '../format/ranges.dart';
+import '../format/surah_search.dart';
 import 'app_sheet.dart';
 import 'quran_text.dart';
 
@@ -25,19 +26,14 @@ class _SurahList extends ConsumerStatefulWidget {
 class _SurahListState extends ConsumerState<_SurahList> {
   String _query = '';
 
-  bool _matches(Surah s) {
-    final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return true;
-    return '${s.number}' == q ||
-        surahName(s.number).contains(q) ||
-        s.nameEn.toLowerCase().contains(q);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    final surahs = Quran.surahs.where(_matches).toList();
+    final surahs = [
+      for (final s in Quran.surahs)
+        if (surahMatches(_query, s.number)) s,
+    ];
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.75,
       child: Column(
