@@ -97,9 +97,15 @@ class ProgressView {
   /// Number of memorized ayahs.
   int get memorizedAyahs => Quran.ayahCount - _counts[ItemState.notStarted]!;
 
-  /// Memorized amount in pages.
-  double get memorizedPages =>
-      layout.pageCount - pagesByState[ItemState.notStarted]!;
+  /// Memorized amount in pages: the summed weights of memorized ayahs, so
+  /// it is exactly 0 when nothing is memorized.
+  late final double memorizedPages = () {
+    var total = 0.0;
+    for (final MapEntry(:key, :value) in pagesByState.entries) {
+      if (key != ItemState.notStarted) total += value;
+    }
+    return total;
+  }();
 
   /// Memorized share of the mushaf, 0..1.
   double get memorizedShare => memorizedPages / layout.pageCount;

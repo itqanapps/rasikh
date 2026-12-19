@@ -127,6 +127,8 @@ void main() {
 
     test('display rounding', () {
       expect(roundPagesForDisplay(0), 0);
+      expect(roundPagesForDisplay(1e-12), 0);
+      expect(roundPagesForDisplay(-1e-12), 0);
       expect(roundPagesForDisplay(0.1), 0.5);
       expect(roundPagesForDisplay(1.2), 1);
       expect(roundPagesForDisplay(1.3), 1.5);

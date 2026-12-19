@@ -134,6 +134,28 @@ void main() {
     expect(find.textContaining('تختم حفظ المصحف نحو'), findsOneWidget);
   });
 
+  testWidgets('stats with nothing memorized show zero everywhere', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await PlanRepository(db).save(
+      PlanPreset.starter.build(
+        id: 'p',
+        name: 'للمبتدئ',
+        createdAt: LocalDate(2026, 12, 10),
+      ),
+    );
+    await SettingsRepository(db).set(SettingKeys.onboardingDone, true);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+    await tap(tester, find.text('الإحصاءات التفصيلية'));
+
+    // Ayahs, pages and juz.
+    expect(find.text('٠'), findsNWidgets(3));
+    expect(find.text('٠٪'), findsOneWidget);
+    expect(find.text('٠٫٥'), findsNothing);
+  });
+
   testWidgets('estimate is hidden unless enabled in settings', (tester) async {
     final db = memoryDatabase();
     await seedStarter(db);

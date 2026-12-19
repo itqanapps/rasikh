@@ -107,9 +107,10 @@ abstract class MushafLayout {
 }
 
 /// Rounds a page amount for display: to the nearest half page, at least
-/// half a page for any non-zero amount.
+/// half a page for any non-zero amount. Amounts below 1e-6 (floating-point
+/// leftovers of summed ayah weights) count as zero.
 double roundPagesForDisplay(double pages) {
-  if (pages <= 0) return 0;
+  if (pages < 1e-6) return 0;
   final rounded = (pages * 2).round() / 2;
   return rounded < 0.5 ? 0.5 : rounded;
 }
