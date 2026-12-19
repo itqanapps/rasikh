@@ -1168,8 +1168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planRestAddTitle => 'Weekly rest days';
 
   @override
-  String get planRestAddSubtitle =>
-      'Pick days that repeat every week. For a single day, tap it in the day strip on Today.';
+  String get planRestAddSubtitle => 'Pick days that repeat every week.';
 
   @override
   String get ruleAdd => 'Add a rule';
@@ -1185,6 +1184,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restAdd => 'Add a rest day';
+
+  @override
+  String get restAddWeekly => 'Add a weekly rest day';
+
+  @override
+  String get planRestDateTitle => 'Rest day';
+
+  @override
+  String get planRestDateSubtitle => 'For a single day; it does not repeat.';
+
+  @override
+  String get planRestDateLabel => 'Date';
+
+  @override
+  String get planRestDateScope => 'What pauses on this day';
+
+  @override
+  String get planRestDateAdd => 'Add';
 
   @override
   String planBasedOn(String name) {

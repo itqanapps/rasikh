@@ -1862,7 +1862,7 @@ abstract class AppLocalizations {
   /// Rest weekday sheet subtitle.
   ///
   /// In ar, this message translates to:
-  /// **'اختر أيامًا تتكرر كل أسبوع. وليوم واحد، اضغط عليه في شريط الأيام في «اليوم».'**
+  /// **'اختر أيامًا تتكرر كل أسبوع.'**
   String get planRestAddSubtitle;
 
   /// Adds a revision rule.
@@ -1889,11 +1889,47 @@ abstract class AppLocalizations {
   /// **'إزالة يوم الراحة'**
   String get restRemove;
 
-  /// Adds rest days.
+  /// Adds a one-off rest day (a single date).
   ///
   /// In ar, this message translates to:
   /// **'إضافة يوم راحة'**
   String get restAdd;
+
+  /// Opens the weekly rest weekday picker.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة راحة أسبوعية'**
+  String get restAddWeekly;
+
+  /// One-off rest day sheet title.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم راحة'**
+  String get planRestDateTitle;
+
+  /// One-off rest day sheet subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليوم واحد لا يتكرر.'**
+  String get planRestDateSubtitle;
+
+  /// Label of the date row in the one-off rest day sheet.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get planRestDateLabel;
+
+  /// Label above the scope choice in the one-off rest day sheet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يتوقف في هذا اليوم'**
+  String get planRestDateScope;
+
+  /// Confirms the one-off rest day.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get planRestDateAdd;
 
   /// Plan header subtitle with the plan name.
   ///

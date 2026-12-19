@@ -1612,7 +1612,7 @@
   "@planRestAddTitle": {
     "description": "Rest weekday sheet title."
   },
-  "planRestAddSubtitle": "اختر أيامًا تتكرر كل أسبوع. وليوم واحد، اضغط عليه في شريط الأيام في «اليوم».",
+  "planRestAddSubtitle": "اختر أيامًا تتكرر كل أسبوع.",
   "@planRestAddSubtitle": {
     "description": "Rest weekday sheet subtitle."
   },
@@ -1634,7 +1634,31 @@
   },
   "restAdd": "إضافة يوم راحة",
   "@restAdd": {
-    "description": "Adds rest days."
+    "description": "Adds a one-off rest day (a single date)."
+  },
+  "restAddWeekly": "إضافة راحة أسبوعية",
+  "@restAddWeekly": {
+    "description": "Opens the weekly rest weekday picker."
+  },
+  "planRestDateTitle": "يوم راحة",
+  "@planRestDateTitle": {
+    "description": "One-off rest day sheet title."
+  },
+  "planRestDateSubtitle": "ليوم واحد لا يتكرر.",
+  "@planRestDateSubtitle": {
+    "description": "One-off rest day sheet subtitle."
+  },
+  "planRestDateLabel": "التاريخ",
+  "@planRestDateLabel": {
+    "description": "Label of the date row in the one-off rest day sheet."
+  },
+  "planRestDateScope": "ما يتوقف في هذا اليوم",
+  "@planRestDateScope": {
+    "description": "Label above the scope choice in the one-off rest day sheet."
+  },
+  "planRestDateAdd": "إضافة",
+  "@planRestDateAdd": {
+    "description": "Confirms the one-off rest day."
   },
   "planBasedOn": "مبنية على «{name}»",
   "@planBasedOn": {

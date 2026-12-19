@@ -161,6 +161,53 @@ void main() {
     expect(plan.boundary, Boundary.page);
   });
 
+  testWidgets('adds a one-off rest day through the draft', (tester) async {
+    final db = memoryDatabase();
+    final tomorrow = testToday.addDays(1);
+    await seedStarter(
+      db,
+      restDays: [const RestDay(id: 'r', kind: WeekdayRest(DateTime.monday))],
+    );
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    // Defaults to tomorrow, everything paused.
+    await tester.scrollUntilVisible(
+      find.text('إضافة يوم راحة'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tap(tester, find.text('إضافة يوم راحة'));
+    expect(find.text('يوم راحة'), findsOneWidget);
+    await tap(tester, find.text('إضافة').last);
+    expect(find.text('حفظ التغييرات'), findsOneWidget);
+    expect((await PlanRepository(db).active())!.restDays, hasLength(1));
+
+    // The same date again only changes its scope; the date picker opens
+    // from the sheet.
+    await tap(tester, find.text('إضافة يوم راحة'));
+    await tap(
+      tester,
+      find.widgetWithIcon(OutlinedButton, Icons.calendar_today_outlined),
+    );
+    final picker = find.byType(DatePickerDialog);
+    expect(picker, findsOneWidget);
+    // Cancel keeps the chosen date.
+    await tap(
+      tester,
+      find.descendant(of: picker, matching: find.byType(TextButton)).first,
+    );
+    expect(picker, findsNothing);
+    await tap(tester, find.text('الحفظ فقط').last);
+    await tap(tester, find.text('إضافة').last);
+    await tap(tester, find.text('حفظ التغييرات'));
+
+    final rests = (await PlanRepository(db).active())!.restDays;
+    expect(rests, hasLength(2));
+    expect(rests.last.kind, DateRest(tomorrow));
+    expect(rests.last.scope, RestScope.newOnly);
+  });
+
   testWidgets('changing the preset asks first and keeps rest days', (
     tester,
   ) async {

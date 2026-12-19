@@ -17,6 +17,7 @@ import '../plan_summary.dart';
 import '../plan_wording.dart';
 import '../rule_editor/rule_editor_screen.dart';
 import 'plan_sheets.dart';
+import 'rest_date_sheet.dart';
 
 /// The plan in plain language, on a soft primary background.
 class PlanSummaryCard extends ConsumerWidget {
@@ -248,6 +249,13 @@ class RestDaysCard extends ConsumerWidget {
           titleColor: c.primary,
           chevron: false,
           leading: Icon(Icons.add, size: 20, color: c.primary),
+          onTap: () => showRestDateSheet(context),
+        ),
+        ListRow(
+          title: l10n.restAddWeekly,
+          titleColor: c.primary,
+          chevron: false,
+          leading: Icon(Icons.event_repeat, size: 20, color: c.primary),
           onTap: () => showRestWeekdaysSheet(context),
         ),
       ],

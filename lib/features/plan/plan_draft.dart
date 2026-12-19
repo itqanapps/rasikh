@@ -73,6 +73,22 @@ class PlanDraft extends Notifier<Plan?> {
     (plan) => plan.copyWith(rules: [...plan.rules.where((r) => r.id != id)]),
   );
 
+  /// Makes [date] a one-off rest day with [scope]; an entry already set for
+  /// that date keeps its id and gets the new scope.
+  void putDateRest(LocalDate date, RestScope scope) => update((plan) {
+    final kind = DateRest(date);
+    final existing = plan.restDays.where((r) => r.kind == kind).firstOrNull;
+    final rest = RestDay(id: existing?.id ?? newId(), kind: kind, scope: scope);
+    return plan.copyWith(
+      restDays: existing == null
+          ? [...plan.restDays, rest]
+          : [
+              for (final r in plan.restDays)
+                if (r.kind != kind) r else if (r == existing) rest,
+            ],
+    );
+  });
+
   /// Replaces the edited plan with a fresh one from [preset], keeping the
   /// user's rest days, missed-day policy, boundary and start point.
   void applyPreset(PlanPreset preset, String name) => update((plan) {

@@ -1194,8 +1194,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planRestAddTitle => 'أيام الراحة الأسبوعية';
 
   @override
-  String get planRestAddSubtitle =>
-      'اختر أيامًا تتكرر كل أسبوع. وليوم واحد، اضغط عليه في شريط الأيام في «اليوم».';
+  String get planRestAddSubtitle => 'اختر أيامًا تتكرر كل أسبوع.';
 
   @override
   String get ruleAdd => 'إضافة قاعدة';
@@ -1211,6 +1210,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restAdd => 'إضافة يوم راحة';
+
+  @override
+  String get restAddWeekly => 'إضافة راحة أسبوعية';
+
+  @override
+  String get planRestDateTitle => 'يوم راحة';
+
+  @override
+  String get planRestDateSubtitle => 'ليوم واحد لا يتكرر.';
+
+  @override
+  String get planRestDateLabel => 'التاريخ';
+
+  @override
+  String get planRestDateScope => 'ما يتوقف في هذا اليوم';
+
+  @override
+  String get planRestDateAdd => 'إضافة';
 
   @override
   String planBasedOn(String name) {
