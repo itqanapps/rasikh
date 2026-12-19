@@ -1697,7 +1697,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get feedbackIntro =>
-      'تصل رسالتك إلى المطوّر عبر خدمة GlitchTip. لا يُرسل شيء إلا حين تضغط «إرسال».';
+      'تصل رسالتك إلى المطوّر. لا يُرسل شيء إلا حين تضغط «إرسال».';
 
   @override
   String get feedbackKind => 'النوع';

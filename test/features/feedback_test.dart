@@ -52,6 +52,8 @@ void main() {
       200,
     );
     await tap(tester, find.text('الإبلاغ عن مشكلة أو اقتراح'));
+    // The form does not name the service behind it.
+    expect(find.textContaining('GlitchTip'), findsNothing);
 
     // Send is disabled until there is a message.
     final send = find.widgetWithText(FilledButton, 'إرسال');

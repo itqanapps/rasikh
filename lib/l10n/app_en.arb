@@ -429,7 +429,7 @@
   "notifyPermissionDenied": "Notifications were not allowed, so the reminder stays off. You can allow them later in the device settings.",
   "notifyBlocked": "Notifications for Rasikh are off in the device settings, so reminders will not arrive.",
   "feedbackTitle": "Report a problem or send feedback",
-  "feedbackIntro": "Your message goes to the developer through GlitchTip. Nothing is sent until you tap Send.",
+  "feedbackIntro": "Your message goes to the developer. Nothing is sent until you tap Send.",
   "feedbackKind": "Type",
   "feedbackKindBug": "Problem",
   "feedbackKindSuggestion": "Suggestion",

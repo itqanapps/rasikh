@@ -1666,7 +1666,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackIntro =>
-      'Your message goes to the developer through GlitchTip. Nothing is sent until you tap Send.';
+      'Your message goes to the developer. Nothing is sent until you tap Send.';
 
   @override
   String get feedbackKind => 'Type';

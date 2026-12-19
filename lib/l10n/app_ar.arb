@@ -2260,7 +2260,7 @@
   "@feedbackTitle": {
     "description": "Title of the problem report page and its row in More and About."
   },
-  "feedbackIntro": "تصل رسالتك إلى المطوّر عبر خدمة GlitchTip. لا يُرسل شيء إلا حين تضغط «إرسال».",
+  "feedbackIntro": "تصل رسالتك إلى المطوّر. لا يُرسل شيء إلا حين تضغط «إرسال».",
   "@feedbackIntro": {
     "description": "Intro on the problem report page."
   },

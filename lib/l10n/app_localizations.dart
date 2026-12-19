@@ -2672,7 +2672,7 @@ abstract class AppLocalizations {
   /// Intro on the problem report page.
   ///
   /// In ar, this message translates to:
-  /// **'تصل رسالتك إلى المطوّر عبر خدمة GlitchTip. لا يُرسل شيء إلا حين تضغط «إرسال».'**
+  /// **'تصل رسالتك إلى المطوّر. لا يُرسل شيء إلا حين تضغط «إرسال».'**
   String get feedbackIntro;
 
   /// Heading above the report kind choice.
