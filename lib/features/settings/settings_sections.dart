@@ -16,22 +16,6 @@ import 'settings_sheets.dart';
 void _set<T>(WidgetRef ref, Setting<T> setting, T value) =>
     ref.read(settingsProvider.notifier).set(setting, value);
 
-/// A compact segmented control at the end of a settings row.
-Widget _segments<T>(
-  double width,
-  List<Segment<T>> segments,
-  T selected,
-  ValueChanged<T> onChanged,
-) => SizedBox(
-  width: width,
-  child: SegmentedControl<T>(
-    dense: true,
-    segments: segments,
-    selected: selected,
-    onChanged: onChanged,
-  ),
-);
-
 /// The name of an ISO weekday in the UI language.
 String weekdayName(AppLocalizations l10n, int weekday) =>
     // 2024-01-01 was a Monday (ISO weekday 1).
@@ -58,30 +42,26 @@ class DisplaySettings extends ConsumerWidget {
                   : l10n.languageEnglish,
               onTap: () => showLanguageSheet(context),
             ),
-            ListRow(
+            SegmentedRow(
               title: l10n.settingsDigits,
-              trailing: _segments(
-                120,
-                const [
-                  Segment(DigitStyle.arabicIndic, '١٢٣'),
-                  Segment(DigitStyle.western, '123'),
-                ],
-                s.digits,
-                (v) => _set(ref, SettingKeys.digits, v),
-              ),
+              width: 120,
+              segments: const [
+                Segment(DigitStyle.arabicIndic, '١٢٣'),
+                Segment(DigitStyle.western, '123'),
+              ],
+              selected: s.digits,
+              onChanged: (v) => _set(ref, SettingKeys.digits, v),
             ),
-            ListRow(
+            SegmentedRow(
               title: l10n.settingsTheme,
-              trailing: _segments(
-                180,
-                [
-                  Segment(ThemeMode.system, l10n.themeSystem),
-                  Segment(ThemeMode.light, l10n.themeLight),
-                  Segment(ThemeMode.dark, l10n.themeDark),
-                ],
-                s.themeMode,
-                (v) => _set(ref, SettingKeys.themeMode, v),
-              ),
+              width: 180,
+              segments: [
+                Segment(ThemeMode.system, l10n.themeSystem),
+                Segment(ThemeMode.light, l10n.themeLight),
+                Segment(ThemeMode.dark, l10n.themeDark),
+              ],
+              selected: s.themeMode,
+              onChanged: (v) => _set(ref, SettingKeys.themeMode, v),
             ),
           ],
         ),
@@ -105,38 +85,31 @@ class DateSettings extends ConsumerWidget {
         ListHeading(l10n.settingsDate),
         ListCard(
           children: [
-            ListRow(
+            SegmentedRow(
               title: l10n.settingsCalendar,
-              trailing: _segments(
-                220,
-                [
-                  Segment(CalendarDisplay.hijri, l10n.calendarHijriName),
-                  Segment(
-                    CalendarDisplay.gregorian,
-                    l10n.calendarGregorianName,
-                  ),
-                  Segment(CalendarDisplay.both, l10n.calendarBoth),
-                ],
-                s.calendarDisplay,
-                (v) => _set(ref, SettingKeys.calendarDisplay, v),
-              ),
+              width: 220,
+              segments: [
+                Segment(CalendarDisplay.hijri, l10n.calendarHijriName),
+                Segment(CalendarDisplay.gregorian, l10n.calendarGregorianName),
+                Segment(CalendarDisplay.both, l10n.calendarBoth),
+              ],
+              selected: s.calendarDisplay,
+              onChanged: (v) => _set(ref, SettingKeys.calendarDisplay, v),
             ),
             if (s.calendarDisplay == CalendarDisplay.both)
-              ListRow(
+              SegmentedRow(
                 title: l10n.settingsPrimaryCalendar,
                 subtitle: l10n.settingsPrimaryCalendarHint,
-                trailing: _segments(
-                  130,
-                  [
-                    Segment(CalendarSystem.hijri, l10n.calendarHijriDefinite),
-                    Segment(
-                      CalendarSystem.gregorian,
-                      l10n.calendarGregorianDefinite,
-                    ),
-                  ],
-                  s.primaryCalendar,
-                  (v) => _set(ref, SettingKeys.primaryCalendar, v),
-                ),
+                width: 130,
+                segments: [
+                  Segment(CalendarSystem.hijri, l10n.calendarHijriDefinite),
+                  Segment(
+                    CalendarSystem.gregorian,
+                    l10n.calendarGregorianDefinite,
+                  ),
+                ],
+                selected: s.primaryCalendar,
+                onChanged: (v) => _set(ref, SettingKeys.primaryCalendar, v),
               ),
             ListRow(
               title: l10n.settingsHijriOffset,

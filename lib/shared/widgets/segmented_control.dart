@@ -29,15 +29,56 @@ class SegmentedControl<T> extends StatelessWidget {
   /// Smaller text and height, for use inside a list row.
   final bool dense;
 
+  /// Space between a label and its segment's edges.
+  static double _labelPadding(bool dense) => dense ? 2.0 : 8.0;
+
+  /// Extra room per segment so labels don't touch the thumb's edges.
+  static const _comfort = 12.0;
+
+  static double _trackPadding(bool dense) => dense ? 3.0 : 4.0;
+
+  static TextStyle _labelStyle(
+    BuildContext context, {
+    required bool dense,
+    required bool selected,
+  }) => Theme.of(context).textTheme.bodyMedium!.copyWith(
+    fontSize: dense ? 12 : 14,
+    fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+  );
+
+  /// The width at which every label shows at full size with some room
+  /// around it, under the current text scale. Narrower controls shrink
+  /// their labels to fit.
+  static double naturalWidth<T>(
+    BuildContext context,
+    List<Segment<T>> segments, {
+    bool dense = false,
+  }) {
+    final style = _labelStyle(context, dense: dense, selected: true);
+    var widest = 0.0;
+    for (final segment in segments) {
+      final painter = TextPainter(
+        text: TextSpan(text: segment.label, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        locale: Localizations.maybeLocaleOf(context),
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    final perSegment =
+        widest.ceilToDouble() + 2 * _labelPadding(dense) + _comfort;
+    return segments.length * perSegment + 2 * _trackPadding(dense);
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final light = Theme.of(context).brightness == Brightness.light;
     final track = light ? Color.lerp(c.background, c.line, 0.6)! : c.background;
     final thumb = light ? c.surface : c.line;
-    final text = Theme.of(context).textTheme.bodyMedium!;
-
-    final pad = dense ? 3.0 : 4.0;
+    final pad = _trackPadding(dense);
     // Dense controls get transparent space above and below so every
     // segment's tap area is at least 48 high.
     final extra = dense ? 4.0 : 0.0;
@@ -61,7 +102,14 @@ class SegmentedControl<T> extends StatelessWidget {
             children: [
               for (final segment in segments)
                 Expanded(
-                  child: _segment(segment, extra + pad, thumb, text, c, light),
+                  child: _segment(
+                    context,
+                    segment,
+                    extra + pad,
+                    thumb,
+                    c,
+                    light,
+                  ),
                 ),
             ],
           ),
@@ -71,10 +119,10 @@ class SegmentedControl<T> extends StatelessWidget {
   }
 
   Widget _segment(
+    BuildContext context,
     Segment<T> segment,
     double vertical,
     Color thumb,
-    TextStyle text,
     AppColors c,
     bool light,
   ) {
@@ -92,7 +140,7 @@ class SegmentedControl<T> extends StatelessWidget {
             duration: const Duration(milliseconds: 150),
             constraints: BoxConstraints(minHeight: dense ? 34 : 40),
             alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: dense ? 4 : 8),
+            padding: EdgeInsets.symmetric(horizontal: _labelPadding(dense)),
             decoration: BoxDecoration(
               color: isSelected ? thumb : null,
               borderRadius: BorderRadius.circular(9),
@@ -115,11 +163,11 @@ class SegmentedControl<T> extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 textAlign: TextAlign.center,
-                style: text.copyWith(
-                  fontSize: dense ? 12 : 14,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                  color: isSelected ? c.ink : c.muted,
-                ),
+                style: _labelStyle(
+                  context,
+                  dense: dense,
+                  selected: isSelected,
+                ).copyWith(color: isSelected ? c.ink : c.muted),
               ),
             ),
           ),

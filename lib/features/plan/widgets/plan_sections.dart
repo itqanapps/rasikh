@@ -213,7 +213,7 @@ class RestDaysCard extends ConsumerWidget {
     return ListCard(
       children: [
         for (final rest in plan.restDays.where(upcoming))
-          ListRow(
+          SegmentedRow(
             title: l10n.restKindTitle(
               rest.kind,
               dates.short,
@@ -221,27 +221,17 @@ class RestDaysCard extends ConsumerWidget {
               weekStart,
             ),
             subtitle: l10n.restKindRepeat(rest.kind),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: 150,
-                  child: SegmentedControl<RestScope>(
-                    segments: [
-                      Segment(RestScope.all, l10n.restScopeAll),
-                      Segment(RestScope.newOnly, l10n.restScopeNewOnly),
-                    ],
-                    selected: rest.scope,
-                    dense: true,
-                    onChanged: (s) => change(rest, s),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.restRemove,
-                  icon: Icon(Icons.close, size: 18, color: c.muted),
-                  onPressed: () => change(rest, null),
-                ),
-              ],
+            width: 150,
+            segments: [
+              Segment(RestScope.all, l10n.restScopeAll),
+              Segment(RestScope.newOnly, l10n.restScopeNewOnly),
+            ],
+            selected: rest.scope,
+            onChanged: (s) => change(rest, s),
+            action: IconButton(
+              tooltip: l10n.restRemove,
+              icon: Icon(Icons.close, size: 18, color: c.muted),
+              onPressed: () => change(rest, null),
             ),
           ),
         ListRow(
