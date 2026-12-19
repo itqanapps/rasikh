@@ -1646,7 +1646,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutLegalese => 'رخصة GPL-3.0 أو أحدث';
 
   @override
-  String get aboutPrivacy => 'لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.';
+  String get aboutPrivacy =>
+      'يعمل راسخ دون إنترنت، بلا حساب ولا تتبّع. لا يُرسل شيئًا إلا رسائل الإبلاغ التي ترسلها بنفسك.';
 
   @override
   String get reminderTitle => 'ورد اليوم';
@@ -1693,4 +1694,152 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifyAllow => 'السماح';
+
+  @override
+  String get feedbackTitle => 'الإبلاغ عن مشكلة أو اقتراح';
+
+  @override
+  String get feedbackIntro =>
+      'تصل رسالتك إلى المطوّر عبر خدمة GlitchTip. لا يُرسل شيء إلا حين تضغط «إرسال».';
+
+  @override
+  String get feedbackKind => 'النوع';
+
+  @override
+  String get feedbackKindBug => 'مشكلة';
+
+  @override
+  String get feedbackKindSuggestion => 'اقتراح';
+
+  @override
+  String get feedbackKindOther => 'أخرى';
+
+  @override
+  String get feedbackMessage => 'رسالتك';
+
+  @override
+  String get feedbackMessageHint => 'ماذا حدث؟ وماذا كنت تتوقع؟';
+
+  @override
+  String get feedbackEmail => 'بريدك للرد (اختياري)';
+
+  @override
+  String get feedbackEmailInvalid => 'تحقّق من عنوان البريد';
+
+  @override
+  String get feedbackIncludeLog => 'إرفاق سجل الأخطاء';
+
+  @override
+  String feedbackLogCount(String countText) {
+    return 'الأخطاء المسجّلة: $countText';
+  }
+
+  @override
+  String get feedbackLogEmpty => 'لا أخطاء مسجّلة';
+
+  @override
+  String get feedbackLogHint =>
+      'السجل تفاصيل تقنية فقط: نص الخطأ وموضعه وإصدار التطبيق والنظام. لا يحتوي خطتك ولا سجل وردك.';
+
+  @override
+  String get feedbackPreview => 'عرض ما سيُرسل';
+
+  @override
+  String feedbackPending(String countText) {
+    return 'رسائل بانتظار الإرسال: $countText';
+  }
+
+  @override
+  String get feedbackSend => 'إرسال';
+
+  @override
+  String get feedbackSent => 'وصلت رسالتك، شكرًا لك.';
+
+  @override
+  String get feedbackQueued => 'حُفظت رسالتك، وستُرسل حين يتوفّر الاتصال.';
+
+  @override
+  String get feedbackRateLimited =>
+      'أرسلت عدة رسائل في الساعة الأخيرة. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get aboutCreditReports => 'رسائل الإبلاغ';
+
+  @override
+  String get aboutCreditReportsHint =>
+      'تُستقبل عبر GlitchTip، وهي خدمة مفتوحة المصدر.';
+
+  @override
+  String get aboutPrivacyBeta =>
+      'هذه نسخة تجريبية تبحث عن التحديثات عبر Firebase App Distribution.';
+
+  @override
+  String get updatesTitle => 'التحديثات';
+
+  @override
+  String get updatesPrompts => 'التنبيه بالتحديثات';
+
+  @override
+  String get updatesCheckNow => 'البحث عن تحديث الآن';
+
+  @override
+  String updatesLastCheck(String date) {
+    return 'آخر بحث: $date';
+  }
+
+  @override
+  String updatesSkipped(String version) {
+    return 'الإصدار المتجاوز: $version';
+  }
+
+  @override
+  String get updatesShowSkipped => 'إظهاره مجددًا';
+
+  @override
+  String get updatesNote =>
+      'نسخة تجريبية: تصل التحديثات عبر Firebase App Distribution، ويلزم تسجيل الدخول بحساب المختبِر مرة واحدة.';
+
+  @override
+  String get updatesUpToDate => 'لديك أحدث إصدار.';
+
+  @override
+  String get updatesCheckFailed => 'تعذّر البحث عن تحديث الآن. حاول لاحقًا.';
+
+  @override
+  String get updatesSignInNeeded =>
+      'سجّل الدخول بحساب المختبِر لتصلك التحديثات.';
+
+  @override
+  String get updatesUnavailable => 'التحديثات غير متاحة في هذه النسخة.';
+
+  @override
+  String get updatesChecking => 'جارٍ البحث…';
+
+  @override
+  String get updateSheetTitle => 'إصدار جديد متاح';
+
+  @override
+  String get updateSheetNotes => 'ما الجديد';
+
+  @override
+  String get updateNow => 'التحديث الآن';
+
+  @override
+  String get updateLater => 'ذكّرني لاحقًا';
+
+  @override
+  String get updateSkip => 'تخطّي هذا الإصدار';
+
+  @override
+  String get updateNever => 'لا تسألني مجددًا';
+
+  @override
+  String get updateNeverDone =>
+      'أُوقف التنبيه بالتحديثات. يمكنك تشغيله من الإعدادات.';
+
+  @override
+  String get updateStarting => 'جارٍ تنزيل التحديث…';
+
+  @override
+  String get updateStartFailed => 'تعذّر بدء التحديث. حاول لاحقًا.';
 }

@@ -9,6 +9,7 @@ import '../../app/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/app_mark.dart';
 import '../../shared/widgets/list_card.dart';
+import '../feedback/feedback_screen.dart';
 
 /// Opens the about page.
 void openAbout(BuildContext context) =>
@@ -120,6 +121,10 @@ class AboutScreen extends ConsumerWidget {
                 subtitle: l10n.aboutCreditSqliteHint,
               ),
               ListRow(
+                title: l10n.aboutCreditReports,
+                subtitle: l10n.aboutCreditReportsHint,
+              ),
+              ListRow(
                 title: l10n.aboutPackages,
                 onTap: () => showLicensePage(
                   context: context,
@@ -131,6 +136,15 @@ class AboutScreen extends ConsumerWidget {
             ],
           ),
           ListNote(l10n.aboutPrivacy),
+          const SizedBox(height: AppSpacing.lg),
+          ListCard(
+            children: [
+              ListRow(
+                title: l10n.feedbackTitle,
+                onTap: () => openFeedback(context),
+              ),
+            ],
+          ),
         ],
       ),
     );

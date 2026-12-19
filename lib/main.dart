@@ -1,27 +1,49 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'app/app.dart';
 import 'data/database.dart';
 import 'data/providers.dart';
 import 'data/settings_repository.dart';
 import 'features/about/about_screen.dart';
+import 'services/diagnostics/device_info.dart';
+import 'services/diagnostics/error_capture.dart';
+import 'services/diagnostics/error_log.dart';
+import 'services/diagnostics/text_store.dart';
+import 'services/feedback/feedback_sender.dart';
 import 'services/notifications.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final device = await DeviceInfo.load();
+  final dir = (await getApplicationSupportDirectory()).path;
+  final errorLog = ErrorLog(
+    FileTextStore(File('$dir/error_log.jsonl')),
+    os: device.os,
+  );
+  captureErrors(errorLog);
   registerAssetLicenses();
   // Open the database and read settings before the first frame so the app
   // starts in the stored locale and theme.
   final db = AppDatabase.open();
   final settings = await SettingsRepository(db).load();
+  final feedback = FeedbackSender(
+    store: FileTextStore(File('$dir/feedback_queue.json')),
+    client: http.Client(),
+  );
   runApp(
     ProviderScope(
       overrides: [
         databaseProvider.overrideWithValue(db),
         initialSettingsProvider.overrideWithValue(settings),
+        deviceInfoProvider.overrideWithValue(device),
+        errorLogProvider.overrideWithValue(errorLog),
+        feedbackSenderProvider.overrideWithValue(feedback),
         if (Platform.isAndroid)
           reminderServiceProvider.overrideWithValue(
             LocalNotificationsReminders(),
@@ -30,4 +52,7 @@ Future<void> main() async {
       child: const RasikhApp(),
     ),
   );
+  // Problem reports that could not be sent earlier are retried now. This
+  // does nothing (and connects to nothing) when none are waiting.
+  unawaited(feedback.flush());
 }

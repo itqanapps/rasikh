@@ -1619,7 +1619,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Rasikh collects no data and does not connect to the internet.';
+      'Rasikh works without internet, with no account and no tracking. Nothing is sent except the problem reports you choose to send.';
 
   @override
   String get reminderTitle => 'Today\'s plan';
@@ -1663,4 +1663,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifyAllow => 'Allow';
+
+  @override
+  String get feedbackTitle => 'Report a problem or send feedback';
+
+  @override
+  String get feedbackIntro =>
+      'Your message goes to the developer through GlitchTip. Nothing is sent until you tap Send.';
+
+  @override
+  String get feedbackKind => 'Type';
+
+  @override
+  String get feedbackKindBug => 'Problem';
+
+  @override
+  String get feedbackKindSuggestion => 'Suggestion';
+
+  @override
+  String get feedbackKindOther => 'Other';
+
+  @override
+  String get feedbackMessage => 'Your message';
+
+  @override
+  String get feedbackMessageHint => 'What happened, and what did you expect?';
+
+  @override
+  String get feedbackEmail => 'Email for a reply (optional)';
+
+  @override
+  String get feedbackEmailInvalid => 'Check the email address';
+
+  @override
+  String get feedbackIncludeLog => 'Include the error log';
+
+  @override
+  String feedbackLogCount(String countText) {
+    return 'Recorded errors: $countText';
+  }
+
+  @override
+  String get feedbackLogEmpty => 'No errors recorded';
+
+  @override
+  String get feedbackLogHint =>
+      'The log holds technical details only: the error text and where it happened, the app version and the system. Your plan and history are not in it.';
+
+  @override
+  String get feedbackPreview => 'View what will be sent';
+
+  @override
+  String feedbackPending(String countText) {
+    return 'Reports waiting to be sent: $countText';
+  }
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSent => 'Sent. Thank you.';
+
+  @override
+  String get feedbackQueued => 'Saved. It will be sent when you are online.';
+
+  @override
+  String get feedbackRateLimited =>
+      'You sent several reports in the last hour. Please try again a little later.';
+
+  @override
+  String get aboutCreditReports => 'Problem reports';
+
+  @override
+  String get aboutCreditReportsHint =>
+      'Received through GlitchTip, an open source service.';
+
+  @override
+  String get aboutPrivacyBeta =>
+      'This beta build checks for updates through Firebase App Distribution.';
+
+  @override
+  String get updatesTitle => 'Updates';
+
+  @override
+  String get updatesPrompts => 'Update prompts';
+
+  @override
+  String get updatesCheckNow => 'Check for updates now';
+
+  @override
+  String updatesLastCheck(String date) {
+    return 'Last checked: $date';
+  }
+
+  @override
+  String updatesSkipped(String version) {
+    return 'Skipped version: $version';
+  }
+
+  @override
+  String get updatesShowSkipped => 'Show again';
+
+  @override
+  String get updatesNote =>
+      'Beta build: updates come through Firebase App Distribution. Sign in once with your tester account.';
+
+  @override
+  String get updatesUpToDate => 'You have the latest version.';
+
+  @override
+  String get updatesCheckFailed =>
+      'Could not check for updates right now. Try again later.';
+
+  @override
+  String get updatesSignInNeeded =>
+      'Sign in with your tester account to get updates.';
+
+  @override
+  String get updatesUnavailable => 'Updates are not available in this build.';
+
+  @override
+  String get updatesChecking => 'Checking…';
+
+  @override
+  String get updateSheetTitle => 'A new version is available';
+
+  @override
+  String get updateSheetNotes => 'What\'s new';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get updateLater => 'Remind me later';
+
+  @override
+  String get updateSkip => 'Skip this version';
+
+  @override
+  String get updateNever => 'Don\'t ask again';
+
+  @override
+  String get updateNeverDone =>
+      'Update prompts are off. You can turn them on again in Settings.';
+
+  @override
+  String get updateStarting => 'Downloading the update…';
+
+  @override
+  String get updateStartFailed =>
+      'Could not start the update. Try again later.';
 }

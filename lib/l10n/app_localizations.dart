@@ -2612,7 +2612,7 @@ abstract class AppLocalizations {
   /// About note.
   ///
   /// In ar, this message translates to:
-  /// **'لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.'**
+  /// **'يعمل راسخ دون إنترنت، بلا حساب ولا تتبّع. لا يُرسل شيئًا إلا رسائل الإبلاغ التي ترسلها بنفسك.'**
   String get aboutPrivacy;
 
   /// Title of the daily reminder notification.
@@ -2668,6 +2668,270 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'السماح'**
   String get notifyAllow;
+
+  /// Title of the problem report page and its row in More and About.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ عن مشكلة أو اقتراح'**
+  String get feedbackTitle;
+
+  /// Intro on the problem report page.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصل رسالتك إلى المطوّر عبر خدمة GlitchTip. لا يُرسل شيء إلا حين تضغط «إرسال».'**
+  String get feedbackIntro;
+
+  /// Heading above the report kind choice.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get feedbackKind;
+
+  /// Report kind: a bug.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشكلة'**
+  String get feedbackKindBug;
+
+  /// Report kind: a suggestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح'**
+  String get feedbackKindSuggestion;
+
+  /// Report kind: anything else.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get feedbackKindOther;
+
+  /// Label of the report message field.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالتك'**
+  String get feedbackMessage;
+
+  /// Hint in the report message field.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا حدث؟ وماذا كنت تتوقع؟'**
+  String get feedbackMessageHint;
+
+  /// Label of the optional reply email field.
+  ///
+  /// In ar, this message translates to:
+  /// **'بريدك للرد (اختياري)'**
+  String get feedbackEmail;
+
+  /// Error under an invalid email address.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقّق من عنوان البريد'**
+  String get feedbackEmailInvalid;
+
+  /// Switch: attach the local error log to the report.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرفاق سجل الأخطاء'**
+  String get feedbackIncludeLog;
+
+  /// Number of entries in the error log.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخطاء المسجّلة: {countText}'**
+  String feedbackLogCount(String countText);
+
+  /// The error log is empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أخطاء مسجّلة'**
+  String get feedbackLogEmpty;
+
+  /// Note below the include-log switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل تفاصيل تقنية فقط: نص الخطأ وموضعه وإصدار التطبيق والنظام. لا يحتوي خطتك ولا سجل وردك.'**
+  String get feedbackLogHint;
+
+  /// Expander showing the exact report payload.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض ما سيُرسل'**
+  String get feedbackPreview;
+
+  /// Number of queued reports.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل بانتظار الإرسال: {countText}'**
+  String feedbackPending(String countText);
+
+  /// Button: send the report.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get feedbackSend;
+
+  /// Snack bar after the report was delivered.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت رسالتك، شكرًا لك.'**
+  String get feedbackSent;
+
+  /// Snack bar when the report could not be sent yet.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت رسالتك، وستُرسل حين يتوفّر الاتصال.'**
+  String get feedbackQueued;
+
+  /// Snack bar when too many reports were sent recently.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلت عدة رسائل في الساعة الأخيرة. حاول مرة أخرى بعد قليل.'**
+  String get feedbackRateLimited;
+
+  /// About credits: where problem reports go.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل الإبلاغ'**
+  String get aboutCreditReports;
+
+  /// About credits: problem reports hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُستقبل عبر GlitchTip، وهي خدمة مفتوحة المصدر.'**
+  String get aboutCreditReportsHint;
+
+  /// About note shown only in beta builds with an update source.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه نسخة تجريبية تبحث عن التحديثات عبر Firebase App Distribution.'**
+  String get aboutPrivacyBeta;
+
+  /// Settings section heading.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحديثات'**
+  String get updatesTitle;
+
+  /// Switch: show a prompt when a new version is found.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيه بالتحديثات'**
+  String get updatesPrompts;
+
+  /// Settings row: check for a new version.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث عن تحديث الآن'**
+  String get updatesCheckNow;
+
+  /// When updates were last checked.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر بحث: {date}'**
+  String updatesLastCheck(String date);
+
+  /// Settings row: the version the user chose to skip.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار المتجاوز: {version}'**
+  String updatesSkipped(String version);
+
+  /// Button: stop skipping that version.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهاره مجددًا'**
+  String get updatesShowSkipped;
+
+  /// Note below the updates settings.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة تجريبية: تصل التحديثات عبر Firebase App Distribution، ويلزم تسجيل الدخول بحساب المختبِر مرة واحدة.'**
+  String get updatesNote;
+
+  /// Result of a manual update check.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك أحدث إصدار.'**
+  String get updatesUpToDate;
+
+  /// Result of a failed update check.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر البحث عن تحديث الآن. حاول لاحقًا.'**
+  String get updatesCheckFailed;
+
+  /// Result when the tester did not sign in.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول بحساب المختبِر لتصلك التحديثات.'**
+  String get updatesSignInNeeded;
+
+  /// Result when there is no update source.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحديثات غير متاحة في هذه النسخة.'**
+  String get updatesUnavailable;
+
+  /// Shown while checking for updates.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ البحث…'**
+  String get updatesChecking;
+
+  /// Title of the update prompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار جديد متاح'**
+  String get updateSheetTitle;
+
+  /// Heading above the release notes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الجديد'**
+  String get updateSheetNotes;
+
+  /// Update prompt action.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحديث الآن'**
+  String get updateNow;
+
+  /// Update prompt action: ask again in 3 days.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكّرني لاحقًا'**
+  String get updateLater;
+
+  /// Update prompt action: never prompt for this version.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطّي هذا الإصدار'**
+  String get updateSkip;
+
+  /// Update prompt action: turn update prompts off.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تسألني مجددًا'**
+  String get updateNever;
+
+  /// Snack bar after turning update prompts off.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُوقف التنبيه بالتحديثات. يمكنك تشغيله من الإعدادات.'**
+  String get updateNeverDone;
+
+  /// Snack bar after tapping Update now.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تنزيل التحديث…'**
+  String get updateStarting;
+
+  /// Snack bar when the update could not start.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر بدء التحديث. حاول لاحقًا.'**
+  String get updateStartFailed;
 }
 
 class _AppLocalizationsDelegate

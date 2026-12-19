@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/list_card.dart';
 import '../about/about_screen.dart';
 import '../backup/backup_actions.dart';
+import '../feedback/feedback_screen.dart';
 import '../history/history_screen.dart';
 import '../progress/stats_screen.dart';
 import '../settings/settings_sections.dart';
@@ -66,6 +67,10 @@ class MoreScreen extends ConsumerWidget {
             settingsGap,
             ListCard(
               children: [
+                ListRow(
+                  title: l10n.feedbackTitle,
+                  onTap: () => openFeedback(context),
+                ),
                 ListRow(
                   title: l10n.aboutTitle,
                   value: appVersion,

@@ -2199,7 +2199,7 @@
   "@aboutLegalese": {
     "description": "License page legalese."
   },
-  "aboutPrivacy": "لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.",
+  "aboutPrivacy": "يعمل راسخ دون إنترنت، بلا حساب ولا تتبّع. لا يُرسل شيئًا إلا رسائل الإبلاغ التي ترسلها بنفسك.",
   "@aboutPrivacy": {
     "description": "About note."
   },
@@ -2259,5 +2259,201 @@
   "notifyAllow": "السماح",
   "@notifyAllow": {
     "description": "Button: ask the system to allow notifications."
+  },
+  "feedbackTitle": "الإبلاغ عن مشكلة أو اقتراح",
+  "@feedbackTitle": {
+    "description": "Title of the problem report page and its row in More and About."
+  },
+  "feedbackIntro": "تصل رسالتك إلى المطوّر عبر خدمة GlitchTip. لا يُرسل شيء إلا حين تضغط «إرسال».",
+  "@feedbackIntro": {
+    "description": "Intro on the problem report page."
+  },
+  "feedbackKind": "النوع",
+  "@feedbackKind": {
+    "description": "Heading above the report kind choice."
+  },
+  "feedbackKindBug": "مشكلة",
+  "@feedbackKindBug": {
+    "description": "Report kind: a bug."
+  },
+  "feedbackKindSuggestion": "اقتراح",
+  "@feedbackKindSuggestion": {
+    "description": "Report kind: a suggestion."
+  },
+  "feedbackKindOther": "أخرى",
+  "@feedbackKindOther": {
+    "description": "Report kind: anything else."
+  },
+  "feedbackMessage": "رسالتك",
+  "@feedbackMessage": {
+    "description": "Label of the report message field."
+  },
+  "feedbackMessageHint": "ماذا حدث؟ وماذا كنت تتوقع؟",
+  "@feedbackMessageHint": {
+    "description": "Hint in the report message field."
+  },
+  "feedbackEmail": "بريدك للرد (اختياري)",
+  "@feedbackEmail": {
+    "description": "Label of the optional reply email field."
+  },
+  "feedbackEmailInvalid": "تحقّق من عنوان البريد",
+  "@feedbackEmailInvalid": {
+    "description": "Error under an invalid email address."
+  },
+  "feedbackIncludeLog": "إرفاق سجل الأخطاء",
+  "@feedbackIncludeLog": {
+    "description": "Switch: attach the local error log to the report."
+  },
+  "feedbackLogCount": "الأخطاء المسجّلة: {countText}",
+  "@feedbackLogCount": {
+    "description": "Number of entries in the error log.",
+    "placeholders": {
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackLogEmpty": "لا أخطاء مسجّلة",
+  "@feedbackLogEmpty": {
+    "description": "The error log is empty."
+  },
+  "feedbackLogHint": "السجل تفاصيل تقنية فقط: نص الخطأ وموضعه وإصدار التطبيق والنظام. لا يحتوي خطتك ولا سجل وردك.",
+  "@feedbackLogHint": {
+    "description": "Note below the include-log switch."
+  },
+  "feedbackPreview": "عرض ما سيُرسل",
+  "@feedbackPreview": {
+    "description": "Expander showing the exact report payload."
+  },
+  "feedbackPending": "رسائل بانتظار الإرسال: {countText}",
+  "@feedbackPending": {
+    "description": "Number of queued reports.",
+    "placeholders": {
+      "countText": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackSend": "إرسال",
+  "@feedbackSend": {
+    "description": "Button: send the report."
+  },
+  "feedbackSent": "وصلت رسالتك، شكرًا لك.",
+  "@feedbackSent": {
+    "description": "Snack bar after the report was delivered."
+  },
+  "feedbackQueued": "حُفظت رسالتك، وستُرسل حين يتوفّر الاتصال.",
+  "@feedbackQueued": {
+    "description": "Snack bar when the report could not be sent yet."
+  },
+  "feedbackRateLimited": "أرسلت عدة رسائل في الساعة الأخيرة. حاول مرة أخرى بعد قليل.",
+  "@feedbackRateLimited": {
+    "description": "Snack bar when too many reports were sent recently."
+  },
+  "aboutCreditReports": "رسائل الإبلاغ",
+  "@aboutCreditReports": {
+    "description": "About credits: where problem reports go."
+  },
+  "aboutCreditReportsHint": "تُستقبل عبر GlitchTip، وهي خدمة مفتوحة المصدر.",
+  "@aboutCreditReportsHint": {
+    "description": "About credits: problem reports hint."
+  },
+  "aboutPrivacyBeta": "هذه نسخة تجريبية تبحث عن التحديثات عبر Firebase App Distribution.",
+  "@aboutPrivacyBeta": {
+    "description": "About note shown only in beta builds with an update source."
+  },
+  "updatesTitle": "التحديثات",
+  "@updatesTitle": {
+    "description": "Settings section heading."
+  },
+  "updatesPrompts": "التنبيه بالتحديثات",
+  "@updatesPrompts": {
+    "description": "Switch: show a prompt when a new version is found."
+  },
+  "updatesCheckNow": "البحث عن تحديث الآن",
+  "@updatesCheckNow": {
+    "description": "Settings row: check for a new version."
+  },
+  "updatesLastCheck": "آخر بحث: {date}",
+  "@updatesLastCheck": {
+    "description": "When updates were last checked.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesSkipped": "الإصدار المتجاوز: {version}",
+  "@updatesSkipped": {
+    "description": "Settings row: the version the user chose to skip.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesShowSkipped": "إظهاره مجددًا",
+  "@updatesShowSkipped": {
+    "description": "Button: stop skipping that version."
+  },
+  "updatesNote": "نسخة تجريبية: تصل التحديثات عبر Firebase App Distribution، ويلزم تسجيل الدخول بحساب المختبِر مرة واحدة.",
+  "@updatesNote": {
+    "description": "Note below the updates settings."
+  },
+  "updatesUpToDate": "لديك أحدث إصدار.",
+  "@updatesUpToDate": {
+    "description": "Result of a manual update check."
+  },
+  "updatesCheckFailed": "تعذّر البحث عن تحديث الآن. حاول لاحقًا.",
+  "@updatesCheckFailed": {
+    "description": "Result of a failed update check."
+  },
+  "updatesSignInNeeded": "سجّل الدخول بحساب المختبِر لتصلك التحديثات.",
+  "@updatesSignInNeeded": {
+    "description": "Result when the tester did not sign in."
+  },
+  "updatesUnavailable": "التحديثات غير متاحة في هذه النسخة.",
+  "@updatesUnavailable": {
+    "description": "Result when there is no update source."
+  },
+  "updatesChecking": "جارٍ البحث…",
+  "@updatesChecking": {
+    "description": "Shown while checking for updates."
+  },
+  "updateSheetTitle": "إصدار جديد متاح",
+  "@updateSheetTitle": {
+    "description": "Title of the update prompt."
+  },
+  "updateSheetNotes": "ما الجديد",
+  "@updateSheetNotes": {
+    "description": "Heading above the release notes."
+  },
+  "updateNow": "التحديث الآن",
+  "@updateNow": {
+    "description": "Update prompt action."
+  },
+  "updateLater": "ذكّرني لاحقًا",
+  "@updateLater": {
+    "description": "Update prompt action: ask again in 3 days."
+  },
+  "updateSkip": "تخطّي هذا الإصدار",
+  "@updateSkip": {
+    "description": "Update prompt action: never prompt for this version."
+  },
+  "updateNever": "لا تسألني مجددًا",
+  "@updateNever": {
+    "description": "Update prompt action: turn update prompts off."
+  },
+  "updateNeverDone": "أُوقف التنبيه بالتحديثات. يمكنك تشغيله من الإعدادات.",
+  "@updateNeverDone": {
+    "description": "Snack bar after turning update prompts off."
+  },
+  "updateStarting": "جارٍ تنزيل التحديث…",
+  "@updateStarting": {
+    "description": "Snack bar after tapping Update now."
+  },
+  "updateStartFailed": "تعذّر بدء التحديث. حاول لاحقًا.",
+  "@updateStartFailed": {
+    "description": "Snack bar when the update could not start."
   }
 }
