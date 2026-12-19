@@ -6,18 +6,19 @@ import '../../../app/theme/theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
-import '../../../shared/format/ranges.dart';
-import '../../../shared/widgets/choice_card.dart';
+import '../../../shared/format/surah_search.dart';
 import '../../../shared/widgets/quran_text.dart';
 import '../../../shared/widgets/range_picker_sheet.dart';
 import '../../../shared/widgets/segmented_control.dart';
 import '../onboarding_controller.dart';
+import '../widgets/juz_grid.dart';
 import '../widgets/onboarding_page.dart';
+import '../widgets/surah_checklist.dart';
 
 enum _PickBy { juz, surah }
 
-/// Step 2: what is memorized already, by juz, surah or custom ranges, and
-/// how well it is known.
+/// Step 2: what is memorized already, by juz, by surah name or as custom
+/// ranges. How well each is known is asked in the next step.
 class MemorizedStep extends ConsumerStatefulWidget {
   const MemorizedStep({super.key, required this.onNext});
 
@@ -29,6 +30,14 @@ class MemorizedStep extends ConsumerStatefulWidget {
 
 class _MemorizedStepState extends ConsumerState<MemorizedStep> {
   _PickBy _by = _PickBy.juz;
+  String _query = '';
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<void> _addRange() async {
     final range = await showRangePickerSheet(
@@ -56,6 +65,53 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
         : l10n.importSelected(parts.join(l10n.listSeparator));
   }
 
+  List<Widget> _surahs(AppLocalizations l10n) {
+    final draft = ref.watch(onboardingProvider);
+    final controller = ref.read(onboardingProvider.notifier);
+    final search = TextField(
+      controller: _search,
+      decoration: InputDecoration(
+        hintText: l10n.surahSearchHint,
+        prefixIcon: const Icon(Icons.search),
+        border: const OutlineInputBorder(),
+        isDense: true,
+      ),
+      onChanged: (q) => setState(() => _query = q),
+    );
+    if (_query.trim().isNotEmpty) {
+      final found = [
+        for (var s = 1; s <= Quran.surahCount; s++)
+          if (surahMatches(_query, s)) s,
+      ];
+      return [
+        search,
+        if (found.isEmpty)
+          Text(
+            l10n.importNoMatch,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: context.colors.muted),
+          )
+        else
+          SurahChecklist(
+            surahs: found,
+            selected: draft.surahs,
+            onToggle: controller.toggleSurah,
+          ),
+      ];
+    }
+    return [
+      search,
+      // One child per juz, so the long list is built as it scrolls.
+      for (final juz in surahsByJuz.keys)
+        SurahGroup(
+          juz: juz,
+          selected: draft.surahs,
+          onToggle: controller.toggleSurah,
+          onToggleAll: controller.toggleSurahs,
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -63,7 +119,6 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
     final controller = ref.read(onboardingProvider.notifier);
     final c = context.colors;
     final fmt = ref.rangeFormatter(context);
-    final byJuz = _by == _PickBy.juz;
 
     return OnboardingPage(
       title: l10n.importTitle,
@@ -77,30 +132,10 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
           selected: _by,
           onChanged: (by) => setState(() => _by = by),
         ),
-        GridView.count(
-          crossAxisCount: byJuz ? 6 : 10,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: byJuz ? 8 : 4,
-          crossAxisSpacing: byJuz ? 8 : 4,
-          childAspectRatio: byJuz ? 1.0 : 0.95,
-          children: [
-            for (var n = 1; n <= (byJuz ? 30 : 114); n++)
-              _Cell(
-                label: ref.number(n),
-                semantics: byJuz
-                    ? l10n.juzCell(ref.number(n))
-                    : l10n.surahCell(ref.number(n), surahName(n)),
-                large: byJuz,
-                selected: byJuz
-                    ? draft.juz.contains(n)
-                    : draft.surahs.contains(n),
-                onTap: byJuz
-                    ? () => controller.toggleJuz(n)
-                    : () => controller.toggleSurah(n),
-              ),
-          ],
-        ),
+        if (_by == _PickBy.juz)
+          JuzGrid(selected: draft.juz, onToggle: controller.toggleJuz)
+        else
+          ..._surahs(l10n),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
@@ -125,36 +160,6 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
                 ),
             ],
           ),
-        Text(
-          l10n.importStrengthTitle,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: c.muted,
-          ),
-        ),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: ChoiceCard(
-                title: l10n.importSolid,
-                description: l10n.importSolidHint,
-                selected: draft.strength == Strength.solid,
-                onTap: () => controller.setStrength(Strength.solid),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: ChoiceCard(
-                title: l10n.importWeak,
-                description: l10n.importWeakHint,
-                selected: draft.strength == Strength.weak,
-                onTap: () => controller.setStrength(Strength.weak),
-              ),
-            ),
-          ],
-        ),
       ],
       footer: [
         Text(
@@ -171,54 +176,6 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
           child: Text(l10n.importNone),
         ),
       ],
-    );
-  }
-}
-
-class _Cell extends StatelessWidget {
-  const _Cell({
-    required this.label,
-    required this.semantics,
-    required this.large,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final String semantics;
-  final bool large;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Semantics(
-      label: semantics,
-      selected: selected,
-      button: true,
-      excludeSemantics: true,
-      child: Material(
-        color: selected ? c.mapEstablished : c.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(large ? 12 : 7),
-          side: BorderSide(color: selected ? c.mapEstablished : c.line),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: large ? 15 : 11,
-                fontWeight: FontWeight.w600,
-                color: selected ? c.surface : c.ink,
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

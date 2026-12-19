@@ -13,6 +13,7 @@ import 'steps/new_step.dart';
 import 'steps/notification_step.dart';
 import 'steps/preset_step.dart';
 import 'steps/rest_days_step.dart';
+import 'steps/strength_step.dart';
 import 'steps/welcome_step.dart';
 import 'widgets/step_dots.dart';
 
@@ -28,8 +29,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   var _step = OnboardingStep.welcome;
   var _busy = false;
 
-  void _go(int delta) =>
-      setState(() => _step = OnboardingStep.values[_step.index + delta]);
+  /// The steps shown for the answers so far: some appear only when they
+  /// apply.
+  List<OnboardingStep> get _flow {
+    final draft = ref.read(onboardingProvider);
+    return [
+      for (final step in OnboardingStep.values)
+        if (step != OnboardingStep.strength || draft.portions.isNotEmpty) step,
+    ];
+  }
+
+  void _go(int delta) {
+    final flow = _flow;
+    final i = flow.indexOf(_step) + delta;
+    setState(() => _step = flow[i.clamp(0, flow.length - 1)]);
+  }
 
   void _next() {
     if (_step == OnboardingStep.notification) {
@@ -84,6 +98,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final step = switch (_step) {
       OnboardingStep.welcome => WelcomeStep(onNext: _next, onSkipAll: _skipAll),
       OnboardingStep.memorized => MemorizedStep(onNext: _next),
+      OnboardingStep.strength => StrengthStep(onNext: _next),
       OnboardingStep.newMemorization => NewStep(onNext: _next),
       OnboardingStep.preset => PresetStep(onNext: _next),
       OnboardingStep.restDays => RestDaysStep(onNext: _next),
@@ -117,8 +132,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ),
                       ),
                       StepDots(
-                        step: _step.index + 1,
-                        total: OnboardingStep.values.length,
+                        step: _flow.indexOf(_step),
+                        total: _flow.length - 1,
                       ),
                       const Spacer(),
                       TextButton(

@@ -617,7 +617,7 @@
   "@importCustomTitle": {
     "description": "Range picker sheet title in setup."
   },
-  "importStrengthTitle": "كيف حاله الآن؟",
+  "importStrengthTitle": "كيف حال ما تحفظه؟",
   "@importStrengthTitle": {
     "description": "Setup: strength of the imported material."
   },
@@ -2507,5 +2507,53 @@
   "notifyHelpBody": "بعض الأجهزة توقف التطبيقات لتوفير البطارية، فيتأخر التذكير أو لا يصل. افتح إعدادات التطبيق، ثم البطارية، واسمح لراسخ بالعمل في الخلفية (في بعض الأجهزة: «تشغيل التطبيق» ثم «إدارة يدوية»). وتأكد في إعدادات الإشعارات أن إشعارات راسخ مفعّلة. فتح راسخ يعيد ضبط التذكيرات دائمًا.",
   "@notifyHelpBody": {
     "description": "Help text about battery settings that block reminders."
+  },
+  "importSelectGroup": "تحديد الكل",
+  "@importSelectGroup": {
+    "description": "Setup surah list: select every surah of this juz group."
+  },
+  "importClearGroup": "إلغاء التحديد",
+  "@importClearGroup": {
+    "description": "Setup surah list: clear every surah of this juz group."
+  },
+  "importNoMatch": "لا سورة بهذا الاسم أو الرقم",
+  "@importNoMatch": {
+    "description": "Setup surah search found nothing."
+  },
+  "juzCellStart": "الجزء {n}، يبدأ بسورة {name}",
+  "@juzCellStart": {
+    "description": "Screen reader label of a juz cell in setup.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthSubtitle": "اختر لكل جزء أو سورة: متقن أم يحتاج مراجعة. ما يحتاج مراجعة يأتي أولًا في المراجعة.",
+  "@strengthSubtitle": {
+    "description": "Setup strength step subtitle."
+  },
+  "strengthAll": "للكل مرة واحدة",
+  "@strengthAll": {
+    "description": "Setup strength step: heading above the mark-all cards."
+  },
+  "strengthEach": "أو لكل جزء على حدة",
+  "@strengthEach": {
+    "description": "Setup strength step: heading above the per-portion list."
+  },
+  "strengthSummary": "متقن: {solid}، يحتاج مراجعة: {weak}",
+  "@strengthSummary": {
+    "description": "Setup strength step: counts per strength.",
+    "placeholders": {
+      "solid": {
+        "type": "String"
+      },
+      "weak": {
+        "type": "String"
+      }
+    }
   }
 }

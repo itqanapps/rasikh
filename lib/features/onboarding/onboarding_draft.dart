@@ -1,14 +1,13 @@
 import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:rasikh_core/rasikh_core.dart';
 
+import 'import_portion.dart';
+
 /// The answers collected by first-run setup, turned into a plan and
 /// `Imported` events at the end.
 class OnboardingDraft {
   const OnboardingDraft({
-    this.juz = const {},
-    this.surahs = const {},
-    this.custom = const [],
-    this.strength = Strength.solid,
+    this.portions = const {},
     this.memorizeNew,
     this.unit = AmountUnit.ayahs,
     this.amount = 5,
@@ -19,17 +18,37 @@ class OnboardingDraft {
     this.notificationTime = const TimeOfDay(hour: 20, minute: 0),
   });
 
+  /// What is memorized already (juz, surahs, custom ranges) and how well
+  /// each is known, in the order they were picked.
+  final Map<ImportPortion, Strength> portions;
+
   /// Juz numbers (1..30) memorized already.
-  final Set<int> juz;
+  Set<int> get juz => _numbers(PortionKind.juz);
 
   /// Surah numbers (1..114) memorized already.
-  final Set<int> surahs;
+  Set<int> get surahs => _numbers(PortionKind.surah);
 
   /// Other ranges memorized already (by pages or ayahs).
-  final List<AyahRange> custom;
+  List<AyahRange> get custom => [
+    for (final p in portions.keys)
+      if (p.kind == PortionKind.range) p.custom!,
+  ];
 
-  /// How well the imported material is known.
-  final Strength strength;
+  /// The strength of every portion, or null if they differ (or there are
+  /// none).
+  Strength? get commonStrength {
+    final all = portions.values.toSet();
+    return all.length == 1 ? all.single : null;
+  }
+
+  /// How many portions have [strength].
+  int countOf(Strength strength) =>
+      portions.values.where((s) => s == strength).length;
+
+  Set<int> _numbers(PortionKind kind) => {
+    for (final p in portions.keys)
+      if (p.kind == kind) p.number!,
+  };
 
   /// Whether to memorize new material; null keeps the preset's default.
   final bool? memorizeNew;
@@ -48,17 +67,10 @@ class OnboardingDraft {
   final TimeOfDay notificationTime;
 
   /// Everything marked as memorized already.
-  RangeSet get imported => RangeSet([
-    for (final j in juz) madaniLayout.unitRange(QuranDivision.juz, j),
-    for (final s in surahs) Quran.surah(s).range,
-    ...custom,
-  ]);
+  RangeSet get imported => RangeSet([for (final p in portions.keys) p.range]);
 
   OnboardingDraft copyWith({
-    Set<int>? juz,
-    Set<int>? surahs,
-    List<AyahRange>? custom,
-    Strength? strength,
+    Map<ImportPortion, Strength>? portions,
     bool? memorizeNew,
     AmountUnit? unit,
     int? amount,
@@ -68,10 +80,7 @@ class OnboardingDraft {
     bool? notificationsEnabled,
     TimeOfDay? notificationTime,
   }) => OnboardingDraft(
-    juz: juz ?? this.juz,
-    surahs: surahs ?? this.surahs,
-    custom: custom ?? this.custom,
-    strength: strength ?? this.strength,
+    portions: portions ?? this.portions,
     memorizeNew: memorizeNew ?? this.memorizeNew,
     unit: unit ?? this.unit,
     amount: amount ?? this.amount,
@@ -114,7 +123,8 @@ class OnboardingDraft {
     );
   }
 
-  /// One `Imported` event per range of [imported], dated [today].
+  /// `Imported` events for [portions], dated [today], one per range with
+  /// the strength of its portion (see [importRanges]).
   List<Event> importEvents(
     LocalDate today, {
     required String Function() newId,
@@ -122,7 +132,7 @@ class OnboardingDraft {
   }) {
     final at = (now ?? DateTime.now()).toUtc();
     return [
-      for (final (i, range) in imported.ranges.indexed)
+      for (final (i, (range, strength)) in importRanges(portions).indexed)
         Imported(
           id: newId(),
           date: today,

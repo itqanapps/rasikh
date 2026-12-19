@@ -476,7 +476,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importCustomTitle => 'مقطع تحفظه';
 
   @override
-  String get importStrengthTitle => 'كيف حاله الآن؟';
+  String get importStrengthTitle => 'كيف حال ما تحفظه؟';
 
   @override
   String get importSolid => 'متقن';
@@ -1886,4 +1886,33 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notifyHelpBody =>
       'بعض الأجهزة توقف التطبيقات لتوفير البطارية، فيتأخر التذكير أو لا يصل. افتح إعدادات التطبيق، ثم البطارية، واسمح لراسخ بالعمل في الخلفية (في بعض الأجهزة: «تشغيل التطبيق» ثم «إدارة يدوية»). وتأكد في إعدادات الإشعارات أن إشعارات راسخ مفعّلة. فتح راسخ يعيد ضبط التذكيرات دائمًا.';
+
+  @override
+  String get importSelectGroup => 'تحديد الكل';
+
+  @override
+  String get importClearGroup => 'إلغاء التحديد';
+
+  @override
+  String get importNoMatch => 'لا سورة بهذا الاسم أو الرقم';
+
+  @override
+  String juzCellStart(String n, String name) {
+    return 'الجزء $n، يبدأ بسورة $name';
+  }
+
+  @override
+  String get strengthSubtitle =>
+      'اختر لكل جزء أو سورة: متقن أم يحتاج مراجعة. ما يحتاج مراجعة يأتي أولًا في المراجعة.';
+
+  @override
+  String get strengthAll => 'للكل مرة واحدة';
+
+  @override
+  String get strengthEach => 'أو لكل جزء على حدة';
+
+  @override
+  String strengthSummary(String solid, String weak) {
+    return 'متقن: $solid، يحتاج مراجعة: $weak';
+  }
 }

@@ -1858,4 +1858,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifyHelpBody =>
       'Some phones stop apps to save battery, so reminders arrive late or not at all. Open the app settings, then Battery, and allow Rasikh to run in the background (on some phones: “App launch”, then “Manage manually”). Also check that Rasikh\'s notifications are on in the notification settings. Opening Rasikh always sets the reminders again.';
+
+  @override
+  String get importSelectGroup => 'Select all';
+
+  @override
+  String get importClearGroup => 'Clear';
+
+  @override
+  String get importNoMatch => 'No surah matches';
+
+  @override
+  String juzCellStart(String n, String name) {
+    return 'Juz $n, starts with $name';
+  }
+
+  @override
+  String get strengthSubtitle =>
+      'Choose for each juz or surah: solid or needs revision. What needs revision comes first in revision.';
+
+  @override
+  String get strengthAll => 'All at once';
+
+  @override
+  String get strengthEach => 'Or one by one';
+
+  @override
+  String strengthSummary(String solid, String weak) {
+    return 'Solid: $solid, needs revision: $weak';
+  }
 }

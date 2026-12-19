@@ -485,5 +485,13 @@
   "notifyOpenAppSettings": "App settings",
   "notifyBackgroundRestricted": "The system restricts Rasikh in the background, so reminders may not arrive.",
   "notifyHelpTitle": "Reminder not arriving?",
-  "notifyHelpBody": "Some phones stop apps to save battery, so reminders arrive late or not at all. Open the app settings, then Battery, and allow Rasikh to run in the background (on some phones: “App launch”, then “Manage manually”). Also check that Rasikh's notifications are on in the notification settings. Opening Rasikh always sets the reminders again."
+  "notifyHelpBody": "Some phones stop apps to save battery, so reminders arrive late or not at all. Open the app settings, then Battery, and allow Rasikh to run in the background (on some phones: “App launch”, then “Manage manually”). Also check that Rasikh's notifications are on in the notification settings. Opening Rasikh always sets the reminders again.",
+  "importSelectGroup": "Select all",
+  "importClearGroup": "Clear",
+  "importNoMatch": "No surah matches",
+  "juzCellStart": "Juz {n}, starts with {name}",
+  "strengthSubtitle": "Choose for each juz or surah: solid or needs revision. What needs revision comes first in revision.",
+  "strengthAll": "All at once",
+  "strengthEach": "Or one by one",
+  "strengthSummary": "Solid: {solid}, needs revision: {weak}"
 }

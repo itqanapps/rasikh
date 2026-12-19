@@ -8,6 +8,7 @@ import '../../data/providers.dart';
 import '../../data/settings.dart';
 import '../../services/diagnostics/log_error.dart';
 import '../../services/notifications.dart';
+import 'import_portion.dart';
 import 'onboarding_draft.dart';
 
 final onboardingProvider =
@@ -26,28 +27,50 @@ class OnboardingController extends Notifier<OnboardingDraft> {
     );
   }
 
-  void toggleJuz(int juz) =>
-      state = state.copyWith(juz: _toggle(state.juz, juz));
+  void toggleJuz(int juz) => _toggle(ImportPortion.juz(juz));
 
-  void toggleSurah(int surah) =>
-      state = state.copyWith(surahs: _toggle(state.surahs, surah));
+  void toggleSurah(int surah) => _toggle(ImportPortion.surah(surah));
 
-  void addRange(AyahRange range) =>
-      state = state.copyWith(custom: [...state.custom, range]);
+  /// Selects all of [surahs], or clears them if all are selected already.
+  void toggleSurahs(Iterable<int> surahs) {
+    final picked = [for (final s in surahs) ImportPortion.surah(s)];
+    final all = picked.every(state.portions.containsKey);
+    state = state.copyWith(
+      portions: {
+        for (final MapEntry(:key, :value) in state.portions.entries)
+          if (!(all && picked.contains(key))) key: value,
+        if (!all)
+          for (final p in picked)
+            if (!state.portions.containsKey(p)) p: Strength.solid,
+      },
+    );
+  }
 
-  void removeRange(AyahRange range) => state = state.copyWith(
-    custom: [
-      for (final r in state.custom)
-        if (r != range) r,
-    ],
+  void addRange(AyahRange range) => state = state.copyWith(
+    portions: {...state.portions, ImportPortion.range(range): Strength.solid},
   );
 
-  void setStrength(Strength strength) =>
-      state = state.copyWith(strength: strength);
+  void removeRange(AyahRange range) => state = state.copyWith(
+    portions: {...state.portions}..remove(ImportPortion.range(range)),
+  );
+
+  /// Sets how well [portion] is known.
+  void setStrength(ImportPortion portion, Strength strength) =>
+      state = state.copyWith(portions: {...state.portions, portion: strength});
+
+  /// Sets how well every portion is known.
+  void setAllStrengths(Strength strength) => state = state.copyWith(
+    portions: {for (final p in state.portions.keys) p: strength},
+  );
 
   /// Clears everything marked as memorized.
-  void clearImport() =>
-      state = state.copyWith(juz: const {}, surahs: const {}, custom: const []);
+  void clearImport() => state = state.copyWith(portions: const {});
+
+  void _toggle(ImportPortion portion) => state = state.copyWith(
+    portions: state.portions.containsKey(portion)
+        ? ({...state.portions}..remove(portion))
+        : {...state.portions, portion: Strength.solid},
+  );
 
   void setMemorizeNew(bool value) => state = state.copyWith(memorizeNew: value);
 
@@ -63,7 +86,9 @@ class OnboardingController extends Notifier<OnboardingDraft> {
   void setPreset(PlanPreset preset) => state = state.copyWith(preset: preset);
 
   void toggleRestDay(int weekday) => state = state.copyWith(
-    restWeekdays: _toggle(state.restWeekdays, weekday),
+    restWeekdays: state.restWeekdays.contains(weekday)
+        ? ({...state.restWeekdays}..remove(weekday))
+        : {...state.restWeekdays, weekday},
   );
 
   void setNotifications(bool enabled) =>
@@ -88,11 +113,11 @@ class OnboardingController extends Notifier<OnboardingDraft> {
         notificationsEnabled: s.notificationsEnabled,
         notificationTime: s.notificationTime,
       ),
+      OnboardingStep.strength => s.copyWith(
+        portions: {for (final p in s.portions.keys) p: Strength.solid},
+      ),
       OnboardingStep.newMemorization => OnboardingDraft(
-        juz: s.juz,
-        surahs: s.surahs,
-        custom: s.custom,
-        strength: s.strength,
+        portions: s.portions,
         preset: s.preset,
         restWeekdays: s.restWeekdays,
         notificationsEnabled: s.notificationsEnabled,
@@ -150,15 +175,16 @@ class OnboardingController extends Notifier<OnboardingDraft> {
   /// Skips setup entirely: no plan is created.
   Future<void> skipAll() =>
       ref.read(settingsProvider.notifier).set(SettingKeys.onboardingDone, true);
-
-  static Set<int> _toggle(Set<int> set, int value) =>
-      set.contains(value) ? ({...set}..remove(value)) : {...set, value};
 }
 
 /// The steps of first-run setup, in order.
 enum OnboardingStep {
   welcome,
   memorized,
+
+  /// How well each memorized portion is known; only when something was
+  /// marked as memorized.
+  strength,
   newMemorization,
   preset,
   restDays,

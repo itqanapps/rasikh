@@ -794,7 +794,7 @@ abstract class AppLocalizations {
   /// Setup: strength of the imported material.
   ///
   /// In ar, this message translates to:
-  /// **'كيف حاله الآن؟'**
+  /// **'كيف حال ما تحفظه؟'**
   String get importStrengthTitle;
 
   /// Imported material is known well.
@@ -3010,6 +3010,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعض الأجهزة توقف التطبيقات لتوفير البطارية، فيتأخر التذكير أو لا يصل. افتح إعدادات التطبيق، ثم البطارية، واسمح لراسخ بالعمل في الخلفية (في بعض الأجهزة: «تشغيل التطبيق» ثم «إدارة يدوية»). وتأكد في إعدادات الإشعارات أن إشعارات راسخ مفعّلة. فتح راسخ يعيد ضبط التذكيرات دائمًا.'**
   String get notifyHelpBody;
+
+  /// Setup surah list: select every surah of this juz group.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل'**
+  String get importSelectGroup;
+
+  /// Setup surah list: clear every surah of this juz group.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التحديد'**
+  String get importClearGroup;
+
+  /// Setup surah search found nothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا سورة بهذا الاسم أو الرقم'**
+  String get importNoMatch;
+
+  /// Screen reader label of a juz cell in setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {n}، يبدأ بسورة {name}'**
+  String juzCellStart(String n, String name);
+
+  /// Setup strength step subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر لكل جزء أو سورة: متقن أم يحتاج مراجعة. ما يحتاج مراجعة يأتي أولًا في المراجعة.'**
+  String get strengthSubtitle;
+
+  /// Setup strength step: heading above the mark-all cards.
+  ///
+  /// In ar, this message translates to:
+  /// **'للكل مرة واحدة'**
+  String get strengthAll;
+
+  /// Setup strength step: heading above the per-portion list.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو لكل جزء على حدة'**
+  String get strengthEach;
+
+  /// Setup strength step: counts per strength.
+  ///
+  /// In ar, this message translates to:
+  /// **'متقن: {solid}، يحتاج مراجعة: {weak}'**
+  String strengthSummary(String solid, String weak);
 }
 
 class _AppLocalizationsDelegate

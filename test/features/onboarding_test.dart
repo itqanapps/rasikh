@@ -23,13 +23,27 @@ void main() {
 
     await tapText(tester, 'ابدأ الإعداد');
 
-    // Step 2: juz 30, needs revision.
+    // Step 2: juz 30 and surah al-Mulk, found by name.
     expect(find.text('ماذا تحفظ من قبل؟'), findsOneWidget);
-    await tester.ensureVisible(find.bySemanticsLabel('الجزء ٣٠'));
-    await tester.tap(find.bySemanticsLabel('الجزء ٣٠'));
+    final juz30 = find.bySemanticsLabel('الجزء ٣٠، يبدأ بسورة النبأ');
+    await tester.ensureVisible(juz30);
+    await tester.tap(juz30);
     await tester.pumpAndSettle();
-    await tapText(tester, 'يحتاج مراجعة');
-    expect(find.text('محدّد: جزء واحد'), findsOneWidget);
+    await tapText(tester, 'بالسور');
+    await tester.enterText(find.byType(TextField), 'ملك');
+    await tester.pumpAndSettle();
+    await tapText(tester, 'الملك');
+    expect(find.text('محدّد: جزء واحد، سورة واحدة'), findsOneWidget);
+    await tapText(tester, 'التالي');
+
+    // Step 2b: all need revision, then juz 30 (listed last) is solid.
+    expect(find.text('متقن: ٢، يحتاج مراجعة: ٠'), findsOneWidget);
+    await tester.tap(find.text('يحتاج مراجعة').first);
+    await tester.pumpAndSettle();
+    expect(find.text('متقن: ٠، يحتاج مراجعة: ٢'), findsOneWidget);
+    await tester.tap(find.text('متقن').last);
+    await tester.pumpAndSettle();
+    expect(find.text('متقن: ١، يحتاج مراجعة: ١'), findsOneWidget);
     await tapText(tester, 'التالي');
 
     // Step 3: new memorization, 1 page a day.
@@ -64,11 +78,12 @@ void main() {
     expect(plan.rules, hasLength(3));
     expect(plan.restDays.single.kind, const WeekdayRest(DateTime.friday));
 
-    final events = await EventsRepository(db).all();
-    final imported = events.single as Imported;
-    expect(imported.range, madaniLayout.unitRange(QuranDivision.juz, 30));
-    expect(imported.strength, Strength.weak);
-    expect(imported.date, testToday);
+    final events = (await EventsRepository(db).all()).cast<Imported>();
+    expect(events.map((e) => (e.range, e.strength)), [
+      (Quran.surah(67).range, Strength.weak),
+      (madaniLayout.unitRange(QuranDivision.juz, 30), Strength.solid),
+    ]);
+    expect(events.first.date, testToday);
 
     final settings = await SettingsRepository(db).load();
     expect(settings.onboardingDone, isTrue);
@@ -82,6 +97,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tapText(tester, 'تخطَّ');
     }
+    // Nothing was marked, so the strength step was left out.
     expect(find.text('ورد اليوم'), findsOneWidget);
     final plan = (await PlanRepository(db).active())!;
     expect(plan.rules, hasLength(3));
