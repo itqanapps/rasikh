@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "io.github.yamen_malik.rasikh"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs API 37 to compile against.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
