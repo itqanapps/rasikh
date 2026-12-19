@@ -1307,6 +1307,18 @@ abstract class AppLocalizations {
   /// **'تحديد المحفوظ'**
   String get progressEmptyAction;
 
+  /// Today note when the system dropped the scheduled reminders (e.g. battery management).
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يكون هاتفك يوقف تذكيرات راسخ.'**
+  String get reminderWipedNote;
+
+  /// Opens the reminder help sheet from the Today note.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا أفعل؟'**
+  String get reminderWipedAction;
+
   /// Snack bar after recording a revision from the map.
   ///
   /// In ar, this message translates to:

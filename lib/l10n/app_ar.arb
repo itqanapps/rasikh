@@ -1084,6 +1084,14 @@
   "@progressEmptyAction": {
     "description": "Button of the Progress empty note; opens the juz/surah picker."
   },
+  "reminderWipedNote": "قد يكون هاتفك يوقف تذكيرات راسخ.",
+  "@reminderWipedNote": {
+    "description": "Today note when the system dropped the scheduled reminders (e.g. battery management)."
+  },
+  "reminderWipedAction": "ماذا أفعل؟",
+  "@reminderWipedAction": {
+    "description": "Opens the reminder help sheet from the Today note."
+  },
   "unitRevisedDone": "سُجّلت المراجعة.",
   "@unitRevisedDone": {
     "description": "Snack bar after recording a revision from the map."

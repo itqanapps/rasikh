@@ -9,6 +9,7 @@ import '../tour/tour_controller.dart';
 import 'today_controller.dart';
 import 'widgets/day_details.dart';
 import 'widgets/day_strip.dart';
+import 'widgets/reminder_note.dart';
 import 'widgets/today_content.dart';
 import 'widgets/today_menu.dart';
 
@@ -80,9 +81,10 @@ class TodayScreen extends ConsumerWidget {
                           16,
                         ),
                         children: [
-                          if (selected == null)
-                            TodayContent(view: view)
-                          else
+                          if (selected == null) ...[
+                            const ReminderWipedNote(),
+                            TodayContent(view: view),
+                          ] else
                             DayDetails(view: view, date: selected),
                         ],
                       ),

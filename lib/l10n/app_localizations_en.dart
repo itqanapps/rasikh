@@ -793,6 +793,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressEmptyAction => 'Mark memorized';
 
   @override
+  String get reminderWipedNote =>
+      'Your phone may be stopping Rasikh\'s reminders.';
+
+  @override
+  String get reminderWipedAction => 'What can I do?';
+
+  @override
   String get unitRevisedDone => 'Revision recorded.';
 
   @override

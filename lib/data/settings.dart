@@ -223,6 +223,23 @@ abstract final class SettingKeys {
     _nullableIdentity,
   );
 
+  /// When the scheduled reminders were last found wiped by the system;
+  /// Today shows a note while it is set.
+  static const reminderWipedAt = Setting<DateTime?>(
+    'reminderWipedAt',
+    null,
+    DateTime.parse,
+    _formatInstant,
+  );
+
+  /// When the user last dismissed the wiped-reminders note.
+  static const reminderNoteDismissedAt = Setting<DateTime?>(
+    'reminderNoteDismissedAt',
+    null,
+    DateTime.parse,
+    _formatInstant,
+  );
+
   /// Settings that belong to this installation rather than to the user's
   /// data: not exported, and kept when a backup is imported.
   static const deviceOnly = [
@@ -231,6 +248,8 @@ abstract final class SettingKeys {
     updateLastCheck,
     updateRemindAfter,
     updateSkipped,
+    reminderWipedAt,
+    reminderNoteDismissedAt,
   ];
 }
 
@@ -272,4 +291,7 @@ final class AppSettings {
   DateTime? get updateLastCheck => get(SettingKeys.updateLastCheck);
   DateTime? get updateRemindAfter => get(SettingKeys.updateRemindAfter);
   String? get updateSkipped => get(SettingKeys.updateSkipped);
+  DateTime? get reminderWipedAt => get(SettingKeys.reminderWipedAt);
+  DateTime? get reminderNoteDismissedAt =>
+      get(SettingKeys.reminderNoteDismissedAt);
 }

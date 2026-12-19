@@ -163,6 +163,17 @@ class LocalNotificationsReminders implements ReminderService {
   }
 
   @override
+  Future<Set<int>?> armed(List<int> ids) async {
+    final armed = await guarded(
+      'notifications.armed',
+      _device.invokeListMethod<int>('armedReminders', {'ids': ids}),
+      timeout: _callTimeout,
+      fallback: null,
+    );
+    return armed?.toSet();
+  }
+
+  @override
   Future<ReminderDelivery> delivery() async {
     final allowed = await this.allowed();
     final power = await guarded(

@@ -202,6 +202,8 @@
   "unitMarkNotMemorized": "Not memorized",
   "progressEmpty": "Mark what you've memorized to see your map here.",
   "progressEmptyAction": "Mark memorized",
+  "reminderWipedNote": "Your phone may be stopping Rasikh's reminders.",
+  "reminderWipedAction": "What can I do?",
   "unitRevisedDone": "Revision recorded.",
   "unitMemorizedDone": "Added to memorized.",
   "unitUnmarkedDone": "Removed from memorized.",

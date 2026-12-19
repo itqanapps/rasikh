@@ -66,6 +66,10 @@ abstract interface class ReminderService {
     Duration delay = const Duration(minutes: 1),
   });
 
+  /// Which of the reminder [ids] still have their alarm set in the
+  /// system, or null when that cannot be told.
+  Future<Set<int>?> armed(List<int> ids);
+
   /// What might keep reminders from arriving.
   Future<ReminderDelivery> delivery();
 
@@ -124,6 +128,9 @@ class NoReminders implements ReminderService {
     TestNotification test, {
     Duration delay = const Duration(minutes: 1),
   }) async => true;
+
+  @override
+  Future<Set<int>?> armed(List<int> ids) async => null;
 
   @override
   Future<ReminderDelivery> delivery() async => const ReminderDelivery();

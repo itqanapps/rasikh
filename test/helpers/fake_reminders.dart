@@ -19,6 +19,10 @@ class FakeReminders implements ReminderService {
   int notificationSettingsOpened = 0;
   int appSettingsOpened = 0;
   final applied = <ReminderSchedule>[];
+
+  /// What [armed] answers: null = cannot tell, else the ids still set.
+  /// Defaults to everything applied last (nothing wiped).
+  Set<int>? Function(List<int> ids)? armedAnswer;
   final tests = <TestNotification>[];
 
   @override
@@ -51,6 +55,17 @@ class FakeReminders implements ReminderService {
   }) async {
     tests.add(test);
     return systemAllows;
+  }
+
+  @override
+  Future<Set<int>?> armed(List<int> ids) async {
+    final answer = armedAnswer;
+    if (answer != null) return answer(ids);
+    final last = applied.isEmpty ? null : applied.last;
+    return {
+      for (final r in last?.reminders ?? const <Reminder>[])
+        if (ids.contains(r.id)) r.id,
+    };
   }
 
   @override

@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/features/onboarding/onboarding_controller.dart';
 import 'package:rasikh/app/clock.dart';
 import 'package:rasikh/data/settings.dart';
+import 'package:rasikh/data/providers.dart';
+import 'package:rasikh/features/today/widgets/reminder_note.dart';
 import 'package:rasikh/data/settings_repository.dart';
 import 'package:rasikh/services/notifications.dart';
 
@@ -230,5 +232,57 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
     expect(fake.applied.length, before + 1);
+  });
+
+  testWidgets('a note on Today when the system wiped the reminders', (
+    tester,
+  ) async {
+    final log = attachMemoryLog();
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await SettingsRepository(db).set(SettingKeys.notificationsEnabled, true);
+    var now = DateTime(2026, 12, 19, 9);
+    final fake = FakeReminders();
+    final container = await pumpApp(
+      tester,
+      db,
+      overrides: [
+        reminderServiceProvider.overrideWithValue(fake),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
+    const note = 'قد يكون هاتفك يوقف تذكيرات راسخ.';
+    Future<void> resume() async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text(note), findsNothing);
+    fake.armedAnswer = (_) => {};
+    await resume();
+    expect(find.text(note), findsOneWidget);
+    expect((await log.entries()).single.source, 'reminders.wiped');
+    expect(fake.applied.last.reminders, isNotEmpty);
+
+    // Dismissed: not again for a week, even if detected again.
+    await tap(
+      tester,
+      find.descendant(
+        of: find.byType(ReminderWipedNote),
+        matching: find.byIcon(Icons.close),
+      ),
+    );
+    expect(find.text(note), findsNothing);
+    expect(container.read(settingsProvider).reminderNoteDismissedAt, isNotNull);
+    await resume();
+    expect(find.text(note), findsNothing);
+
+    now = now.add(const Duration(days: 8));
+    await resume();
+    expect(find.text(note), findsOneWidget);
+    await tap(tester, find.text('ماذا أفعل؟'));
+    expect(find.text('لا يصل التذكير؟'), findsOneWidget);
+    expect(container.read(settingsProvider).reminderWipedAt, isNull);
   });
 }

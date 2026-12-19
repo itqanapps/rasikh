@@ -20,6 +20,7 @@ import 'services/diagnostics/text_store.dart';
 import 'services/feedback/feedback_sender.dart';
 import 'services/local_notifications.dart';
 import 'services/notifications.dart';
+import 'services/reminder_watch.dart';
 import 'services/updates/update_source.dart';
 
 Future<void> main() async {
@@ -50,6 +51,9 @@ Future<void> main() async {
         deviceInfoProvider.overrideWithValue(device),
         errorLogProvider.overrideWithValue(errorLog),
         feedbackSenderProvider.overrideWithValue(feedback),
+        reminderWatchProvider.overrideWithValue(
+          ReminderWatch(FileTextStore(File('$dir/reminders_scheduled.json'))),
+        ),
         if (Platform.isAndroid)
           reminderServiceProvider.overrideWithValue(
             LocalNotificationsReminders(),

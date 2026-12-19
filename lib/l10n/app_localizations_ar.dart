@@ -816,6 +816,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get progressEmptyAction => 'تحديد المحفوظ';
 
   @override
+  String get reminderWipedNote => 'قد يكون هاتفك يوقف تذكيرات راسخ.';
+
+  @override
+  String get reminderWipedAction => 'ماذا أفعل؟';
+
+  @override
   String get unitRevisedDone => 'سُجّلت المراجعة.';
 
   @override

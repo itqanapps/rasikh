@@ -1,6 +1,7 @@
 package io.github.itqanapps.rasikh
 
 import android.app.ActivityManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -30,6 +31,10 @@ class MainActivity : FlutterActivity() {
                 // The app's page in the system settings (battery and
                 // background options live there).
                 "openAppSettings" -> result.success(openAppSettings())
+                // Which of the given reminder ids still have an alarm set.
+                "armedReminders" -> result.success(
+                    armedReminders(call.argument<List<Int>>("ids") ?: emptyList()),
+                )
                 else -> result.notImplemented()
             }
         }
@@ -45,6 +50,22 @@ class MainActivity : FlutterActivity() {
             "backgroundRestricted" to
                 (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && activity.isBackgroundRestricted),
         )
+    }
+
+    /**
+     * The ids whose alarm is still set. The notifications plugin schedules
+     * each reminder with a broadcast PendingIntent (request code = id) to
+     * its receiver; a force stop (or an OEM battery manager acting like
+     * one) cancels them, while the plugin's own list of scheduled
+     * notifications stays. FLAG_NO_CREATE only looks the intent up.
+     */
+    private fun armedReminders(ids: List<Int>): List<Int> {
+        val intent = Intent().setClassName(
+            this,
+            "com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver",
+        )
+        val flags = PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        return ids.filter { PendingIntent.getBroadcast(this, it, intent, flags) != null }
     }
 
     private fun openAppSettings(): Boolean = try {
