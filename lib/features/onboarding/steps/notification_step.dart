@@ -3,12 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../services/notifications.dart';
 import '../../../shared/format/formatters.dart';
+import '../../../shared/widgets/list_card.dart';
 import '../onboarding_controller.dart';
 import '../widgets/onboarding_page.dart';
 
-/// Step 6: the daily reminder (stored now; scheduling comes later).
-class NotificationStep extends ConsumerWidget {
+/// Step 6: the daily reminder. Turning it on asks the system for permission;
+/// if that is denied the reminder stays off.
+class NotificationStep extends ConsumerStatefulWidget {
   const NotificationStep({
     super.key,
     required this.onFinish,
@@ -21,7 +24,26 @@ class NotificationStep extends ConsumerWidget {
   final bool busy;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NotificationStep> createState() => _NotificationStepState();
+}
+
+class _NotificationStepState extends ConsumerState<NotificationStep> {
+  bool _denied = false;
+
+  Future<void> _toggle(bool enabled) async {
+    final controller = ref.read(onboardingProvider.notifier);
+    if (!enabled) {
+      controller.setNotifications(false);
+      return;
+    }
+    final allowed = await ref.read(reminderServiceProvider).requestPermission();
+    if (!mounted) return;
+    controller.setNotifications(allowed);
+    setState(() => _denied = !allowed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final draft = ref.watch(onboardingProvider);
     final controller = ref.read(onboardingProvider.notifier);
@@ -37,7 +59,7 @@ class NotificationStep extends ConsumerWidget {
               SwitchListTile(
                 title: Text(l10n.notifyEnabled),
                 value: draft.notificationsEnabled,
-                onChanged: controller.setNotifications,
+                onChanged: _toggle,
               ),
               Divider(color: c.line, height: 1),
               ListTile(
@@ -61,11 +83,15 @@ class NotificationStep extends ConsumerWidget {
             ],
           ),
         ),
+        if (_denied)
+          ListNote(l10n.notifyPermissionDenied)
+        else if (draft.notificationsEnabled)
+          ListNote(l10n.notifyPermissionWhy),
       ],
       footer: [
         OnboardingButton(
           label: l10n.onboardingFinish,
-          onPressed: busy ? null : onFinish,
+          onPressed: widget.busy ? null : widget.onFinish,
         ),
       ],
     );

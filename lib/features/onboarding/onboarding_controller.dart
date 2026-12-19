@@ -6,6 +6,7 @@ import '../../app/clock.dart';
 import '../../data/ids.dart';
 import '../../data/providers.dart';
 import '../../data/settings.dart';
+import '../../services/notifications.dart';
 import 'onboarding_draft.dart';
 
 final onboardingProvider =
@@ -106,7 +107,8 @@ class OnboardingController extends Notifier<OnboardingDraft> {
   }
 
   /// Saves the plan, the imported material and the notification setting,
-  /// and marks setup as done.
+  /// and marks setup as done. A reminder that is on asks the system for
+  /// permission first and stays off if it is denied.
   Future<void> finish({required String planName}) async {
     final today = ref.read(todayProvider);
     final draft = state;
@@ -116,11 +118,11 @@ class OnboardingController extends Notifier<OnboardingDraft> {
     if (events.isNotEmpty) {
       await ref.read(eventsRepositoryProvider).addAll(events);
     }
+    final remind =
+        draft.notificationsEnabled &&
+        await ref.read(reminderServiceProvider).requestPermission();
     final settings = ref.read(settingsProvider.notifier);
-    await settings.set(
-      SettingKeys.notificationsEnabled,
-      draft.notificationsEnabled,
-    );
+    await settings.set(SettingKeys.notificationsEnabled, remind);
     await settings.set(SettingKeys.notificationTime, draft.notificationTime);
     await settings.set(SettingKeys.onboardingDone, true);
   }

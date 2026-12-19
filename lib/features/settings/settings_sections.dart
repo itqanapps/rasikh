@@ -6,6 +6,7 @@ import '../../app/theme/tokens.dart';
 import '../../data/providers.dart';
 import '../../data/settings.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/notifications.dart';
 import '../../shared/format/digits.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/list_card.dart';
@@ -199,15 +200,36 @@ class MemorizationSettings extends ConsumerWidget {
   }
 }
 
-/// The daily reminder: on/off and time (scheduling comes with notifications
-/// support).
+/// The daily reminder: on/off and time. Turning it on asks the system for
+/// permission; if that is denied it stays off.
 class ReminderSettings extends ConsumerWidget {
   const ReminderSettings({super.key});
+
+  Future<void> _setEnabled(
+    BuildContext context,
+    WidgetRef ref,
+    bool enabled,
+  ) async {
+    if (!enabled) {
+      _set(ref, SettingKeys.notificationsEnabled, false);
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    final denied = AppLocalizations.of(context).notifyPermissionDenied;
+    final allowed = await ref.read(reminderServiceProvider).requestPermission();
+    if (!context.mounted) return;
+    ref.invalidate(notificationsAllowedProvider);
+    _set(ref, SettingKeys.notificationsEnabled, allowed);
+    if (!allowed) messenger.showSnackBar(SnackBar(content: Text(denied)));
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final s = ref.watch(settingsProvider);
+    final blocked =
+        s.notificationsEnabled &&
+        ref.watch(notificationsAllowedProvider).value == false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -217,15 +239,10 @@ class ReminderSettings extends ConsumerWidget {
             ListRow(
               title: l10n.notifyEnabled,
               chevron: false,
-              onTap: () => _set(
-                ref,
-                SettingKeys.notificationsEnabled,
-                !s.notificationsEnabled,
-              ),
+              onTap: () => _setEnabled(context, ref, !s.notificationsEnabled),
               trailing: Switch(
                 value: s.notificationsEnabled,
-                onChanged: (v) =>
-                    _set(ref, SettingKeys.notificationsEnabled, v),
+                onChanged: (v) => _setEnabled(context, ref, v),
               ),
             ),
             if (s.notificationsEnabled)
@@ -244,7 +261,18 @@ class ReminderSettings extends ConsumerWidget {
               ),
           ],
         ),
-        ListNote(l10n.settingsReminderNote),
+        if (blocked)
+          Row(
+            children: [
+              Expanded(child: ListNote(l10n.notifyBlocked)),
+              TextButton(
+                onPressed: () => _setEnabled(context, ref, true),
+                child: Text(l10n.notifyAllow),
+              ),
+            ],
+          )
+        else
+          ListNote(l10n.settingsReminderNote),
       ],
     );
   }
