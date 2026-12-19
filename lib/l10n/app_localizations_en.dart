@@ -786,6 +786,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitMarkNotMemorized => 'Not memorized';
 
   @override
+  String get progressEmpty =>
+      'Mark what you\'ve memorized to see your map here.';
+
+  @override
+  String get progressEmptyAction => 'Mark memorized';
+
+  @override
   String get unitRevisedDone => 'Revision recorded.';
 
   @override

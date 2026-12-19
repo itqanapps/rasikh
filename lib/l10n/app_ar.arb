@@ -1076,6 +1076,14 @@
   "@unitMarkNotMemorized": {
     "description": "Unit sheet action: mark the unit as not memorized."
   },
+  "progressEmpty": "حدّد ما تحفظه لتظهر خريطتك هنا.",
+  "@progressEmpty": {
+    "description": "Progress tab note while nothing is memorized."
+  },
+  "progressEmptyAction": "تحديد المحفوظ",
+  "@progressEmptyAction": {
+    "description": "Button of the Progress empty note; opens the juz/surah picker."
+  },
   "unitRevisedDone": "سُجّلت المراجعة.",
   "@unitRevisedDone": {
     "description": "Snack bar after recording a revision from the map."

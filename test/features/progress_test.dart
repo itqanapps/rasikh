@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/data/events_repository.dart';
+import 'package:rasikh/data/plan_repository.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
 import 'package:rasikh_core/rasikh_core.dart';
@@ -33,6 +34,34 @@ void main() {
     await tap(tester, find.text('جزء'));
     expect(find.bySemanticsLabel('الجزء ٣٠، راسخ'), findsOneWidget);
     expect(find.bySemanticsLabel('الجزء ١، جزئي'), findsOneWidget);
+  });
+
+  testWidgets('empty map offers to mark what is memorized', (tester) async {
+    final db = memoryDatabase();
+    await PlanRepository(db).save(
+      PlanPreset.starter.build(
+        id: 'p',
+        name: 'للمبتدئ',
+        createdAt: LocalDate(2026, 12, 10),
+      ),
+    );
+    await SettingsRepository(db).set(SettingKeys.onboardingDone, true);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    expect(find.text('حدّد ما تحفظه لتظهر خريطتك هنا.'), findsOneWidget);
+    expect(find.bySemanticsLabel('سورة الناس، لم يبدأ'), findsOneWidget);
+    await tap(tester, find.text('تحديد المحفوظ'));
+    await tap(tester, find.bySemanticsLabel(RegExp('^الجزء ٣٠،')));
+    await tap(tester, find.text('حفظ'));
+
+    final imported = (await EventsRepository(
+      db,
+    ).all()).whereType<Imported>().single;
+    expect(imported.range, madaniLayout.unitRange(QuranDivision.juz, 30));
+    expect(imported.strength, Strength.solid);
+    expect(find.text('حدّد ما تحفظه لتظهر خريطتك هنا.'), findsNothing);
+    expect(find.bySemanticsLabel('سورة الناس، راسخ'), findsOneWidget);
   });
 
   testWidgets('cell sheet marks a surah memorized, with undo', (tester) async {

@@ -200,6 +200,8 @@
   "unitMarkRevised": "Revised today",
   "unitMarkMemorized": "Mark as memorized",
   "unitMarkNotMemorized": "Not memorized",
+  "progressEmpty": "Mark what you've memorized to see your map here.",
+  "progressEmptyAction": "Mark memorized",
   "unitRevisedDone": "Revision recorded.",
   "unitMemorizedDone": "Added to memorized.",
   "unitUnmarkedDone": "Removed from memorized.",

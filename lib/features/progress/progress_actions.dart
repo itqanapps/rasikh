@@ -33,6 +33,19 @@ class ProgressActions {
       ),
   ]);
 
+  /// Marks [ranges] as known well (`Imported`, solid), e.g. from the
+  /// Progress empty state.
+  Future<List<Event>> markKnown(RangeSet ranges, LocalDate date) => _add([
+    for (final r in ranges.ranges)
+      (id, at) => Imported(
+        id: id,
+        date: date,
+        createdAt: at,
+        range: r,
+        strength: Strength.solid,
+      ),
+  ]);
+
   /// Marks a unit as not memorized (`Unmarked`).
   Future<List<Event>> markNotMemorized(AyahRange unit, LocalDate date) => _add([
     (id, at) => Unmarked(id: id, date: date, createdAt: at, range: unit),

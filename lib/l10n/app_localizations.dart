@@ -1295,6 +1295,18 @@ abstract class AppLocalizations {
   /// **'ليست محفوظة'**
   String get unitMarkNotMemorized;
 
+  /// Progress tab note while nothing is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد ما تحفظه لتظهر خريطتك هنا.'**
+  String get progressEmpty;
+
+  /// Button of the Progress empty note; opens the juz/surah picker.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد المحفوظ'**
+  String get progressEmptyAction;
+
   /// Snack bar after recording a revision from the map.
   ///
   /// In ar, this message translates to:

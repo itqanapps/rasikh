@@ -10,6 +10,7 @@ import '../../shared/format/digits.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/directional_chevron.dart';
 import '../../shared/widgets/segmented_control.dart';
+import 'mark_memorized_screen.dart';
 import 'progress_view.dart';
 import 'stats_screen.dart';
 import 'widgets/memorization_map.dart';
@@ -49,7 +50,10 @@ class ProgressScreen extends ConsumerWidget {
             children: [
               Text(l10n.tabProgress, style: AppTextStyles.screenTitle(context)),
               const SizedBox(height: AppSpacing.md),
-              _SummaryTiles(view: view),
+              if (view.memorizedAyahs == 0)
+                const _EmptyNote()
+              else
+                _SummaryTiles(view: view),
               const SizedBox(height: 14),
               SegmentedControl<QuranDivision>(
                 segments: [
@@ -106,6 +110,42 @@ class ProgressScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Shown instead of the summary while nothing is memorized.
+class _EmptyNote extends StatelessWidget {
+  const _EmptyNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 12),
+      decoration: BoxDecoration(
+        color: c.primarySoft,
+        borderRadius: BorderRadius.circular(AppRadii.cardSmall),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.progressEmpty,
+            style: TextStyle(
+              fontSize: 15,
+              height: 1.6,
+              color: Color.lerp(c.primary, c.ink, 0.35),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          FilledButton(
+            onPressed: () => openMarkMemorized(context),
+            child: Text(l10n.progressEmptyAction),
+          ),
+        ],
       ),
     );
   }

@@ -810,6 +810,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unitMarkNotMemorized => 'ليست محفوظة';
 
   @override
+  String get progressEmpty => 'حدّد ما تحفظه لتظهر خريطتك هنا.';
+
+  @override
+  String get progressEmptyAction => 'تحديد المحفوظ';
+
+  @override
   String get unitRevisedDone => 'سُجّلت المراجعة.';
 
   @override
