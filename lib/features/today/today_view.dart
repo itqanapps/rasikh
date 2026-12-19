@@ -127,6 +127,15 @@ class TodayView {
     return i >= 0 && i < projection.length ? projection[i] : null;
   }
 
+  /// The first day after today with tasks, within the projection, or null.
+  /// Rest days and days with nothing planned are skipped.
+  DayPlan? get nextUp {
+    for (final day in projection.skip(1)) {
+      if (day.tasks.isNotEmpty) return day;
+    }
+    return null;
+  }
+
   /// Dots for the day strip: tracks done on past days, today's tasks
   /// (filled once done), and planned tracks on future days.
   List<DayMark> marks(LocalDate date) {

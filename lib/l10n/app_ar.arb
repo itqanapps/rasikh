@@ -337,6 +337,19 @@
   "@restDayBody": {
     "description": "Body of the rest day state."
   },
+  "restNextUp": "التالي: {day}",
+  "@restNextUp": {
+    "description": "Rest day: header of the preview of the next day with tasks. {day} is restTomorrow or a date.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "restTomorrow": "غدًا",
+  "@restTomorrow": {
+    "description": "Rest day: the next day with tasks is tomorrow (inside restNextUp)."
+  },
   "restNoNewBanner": "اليوم بلا حفظ جديد، والمراجعة مستمرة.",
   "@restNoNewBanner": {
     "description": "Banner when only new memorization is paused today."

@@ -61,6 +61,8 @@
   "todaySetUpPlan": "Set up a plan",
   "restDayTitle": "Rest day",
   "restDayBody": "No tasks today. The plan will wait for you; we continue when you are back.",
+  "restNextUp": "Next: {day}",
+  "restTomorrow": "tomorrow",
   "restNoNewBanner": "No new memorization today; revision continues.",
   "undo": "Undo",
   "taskDone": "Done",

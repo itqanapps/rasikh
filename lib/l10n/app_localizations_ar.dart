@@ -261,6 +261,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restDayBody => 'لا مهام اليوم. الخطة تنتظرك، ونكمل حين تعود.';
 
   @override
+  String restNextUp(String day) {
+    return 'التالي: $day';
+  }
+
+  @override
+  String get restTomorrow => 'غدًا';
+
+  @override
   String get restNoNewBanner => 'اليوم بلا حفظ جديد، والمراجعة مستمرة.';
 
   @override

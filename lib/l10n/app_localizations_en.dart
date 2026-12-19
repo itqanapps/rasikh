@@ -254,6 +254,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'No tasks today. The plan will wait for you; we continue when you are back.';
 
   @override
+  String restNextUp(String day) {
+    return 'Next: $day';
+  }
+
+  @override
+  String get restTomorrow => 'tomorrow';
+
+  @override
   String get restNoNewBanner =>
       'No new memorization today; revision continues.';
 

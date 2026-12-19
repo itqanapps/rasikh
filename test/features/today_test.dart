@@ -175,6 +175,59 @@ void main() {
     expect(button<FilledButton>('تم'), findsNothing);
   });
 
+  testWidgets('a rest day previews tomorrow when it has tasks', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [const RestDay(id: 'r', kind: WeekdayRest(DateTime.saturday))],
+    );
+    await pumpApp(tester, db);
+    expect(find.text('التالي: غدًا'), findsOneWidget);
+    expect(find.text('البقرة ١–٥'), findsOneWidget);
+    expect(find.text('حفظ جديد'), findsOneWidget);
+    expect(find.text('مراجعة قريبة'), findsOneWidget);
+    expect(find.text('مراجعة بعيدة'), findsOneWidget);
+    expect(button<FilledButton>('تم'), findsNothing);
+
+    // Tapping the preview opens that day.
+    await tap(tester, find.text('التالي: غدًا'));
+    expect(find.text('مخطّط وقابل للتغيير'), findsOneWidget);
+    expect(find.text('الأحد ١١ رجب'), findsOneWidget);
+  });
+
+  testWidgets('the preview skips rest days and names the date', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [
+        const RestDay(id: 'r1', kind: WeekdayRest(DateTime.saturday)),
+        const RestDay(id: 'r2', kind: WeekdayRest(DateTime.sunday)),
+      ],
+    );
+    await pumpApp(tester, db);
+    expect(find.text('التالي: غدًا'), findsNothing);
+    expect(find.text('التالي: الاثنين ١٢ رجب'), findsOneWidget);
+    expect(find.text('البقرة ١–٥'), findsOneWidget);
+  });
+
+  testWidgets('no preview when nothing is planned ahead', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [
+        for (var d = DateTime.monday; d <= DateTime.sunday; d++)
+          RestDay(id: 'r$d', kind: WeekdayRest(d)),
+      ],
+    );
+    await pumpApp(tester, db);
+    expect(find.text('يوم راحة'), findsOneWidget);
+    expect(find.textContaining('التالي'), findsNothing);
+  });
+
   testWidgets('a past day shows its entries; a future day its plan', (
     tester,
   ) async {

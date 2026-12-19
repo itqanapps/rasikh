@@ -461,6 +461,18 @@ abstract class AppLocalizations {
   /// **'لا مهام اليوم. الخطة تنتظرك، ونكمل حين تعود.'**
   String get restDayBody;
 
+  /// Rest day: header of the preview of the next day with tasks. {day} is restTomorrow or a date.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي: {day}'**
+  String restNextUp(String day);
+
+  /// Rest day: the next day with tasks is tomorrow (inside restNextUp).
+  ///
+  /// In ar, this message translates to:
+  /// **'غدًا'**
+  String get restTomorrow;
+
   /// Banner when only new memorization is paused today.
   ///
   /// In ar, this message translates to:

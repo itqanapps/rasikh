@@ -12,6 +12,7 @@ import '../../../shared/format/plan_text.dart';
 import '../../tour/tour_controller.dart';
 import '../today_actions.dart';
 import '../today_view.dart';
+import 'rest_day_content.dart';
 import 'task_card.dart';
 
 /// Today's tasks, or the state that replaces them: no plan, rest day,
@@ -41,7 +42,7 @@ class TodayContent extends ConsumerWidget {
     final restScope = view.restScope(view.today);
     final restEntry = view.dateRestOn(view.today);
     if (restScope == RestScope.all) {
-      return _StateCard(
+      final card = _StateCard(
         icon: Icons.eco_outlined,
         title: l10n.restDayTitle,
         body: restEntry == null
@@ -54,6 +55,7 @@ class TodayContent extends ConsumerWidget {
               )
             : null,
       );
+      return RestDayContent(view: view, card: card);
     }
 
     final tasks = view.tasks;
