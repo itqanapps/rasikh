@@ -36,18 +36,8 @@ List<DayPlan> projectDays(
       for (final e in sorted)
         if (e.date == date && (e is Memorized || e is Revised)) e,
     ];
-    bool hasProgress(Task task) => recorded.any(
-      (e) => switch ((task.track, e)) {
-        (Track.newMemorization, Memorized()) => true,
-        (Track.near, Revised(:final ruleId)) =>
-          ruleId == null || task.ruleIds.contains(ruleId),
-        (Track.far, Revised(:final ruleId)) => task.ruleIds.contains(ruleId),
-        _ => false,
-      },
-    );
-
     for (final task in day.tasks) {
-      if (hasProgress(task)) continue;
+      if (recorded.any(task.isProgress)) continue;
       for (final range in task.ranges.ranges) {
         final id = 'projected-${date.toIso()}-${serial++}';
         // Sorts after any real event of the same day.

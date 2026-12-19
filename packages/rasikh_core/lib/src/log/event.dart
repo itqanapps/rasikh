@@ -25,6 +25,18 @@ enum Track {
   );
 }
 
+/// Where a [Revised] event was recorded from.
+enum RevisionSource {
+  /// A task's own actions on Today, or a manual log. Counts as progress on
+  /// the day's near (or, with a rule id, far) task. Default for events
+  /// without a `source` field.
+  task,
+
+  /// "Revised today" on the memorization map: a free revision that counts
+  /// for item states but never completes a day's task.
+  map,
+}
+
 /// How well imported material is known.
 enum Strength {
   /// Known well.
@@ -60,6 +72,9 @@ sealed class Event {
         createdAt: createdAt,
         range: range(),
         ruleId: optionalField<String>(json, 'ruleId'),
+        source: json['source'] == null
+            ? RevisionSource.task
+            : enumField(json, 'source', RevisionSource.values),
       ),
       'imported' => Imported(
         id: id,
@@ -157,16 +172,26 @@ final class Revised extends RangeEvent {
     required super.createdAt,
     required super.range,
     this.ruleId,
+    this.source = RevisionSource.task,
   });
 
   /// The rule whose task was done, or null for free revision.
   final String? ruleId;
 
+  /// Where it was recorded from.
+  final RevisionSource source;
+
   @override
   String get type => 'revised';
 
+  /// `source` is written only when it is not the default, so events from
+  /// tasks keep their original JSON.
   @override
-  Json get _data => {...super._data, 'ruleId': ruleId};
+  Json get _data => {
+    ...super._data,
+    'ruleId': ruleId,
+    if (source != RevisionSource.task) 'source': source.name,
+  };
 }
 
 /// Prior memorization entered by the user (onboarding or the map).

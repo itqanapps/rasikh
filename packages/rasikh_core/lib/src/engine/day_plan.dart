@@ -57,6 +57,19 @@ final class Task {
   /// Display facts.
   final TaskInfo info;
 
+  /// Whether the recorded event [e] counts as progress on this task: any
+  /// `Memorized` for new memorization; a `Revised` with one of the task's
+  /// rule ids, or (near only) without a rule id. Revisions from the map
+  /// never count.
+  bool isProgress(Event e) => switch ((track, e)) {
+    (Track.newMemorization, Memorized()) => true,
+    (_, Revised(source: RevisionSource.map)) => false,
+    (Track.near, Revised(:final ruleId)) =>
+      ruleId == null || ruleIds.contains(ruleId),
+    (Track.far, Revised(:final ruleId)) => ruleIds.contains(ruleId),
+    _ => false,
+  };
+
   @override
   String toString() => 'Task(${track.jsonName}, $ruleIds, $ranges)';
 }

@@ -17,6 +17,13 @@ void main() {
       ruleId: 'r1',
     ),
     Revised(id: 'c', date: d('2026-12-19'), createdAt: at, range: surah(113)),
+    Revised(
+      id: 'h',
+      date: d('2026-12-19'),
+      createdAt: at,
+      range: surah(114),
+      source: RevisionSource.map,
+    ),
     Imported(
       id: 'd',
       date: d('2026-12-18'),
@@ -59,8 +66,28 @@ void main() {
       'end': 6225,
       'ruleId': 'r1',
     });
-    expect(events[5].toJson()['track'], 'new');
-    expect(events[3].toJson()['strength'], 'weak');
+    expect(events[6].toJson()['track'], 'new');
+    expect(events[4].toJson()['strength'], 'weak');
+    expect(events[3].toJson()['source'], 'map');
+  });
+
+  test('revisions without a source (older exports) come from a task', () {
+    final old = {
+      'type': 'revised',
+      'id': 'x',
+      'date': '2026-12-01',
+      'createdAt': '2026-12-01T08:30:00.000Z',
+      'start': 6222,
+      'end': 6225,
+      'ruleId': null,
+    };
+    final e = Event.fromJson(old) as Revised;
+    expect(e.source, RevisionSource.task);
+    expect(e.toJson(), old);
+    expect(
+      () => Event.fromJson({...old, 'source': 'quiz'}),
+      throwsFormatException,
+    );
   });
 
   test('rejects invalid events', () {
@@ -76,7 +103,7 @@ void main() {
       throwsFormatException,
     );
     expect(
-      () => Event.fromJson({...events[5].toJson(), 'track': 'old'}),
+      () => Event.fromJson({...events[6].toJson(), 'track': 'old'}),
       throwsFormatException,
     );
   });

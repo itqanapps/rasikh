@@ -37,13 +37,19 @@ final class Log {
     Memorized(id: _id(), date: date, createdAt: _next(), range: range),
   );
 
-  void revised(LocalDate date, AyahRange range, {String? ruleId}) => events.add(
+  void revised(
+    LocalDate date,
+    AyahRange range, {
+    String? ruleId,
+    RevisionSource source = RevisionSource.task,
+  }) => events.add(
     Revised(
       id: _id(),
       date: date,
       createdAt: _next(),
       range: range,
       ruleId: ruleId,
+      source: source,
     ),
   );
 
