@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../diagnostics/log_error.dart';
+
 /// A newer version offered by the update source.
 class UpdateInfo {
   const UpdateInfo({required this.version, this.build, this.notes});
@@ -93,7 +95,8 @@ class ChannelUpdateSource implements UpdateSource {
       return parseCheck(result);
     } on MissingPluginException {
       return const UpdateCheck(UpdateCheckStatus.unavailable);
-    } on Object {
+    } on Object catch (e, s) {
+      logError('updates.check', e, s);
       return const UpdateCheck(UpdateCheckStatus.failed);
     }
   }
@@ -102,7 +105,8 @@ class ChannelUpdateSource implements UpdateSource {
   Future<bool> startUpdate() async {
     try {
       return await _channel.invokeMethod<bool>('update') ?? false;
-    } on Object {
+    } on Object catch (e, s) {
+      logError('updates.start', e, s);
       return false;
     }
   }

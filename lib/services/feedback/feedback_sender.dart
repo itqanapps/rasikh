@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../app/app_info.dart';
+import '../diagnostics/log_error.dart';
 import '../diagnostics/text_store.dart';
 import 'feedback_report.dart';
 
@@ -118,9 +119,13 @@ class FeedbackSender {
             )
             .timeout(timeout);
         status = response.statusCode;
-      } on Object {
+      } on Object catch (e, s) {
         // Offline or unreachable: keep everything for later.
+        logError('feedback.send', e, s);
         return;
+      }
+      if (status < 200 || status >= 300) {
+        logError('feedback.send', FeedbackRejected(status));
       }
       if (status == 429 || status >= 500) {
         // The server is busy or down: try again later.
@@ -210,3 +215,13 @@ class _OfflineClient extends http.BaseClient {
 final feedbackSenderProvider = Provider<FeedbackSender>(
   (ref) => FeedbackSender(store: MemoryTextStore(), client: _OfflineClient()),
 );
+
+/// A report the server did not accept, as recorded in the error log.
+class FeedbackRejected implements Exception {
+  const FeedbackRejected(this.status);
+
+  final int status;
+
+  @override
+  String toString() => 'FeedbackRejected: HTTP $status';
+}

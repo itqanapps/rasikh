@@ -5,6 +5,8 @@ import 'package:rasikh/services/diagnostics/text_store.dart';
 import 'package:rasikh/services/feedback/feedback_report.dart';
 import 'package:rasikh/services/feedback/feedback_sender.dart';
 
+import '../helpers/memory_log.dart';
+
 FeedbackReport report(String id) => FeedbackReport(
   id: id,
   kind: FeedbackKind.suggestion,
@@ -144,5 +146,17 @@ void main() {
     final server = FakeServer([200]);
     expect(await sender(server).flush(), 0);
     expect(await sender(server).send(report('a')), SendOutcome.sent);
+  });
+
+  test('sending failures are written to the error log', () async {
+    final log = attachMemoryLog();
+    await sender(FakeServer([0])).send(report('a'));
+    await sender(FakeServer([400])).send(report('b'));
+    final entries = await log.entries();
+    expect(entries.map((e) => e.source), everyElement('feedback.send'));
+    expect(entries.first.error, contains('offline'));
+    expect(entries.last.error, contains('HTTP 400'));
+    // Only technical details: never the message itself.
+    expect(entries.map((e) => e.error).join(), isNot(contains('message')));
   });
 }

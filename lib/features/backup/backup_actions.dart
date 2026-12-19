@@ -10,6 +10,7 @@ import '../../app/clock.dart';
 import '../../data/export_import.dart';
 import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/diagnostics/log_error.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/app_sheet.dart';
 import '../plan/plan_draft.dart';
@@ -28,7 +29,8 @@ Future<void> exportData(BuildContext context, WidgetRef ref) async {
     final name = 'rasikh-${ref.read(todayProvider).toIso()}.json';
     final saved = await ref.read(backupFilesProvider).save(name, bytes);
     if (saved) _notify(messenger, l10n.exportDone);
-  } on Object {
+  } on Object catch (e, s) {
+    logError('backup.export', e, s);
     _notify(messenger, l10n.exportFailed);
   }
 }
@@ -41,7 +43,8 @@ Future<void> importData(BuildContext context, WidgetRef ref) async {
   final Uint8List? bytes;
   try {
     bytes = await ref.read(backupFilesProvider).open();
-  } on Object {
+  } on Object catch (e, s) {
+    logError('backup.open', e, s);
     _notify(messenger, l10n.importReadFailed);
     return;
   }
