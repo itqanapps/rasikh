@@ -80,6 +80,7 @@ ThemeData buildTheme(Brightness brightness, {required bool arabic}) {
         foregroundColor: c.muted,
       ),
     ),
+    switchTheme: _switchTheme(c, scheme),
     popupMenuTheme: PopupMenuThemeData(
       color: c.surface,
       surfaceTintColor: Colors.transparent,
@@ -117,6 +118,35 @@ ThemeData buildTheme(Brightness brightness, {required bool arabic}) {
       ),
     ),
     extensions: [c],
+  );
+}
+
+/// Switches with a clearly visible "off" state: a muted thumb and outline
+/// instead of the faint default line color.
+SwitchThemeData _switchTheme(AppColors c, ColorScheme scheme) {
+  Color fade(Set<WidgetState> states, Color color) =>
+      states.contains(WidgetState.disabled)
+      ? color.withValues(alpha: 0.38)
+      : color;
+  return SwitchThemeData(
+    thumbColor: WidgetStateProperty.resolveWith(
+      (states) => fade(
+        states,
+        states.contains(WidgetState.selected) ? scheme.onPrimary : c.muted,
+      ),
+    ),
+    trackColor: WidgetStateProperty.resolveWith(
+      (states) => fade(
+        states,
+        states.contains(WidgetState.selected) ? c.primary : c.background,
+      ),
+    ),
+    trackOutlineColor: WidgetStateProperty.resolveWith(
+      (states) => fade(
+        states,
+        states.contains(WidgetState.selected) ? c.primary : c.muted,
+      ),
+    ),
   );
 }
 
