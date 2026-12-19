@@ -6,8 +6,10 @@ Arabic-first (RTL), English supported, local-first (no account, works offline), 
 
 **Status:** first release (0.1.0), Android.
 
-No account, no ads, no tracking, no internet permission: all data stays on the device and
-can be exported to a JSON file.
+Offline first: everything works without internet. No account, no ads, no tracking: all data
+stays on the device and can be exported to a JSON file. The app connects only to send a problem
+report the user wrote and chose to send (in-app form, delivered to a
+[GlitchTip](https://glitchtip.com) project; the optional error log is shown before sending).
 
 ## Install
 
