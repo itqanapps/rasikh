@@ -9,6 +9,7 @@ import '../../app/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/app_mark.dart';
 import '../../shared/widgets/list_card.dart';
+import '../../services/updates/update_source.dart';
 import '../feedback/feedback_screen.dart';
 
 /// Opens the about page.
@@ -136,6 +137,8 @@ class AboutScreen extends ConsumerWidget {
             ],
           ),
           ListNote(l10n.aboutPrivacy),
+          if (ref.watch(updateSourceProvider).isAvailable)
+            ListNote(l10n.aboutPrivacyBeta),
           const SizedBox(height: AppSpacing.lg),
           ListCard(
             children: [

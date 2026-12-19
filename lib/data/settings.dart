@@ -182,11 +182,54 @@ abstract final class SettingKeys {
     _parseBool,
     _boolToString,
   );
+
+  /// Show a prompt when a new version is found. On by default.
+  static const updatePrompts = Setting<bool>(
+    'updatePrompts',
+    true,
+    _parseBool,
+    _boolToString,
+  );
+
+  /// When updates were last checked.
+  static const updateLastCheck = Setting<DateTime?>(
+    'updateLastCheck',
+    null,
+    DateTime.parse,
+    _formatInstant,
+  );
+
+  /// No update prompt before this time («remind me later»).
+  static const updateRemindAfter = Setting<DateTime?>(
+    'updateRemindAfter',
+    null,
+    DateTime.parse,
+    _formatInstant,
+  );
+
+  /// The version the user chose to skip.
+  static const updateSkipped = Setting<String?>(
+    'updateSkipped',
+    null,
+    _identity,
+    _nullableIdentity,
+  );
+
+  /// Settings that belong to this installation rather than to the user's
+  /// data: not exported, and kept when a backup is imported.
+  static const deviceOnly = [
+    updatePrompts,
+    updateLastCheck,
+    updateRemindAfter,
+    updateSkipped,
+  ];
 }
 
 String _intToString(int value) => value.toString();
 String _boolToString(bool value) => value.toString();
 String _identity(String value) => value;
+String _nullableIdentity(String? value) => value ?? '';
+String _formatInstant(DateTime? value) => value!.toUtc().toIso8601String();
 
 /// An immutable snapshot of the stored settings.
 final class AppSettings {
@@ -215,4 +258,8 @@ final class AppSettings {
   bool get estimatedCompletion => get(SettingKeys.estimatedCompletion);
   String get mushafLayout => get(SettingKeys.mushafLayout);
   bool get onboardingDone => get(SettingKeys.onboardingDone);
+  bool get updatePrompts => get(SettingKeys.updatePrompts);
+  DateTime? get updateLastCheck => get(SettingKeys.updateLastCheck);
+  DateTime? get updateRemindAfter => get(SettingKeys.updateRemindAfter);
+  String? get updateSkipped => get(SettingKeys.updateSkipped);
 }

@@ -122,6 +122,26 @@ void main() {
       expect((await SettingsRepository(target).load()).values, isEmpty);
     });
 
+    test('update state stays with the installation', () async {
+      final source = await _populated();
+      await SettingsRepository(source)
+          .set(SettingKeys.updateSkipped, '0.2.0+3');
+      final text = await _export(source);
+      expect(text, isNot(contains('updateSkipped')));
+
+      final target = memoryDatabase();
+      final settings = SettingsRepository(target);
+      await settings.set(SettingKeys.updatePrompts, false);
+      final doc = jsonDecode(text) as Map<String, Object?>;
+      (doc['settings']! as Map)['updateSkipped'] = '9.9.9';
+      await importBackup(target, Backup.fromJson(doc));
+
+      final imported = await settings.load();
+      expect(imported.language, AppLanguage.en);
+      expect(imported.updatePrompts, isFalse);
+      expect(imported.updateSkipped, isNull);
+    });
+
     test('a failing import changes nothing', () async {
       final target = await _populated();
       final before = await _export(target);

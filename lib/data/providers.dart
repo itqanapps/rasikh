@@ -62,4 +62,8 @@ class SettingsNotifier extends Notifier<AppSettings> {
   /// reports the change, so it always matches what is stored.
   Future<void> set<T>(Setting<T> setting, T value) =>
       ref.read(settingsRepositoryProvider).set(setting, value);
+
+  /// Removes the stored value of [setting], restoring its default.
+  Future<void> reset(Setting<Object?> setting) =>
+      ref.read(settingsRepositoryProvider).reset(setting);
 }

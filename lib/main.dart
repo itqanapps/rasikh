@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart' show appFlavor;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +18,7 @@ import 'services/diagnostics/error_log.dart';
 import 'services/diagnostics/text_store.dart';
 import 'services/feedback/feedback_sender.dart';
 import 'services/notifications.dart';
+import 'services/updates/update_source.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,6 +50,10 @@ Future<void> main() async {
           reminderServiceProvider.overrideWithValue(
             LocalNotificationsReminders(),
           ),
+        // Beta builds (Firebase App Distribution) check for updates; store
+        // builds leave that to the store.
+        if (Platform.isAndroid && appFlavor == 'firebase')
+          updateSourceProvider.overrideWithValue(const ChannelUpdateSource()),
       ],
       child: const RasikhApp(),
     ),

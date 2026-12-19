@@ -11,6 +11,8 @@ import '../feedback/feedback_screen.dart';
 import '../history/history_screen.dart';
 import '../progress/stats_screen.dart';
 import '../settings/settings_sections.dart';
+import '../updates/update_settings.dart';
+import '../../services/updates/update_source.dart';
 
 /// The More tab: history and stats, settings, data export and import, and
 /// about.
@@ -49,6 +51,10 @@ class MoreScreen extends ConsumerWidget {
             settingsGap,
             const ReminderSettings(),
             settingsGap,
+            if (ref.watch(updateSourceProvider).isAvailable) ...[
+              const UpdateSettings(),
+              settingsGap,
+            ],
             ListHeading(l10n.dataTitle),
             ListCard(
               children: [

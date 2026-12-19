@@ -5,6 +5,7 @@ import 'package:rasikh_core/rasikh_core.dart';
 import 'database.dart';
 import 'events_repository.dart';
 import 'plan_repository.dart';
+import 'settings.dart';
 import 'settings_repository.dart';
 
 /// Value of the `format` field of export files.
@@ -185,7 +186,12 @@ Future<Backup> exportBackup(
   () async => Backup(
     exportedAt: (now ?? DateTime.now()).toUtc(),
     appVersion: appVersion,
-    settings: (await SettingsRepository(db).load()).values,
+    settings: {
+      for (final MapEntry(:key, :value) in (await SettingsRepository(
+        db,
+      ).load()).values.entries)
+        if (!_deviceOnlyKeys.contains(key)) key: value,
+    },
     plans: await PlanRepository(db).all(),
     events: await EventsRepository(db).all(),
   ),
@@ -211,5 +217,13 @@ Future<void> importBackup(AppDatabase db, Backup backup) =>
     db.transaction(() async {
       await EventsRepository(db).replaceAll(backup.events);
       await PlanRepository(db).replaceAll(backup.plans);
-      await SettingsRepository(db).replaceAll(backup.settings);
+      final settings = SettingsRepository(db);
+      final current = (await settings.load()).values;
+      await settings.replaceAll({
+        for (final MapEntry(:key, :value) in backup.settings.entries)
+          if (!_deviceOnlyKeys.contains(key)) key: value,
+        for (final key in _deviceOnlyKeys) key: ?current[key],
+      });
     });
+
+final _deviceOnlyKeys = {for (final s in SettingKeys.deviceOnly) s.key};
