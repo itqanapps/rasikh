@@ -20,9 +20,13 @@ import 'plan_sheets.dart';
 
 /// The plan in plain language, on a soft primary background.
 class PlanSummaryCard extends ConsumerWidget {
-  const PlanSummaryCard({super.key, required this.plan});
+  const PlanSummaryCard({super.key, required this.plan, this.stepPages});
 
   final Plan plan;
+
+  /// Planned pages per day of rotation rules (by rule id); defaults to
+  /// those of the plan being edited.
+  final Map<String, double>? stepPages;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,7 +37,7 @@ class PlanSummaryCard extends ConsumerWidget {
       l10n,
       ref.rangeFormatter(context),
       weekStart: ref.watch(settingsProvider.select((s) => s.weekStart)),
-      stepPages: ref.watch(rotationStepsProvider),
+      stepPages: stepPages ?? ref.watch(rotationStepsProvider),
     );
     final text = Color.lerp(c.primary, c.ink, 0.35)!;
     final style = TextStyle(fontSize: 14, height: 1.7, color: text);

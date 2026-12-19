@@ -3058,6 +3058,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متقن: {solid}، يحتاج مراجعة: {weak}'**
   String strengthSummary(String solid, String weak);
+
+  /// Setup: title of the recommended plan step.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة مقترحة لك'**
+  String get recommendedTitle;
+
+  /// Setup: subtitle of the recommended plan step.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنيناها من إجاباتك لتبدأ مباشرة.'**
+  String get recommendedSubtitle;
+
+  /// Setup: note below the recommended plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك تعديل الخطة في أي وقت من «الخطة».'**
+  String get recommendedLater;
+
+  /// Setup: accept the recommended plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد هذه الخطة'**
+  String get recommendedUse;
+
+  /// Setup: choose another preset or a custom plan instead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص'**
+  String get recommendedPersonalize;
+
+  /// Name of the recommended plan that revises everything at a juz a day.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزء كل يوم'**
+  String get planJuzPerDay;
+
+  /// Setup: why the starter plan is recommended.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك تحفظ جديدًا: حفظ يومي، ومراجعة قريبة لما حفظته حديثًا، ومراجعة بعيدة للباقي.'**
+  String get recommendedWhyStarter;
+
+  /// Setup: why the weekly khatm is recommended.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك تراجع فقط وما تحفظه ليس كثيرًا: تمرّ عليه كله كل أسبوع.'**
+  String get recommendedWhyWeekly;
+
+  /// Setup: why a juz a day is recommended.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك تراجع فقط: جزء كل يوم، فتمرّ على كل ما تحفظه في أيام بعدد أجزائه.'**
+  String get recommendedWhyJuz;
+
+  /// Setup: why the monthly khatm is recommended.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك تحفظ القرآن أو أكثره: ختمة كل شهر، نحو جزء في اليوم.'**
+  String get recommendedWhyMonthly;
+
+  /// Setup: recommended plan when nothing is memorized and no new memorization.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحدّد ما تحفظه بعد. تظهر المراجعة حين تضيفه من «التقدّم».'**
+  String get recommendedWhyNothing;
 }
 
 class _AppLocalizationsDelegate

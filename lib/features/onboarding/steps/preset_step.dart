@@ -3,15 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../../../app/clock.dart';
-import '../../../app/theme/theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
 import '../../../shared/format/plan_text.dart';
 import '../../../shared/widgets/choice_card.dart';
-import '../../../shared/widgets/quran_text.dart';
 import '../onboarding_controller.dart';
 import '../widgets/onboarding_page.dart';
+import '../widgets/typical_day.dart';
 
 /// Step 4: revision preset, with a typical day computed by the engine from
 /// the answers so far.
@@ -37,7 +36,17 @@ class PresetStep extends ConsumerWidget {
             description: l10n.presetDescription(preset, ref.digits),
             selected: draft.preset == preset,
             onTap: () => controller.setPreset(preset),
-            footer: draft.preset == preset ? _TypicalDay(preset: preset) : null,
+            footer: draft.preset == preset
+                ? TypicalDay(
+                    day: draft.typicalDay(
+                      ref.watch(todayProvider),
+                      preset: preset,
+                    ),
+                    emptyText: preset == PlanPreset.custom
+                        ? l10n.presetPreviewCustom
+                        : l10n.presetPreviewEmpty,
+                  )
+                : null,
           ),
       ],
       footer: [
@@ -60,68 +69,6 @@ class PresetStep extends ConsumerWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _TypicalDay extends ConsumerWidget {
-  const _TypicalDay({required this.preset});
-
-  final PlanPreset preset;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final c = context.colors;
-    final fmt = ref.rangeFormatter(context);
-    final day = ref
-        .watch(onboardingProvider)
-        .typicalDay(preset, ref.watch(todayProvider));
-    final label = TextStyle(fontSize: 13, color: c.inkSoft);
-
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.only(top: 10),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: c.primary.withValues(alpha: .2))),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 6,
-        children: [
-          Text(
-            l10n.presetTypicalDay,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: c.primary,
-            ),
-          ),
-          if (day.tasks.isEmpty)
-            Text(
-              preset == PlanPreset.custom
-                  ? l10n.presetPreviewCustom
-                  : l10n.presetPreviewEmpty,
-              style: label,
-            ),
-          for (final task in day.tasks)
-            Row(
-              children: [
-                Text(l10n.trackShort(task.track), style: label),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: QuranText(
-                    fmt.ranges(task.ranges, max: 1),
-                    // The far side from the label in either direction.
-                    textAlign: Directionality.of(context) == TextDirection.rtl
-                        ? TextAlign.left
-                        : TextAlign.right,
-                  ),
-                ),
-              ],
-            ),
-        ],
-      ),
     );
   }
 }

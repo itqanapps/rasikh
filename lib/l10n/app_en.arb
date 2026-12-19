@@ -493,5 +493,16 @@
   "strengthSubtitle": "Choose for each juz or surah: solid or needs revision. What needs revision comes first in revision.",
   "strengthAll": "All at once",
   "strengthEach": "Or one by one",
-  "strengthSummary": "Solid: {solid}, needs revision: {weak}"
+  "strengthSummary": "Solid: {solid}, needs revision: {weak}",
+  "recommendedTitle": "A plan for you",
+  "recommendedSubtitle": "Built from your answers, so you can start right away.",
+  "recommendedLater": "You can change the plan any time in Plan.",
+  "recommendedUse": "Use this plan",
+  "recommendedPersonalize": "Personalize",
+  "planJuzPerDay": "A juz a day",
+  "recommendedWhyStarter": "Because you are memorizing new material: daily memorization, near revision of what is recent, and far revision of the rest.",
+  "recommendedWhyWeekly": "Because you are only revising and the amount is small: you go over all of it every week.",
+  "recommendedWhyJuz": "Because you are only revising: a juz a day, so you go over everything in as many days as you have juz.",
+  "recommendedWhyMonthly": "Because you know all or most of the Quran: a khatm every month, about a juz a day.",
+  "recommendedWhyNothing": "You haven't marked anything as memorized yet. Revision appears once you add it in Progress."
 }

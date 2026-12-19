@@ -52,9 +52,12 @@ void main() {
     expect(find.text('أول ورد'), findsOneWidget);
     await tapText(tester, 'التالي');
 
-    // Step 4: the starter preset shows a typical day from the engine.
+    // Step 4: the recommended plan (starter) with a typical day from the
+    // engine; using it skips the preset cards.
+    expect(find.text('خطة مقترحة لك'), findsOneWidget);
+    expect(find.text('للمبتدئ'), findsOneWidget);
     expect(find.text('يوم نموذجي'), findsOneWidget);
-    await tapText(tester, 'التالي');
+    await tapText(tester, 'اعتماد هذه الخطة');
 
     // Step 5: Friday off.
     await tapText(tester, 'الجمعة');
@@ -140,5 +143,50 @@ void main() {
     // English UI (left to right): the options did not swap.
     expect(centerX('العربية'), arabicX);
     expect(centerX('English'), englishX);
+  });
+
+  testWidgets('only revising a little: a weekly khatm is recommended', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await pumpApp(tester, db);
+    await tapText(tester, 'ابدأ الإعداد');
+    final juz30 = find.bySemanticsLabel('الجزء ٣٠، يبدأ بسورة النبأ');
+    await tester.ensureVisible(juz30);
+    await tester.tap(juz30);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'التالي');
+    await tapText(tester, 'التالي');
+    await tapText(tester, 'ليس الآن');
+    await tapText(tester, 'التالي');
+
+    expect(find.text('ختمة أسبوعية'), findsOneWidget);
+    await tapText(tester, 'اعتماد هذه الخطة');
+    await tapText(tester, 'تخطَّ');
+    await tapText(tester, 'تخطَّ');
+
+    final plan = (await PlanRepository(db).active())!;
+    expect(plan.name, 'ختمة أسبوعية');
+    expect(plan.newTrack.enabled, isFalse);
+    expect(plan.rules.single.sizing, const FixedCycle(7));
+  });
+
+  testWidgets('personalize leads to the preset cards', (tester) async {
+    final db = memoryDatabase();
+    await pumpApp(tester, db);
+    await tapText(tester, 'ابدأ الإعداد');
+    await tapText(tester, 'تخطَّ');
+    await tapText(tester, 'تخطَّ');
+    await tapText(tester, 'تخصيص');
+
+    // The recommended preset is preselected; pick another one.
+    expect(find.text('كيف تحب أن تراجع؟'), findsOneWidget);
+    await tapText(tester, 'ختمة شهرية');
+    await tapText(tester, 'التالي');
+    await tapText(tester, 'تخطَّ');
+    await tapText(tester, 'تخطَّ');
+
+    final plan = (await PlanRepository(db).active())!;
+    expect(plan.name, 'ختمة شهرية');
   });
 }

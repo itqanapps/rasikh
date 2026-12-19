@@ -2555,5 +2555,49 @@
         "type": "String"
       }
     }
+  },
+  "recommendedTitle": "خطة مقترحة لك",
+  "@recommendedTitle": {
+    "description": "Setup: title of the recommended plan step."
+  },
+  "recommendedSubtitle": "بنيناها من إجاباتك لتبدأ مباشرة.",
+  "@recommendedSubtitle": {
+    "description": "Setup: subtitle of the recommended plan step."
+  },
+  "recommendedLater": "يمكنك تعديل الخطة في أي وقت من «الخطة».",
+  "@recommendedLater": {
+    "description": "Setup: note below the recommended plan."
+  },
+  "recommendedUse": "اعتماد هذه الخطة",
+  "@recommendedUse": {
+    "description": "Setup: accept the recommended plan."
+  },
+  "recommendedPersonalize": "تخصيص",
+  "@recommendedPersonalize": {
+    "description": "Setup: choose another preset or a custom plan instead."
+  },
+  "planJuzPerDay": "جزء كل يوم",
+  "@planJuzPerDay": {
+    "description": "Name of the recommended plan that revises everything at a juz a day."
+  },
+  "recommendedWhyStarter": "لأنك تحفظ جديدًا: حفظ يومي، ومراجعة قريبة لما حفظته حديثًا، ومراجعة بعيدة للباقي.",
+  "@recommendedWhyStarter": {
+    "description": "Setup: why the starter plan is recommended."
+  },
+  "recommendedWhyWeekly": "لأنك تراجع فقط وما تحفظه ليس كثيرًا: تمرّ عليه كله كل أسبوع.",
+  "@recommendedWhyWeekly": {
+    "description": "Setup: why the weekly khatm is recommended."
+  },
+  "recommendedWhyJuz": "لأنك تراجع فقط: جزء كل يوم، فتمرّ على كل ما تحفظه في أيام بعدد أجزائه.",
+  "@recommendedWhyJuz": {
+    "description": "Setup: why a juz a day is recommended."
+  },
+  "recommendedWhyMonthly": "لأنك تحفظ القرآن أو أكثره: ختمة كل شهر، نحو جزء في اليوم.",
+  "@recommendedWhyMonthly": {
+    "description": "Setup: why the monthly khatm is recommended."
+  },
+  "recommendedWhyNothing": "لم تحدّد ما تحفظه بعد. تظهر المراجعة حين تضيفه من «التقدّم».",
+  "@recommendedWhyNothing": {
+    "description": "Setup: recommended plan when nothing is memorized and no new memorization."
   }
 }

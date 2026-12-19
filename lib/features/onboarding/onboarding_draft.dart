@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:rasikh_core/rasikh_core.dart';
 
 import 'import_portion.dart';
+import 'recommendation.dart';
 
 /// The answers collected by first-run setup, turned into a plan and
 /// `Imported` events at the end.
@@ -13,6 +14,7 @@ class OnboardingDraft {
     this.amount = 5,
     this.startAt,
     this.preset = PlanPreset.starter,
+    this.personalize = false,
     this.restWeekdays = const {},
     this.notificationsEnabled = true,
     this.notificationTime = const TimeOfDay(hour: 20, minute: 0),
@@ -58,7 +60,17 @@ class OnboardingDraft {
   /// Where new memorization starts; null for the first unmemorized ayah.
   final int? startAt;
 
+  /// The preset chosen under "Personalize"; used only when [personalize].
   final PlanPreset preset;
+
+  /// Whether the user chose a preset instead of the recommended plan.
+  final bool personalize;
+
+  /// The plan recommended for these answers.
+  RecommendedPlan get recommendation => recommendPlan(
+    memorizeNew: memorizeNew,
+    memorizedPages: madaniLayout.pageWeight(imported),
+  );
 
   /// ISO weekdays that are rest days.
   final Set<int> restWeekdays;
@@ -76,6 +88,7 @@ class OnboardingDraft {
     int? amount,
     int? startAt,
     PlanPreset? preset,
+    bool? personalize,
     Set<int>? restWeekdays,
     bool? notificationsEnabled,
     TimeOfDay? notificationTime,
@@ -86,12 +99,14 @@ class OnboardingDraft {
     amount: amount ?? this.amount,
     startAt: startAt ?? this.startAt,
     preset: preset ?? this.preset,
+    personalize: personalize ?? this.personalize,
     restWeekdays: restWeekdays ?? this.restWeekdays,
     notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
     notificationTime: notificationTime ?? this.notificationTime,
   );
 
-  /// The plan for [preset] (default: the chosen one) with the answers
+  /// The plan setup creates: [preset] if given, else the chosen preset
+  /// after "Personalize", else the recommended plan; with the answers
   /// applied: new memorization (if answered) and weekday rest days.
   Plan buildPlan({
     required String id,
@@ -99,11 +114,10 @@ class OnboardingDraft {
     required LocalDate today,
     PlanPreset? preset,
   }) {
-    final base = (preset ?? this.preset).build(
-      id: id,
-      name: name,
-      createdAt: today,
-    );
+    final chosen = preset ?? (personalize ? this.preset : null);
+    final base =
+        chosen?.build(id: id, name: name, createdAt: today) ??
+        recommendation.build(id: id, name: name, createdAt: today);
     final newTrack = switch (memorizeNew) {
       null => base.newTrack,
       false => NewTrack.disabled,
@@ -143,9 +157,10 @@ class OnboardingDraft {
     ];
   }
 
-  /// A typical day of [preset] with these answers: the busiest of the
-  /// first [days] projected days (the earliest if several).
-  DayPlan typicalDay(PlanPreset preset, LocalDate today, {int days = 10}) {
+  /// A typical day of [preset] (default: the plan setup would create) with
+  /// these answers: the busiest of the first [days] projected days (the
+  /// earliest if several).
+  DayPlan typicalDay(LocalDate today, {PlanPreset? preset, int days = 10}) {
     final plan = buildPlan(
       id: 'preview',
       name: '',

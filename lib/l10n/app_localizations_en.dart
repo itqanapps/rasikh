@@ -1887,4 +1887,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String strengthSummary(String solid, String weak) {
     return 'Solid: $solid, needs revision: $weak';
   }
+
+  @override
+  String get recommendedTitle => 'A plan for you';
+
+  @override
+  String get recommendedSubtitle =>
+      'Built from your answers, so you can start right away.';
+
+  @override
+  String get recommendedLater => 'You can change the plan any time in Plan.';
+
+  @override
+  String get recommendedUse => 'Use this plan';
+
+  @override
+  String get recommendedPersonalize => 'Personalize';
+
+  @override
+  String get planJuzPerDay => 'A juz a day';
+
+  @override
+  String get recommendedWhyStarter =>
+      'Because you are memorizing new material: daily memorization, near revision of what is recent, and far revision of the rest.';
+
+  @override
+  String get recommendedWhyWeekly =>
+      'Because you are only revising and the amount is small: you go over all of it every week.';
+
+  @override
+  String get recommendedWhyJuz =>
+      'Because you are only revising: a juz a day, so you go over everything in as many days as you have juz.';
+
+  @override
+  String get recommendedWhyMonthly =>
+      'Because you know all or most of the Quran: a khatm every month, about a juz a day.';
+
+  @override
+  String get recommendedWhyNothing =>
+      'You haven\'t marked anything as memorized yet. Revision appears once you add it in Progress.';
 }

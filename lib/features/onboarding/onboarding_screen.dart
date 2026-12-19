@@ -12,6 +12,7 @@ import 'steps/memorized_step.dart';
 import 'steps/new_step.dart';
 import 'steps/notification_step.dart';
 import 'steps/preset_step.dart';
+import 'steps/recommended_step.dart';
 import 'steps/rest_days_step.dart';
 import 'steps/strength_step.dart';
 import 'steps/welcome_step.dart';
@@ -35,7 +36,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final draft = ref.read(onboardingProvider);
     return [
       for (final step in OnboardingStep.values)
-        if (step != OnboardingStep.strength || draft.portions.isNotEmpty) step,
+        if (switch (step) {
+          OnboardingStep.strength => draft.portions.isNotEmpty,
+          OnboardingStep.preset => draft.personalize,
+          _ => true,
+        })
+          step,
     ];
   }
 
@@ -66,8 +72,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final controller = ref.read(onboardingProvider.notifier);
     var done = false;
     try {
+      final draft = ref.read(onboardingProvider);
       await controller.finish(
-        planName: l10n.presetName(ref.read(onboardingProvider).preset),
+        planName: draft.personalize
+            ? l10n.presetName(draft.preset)
+            : recommendedPlanName(l10n, draft.recommendation),
       );
       done = true;
     } on Object catch (e, s) {
@@ -100,6 +109,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       OnboardingStep.memorized => MemorizedStep(onNext: _next),
       OnboardingStep.strength => StrengthStep(onNext: _next),
       OnboardingStep.newMemorization => NewStep(onNext: _next),
+      OnboardingStep.recommended => RecommendedStep(
+        onUse: () {
+          ref.read(onboardingProvider.notifier).useRecommended();
+          _next();
+        },
+        onPersonalize: () {
+          ref.read(onboardingProvider.notifier).personalize();
+          _next();
+        },
+      ),
       OnboardingStep.preset => PresetStep(onNext: _next),
       OnboardingStep.restDays => RestDaysStep(onNext: _next),
       OnboardingStep.notification => NotificationStep(

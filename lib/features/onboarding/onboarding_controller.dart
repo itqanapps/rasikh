@@ -85,6 +85,16 @@ class OnboardingController extends Notifier<OnboardingDraft> {
 
   void setPreset(PlanPreset preset) => state = state.copyWith(preset: preset);
 
+  /// Takes the recommended plan.
+  void useRecommended() => state = state.copyWith(personalize: false);
+
+  /// Chooses a preset instead of the recommended plan, starting from the
+  /// recommended one's preset (or the preset chosen before).
+  void personalize() => state = state.copyWith(
+    personalize: true,
+    preset: state.personalize ? state.preset : state.recommendation.preset,
+  );
+
   void toggleRestDay(int weekday) => state = state.copyWith(
     restWeekdays: state.restWeekdays.contains(weekday)
         ? ({...state.restWeekdays}..remove(weekday))
@@ -109,6 +119,7 @@ class OnboardingController extends Notifier<OnboardingDraft> {
         amount: s.amount,
         startAt: s.startAt,
         preset: s.preset,
+        personalize: s.personalize,
         restWeekdays: s.restWeekdays,
         notificationsEnabled: s.notificationsEnabled,
         notificationTime: s.notificationTime,
@@ -119,11 +130,13 @@ class OnboardingController extends Notifier<OnboardingDraft> {
       OnboardingStep.newMemorization => OnboardingDraft(
         portions: s.portions,
         preset: s.preset,
+        personalize: s.personalize,
         restWeekdays: s.restWeekdays,
         notificationsEnabled: s.notificationsEnabled,
         notificationTime: s.notificationTime,
       ),
-      OnboardingStep.preset => s.copyWith(preset: d.preset),
+      OnboardingStep.recommended => s.copyWith(personalize: false),
+      OnboardingStep.preset => s.copyWith(preset: s.recommendation.preset),
       OnboardingStep.restDays => s.copyWith(restWeekdays: const {}),
       OnboardingStep.notification => s.copyWith(
         notificationsEnabled: d.notificationsEnabled,
@@ -186,6 +199,11 @@ enum OnboardingStep {
   /// marked as memorized.
   strength,
   newMemorization,
+
+  /// The recommended plan, with "Personalize" leading to [preset].
+  recommended,
+
+  /// Preset cards; only after "Personalize".
   preset,
   restDays,
   notification,

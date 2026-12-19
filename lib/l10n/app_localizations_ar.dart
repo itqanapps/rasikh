@@ -1915,4 +1915,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String strengthSummary(String solid, String weak) {
     return 'متقن: $solid، يحتاج مراجعة: $weak';
   }
+
+  @override
+  String get recommendedTitle => 'خطة مقترحة لك';
+
+  @override
+  String get recommendedSubtitle => 'بنيناها من إجاباتك لتبدأ مباشرة.';
+
+  @override
+  String get recommendedLater => 'يمكنك تعديل الخطة في أي وقت من «الخطة».';
+
+  @override
+  String get recommendedUse => 'اعتماد هذه الخطة';
+
+  @override
+  String get recommendedPersonalize => 'تخصيص';
+
+  @override
+  String get planJuzPerDay => 'جزء كل يوم';
+
+  @override
+  String get recommendedWhyStarter =>
+      'لأنك تحفظ جديدًا: حفظ يومي، ومراجعة قريبة لما حفظته حديثًا، ومراجعة بعيدة للباقي.';
+
+  @override
+  String get recommendedWhyWeekly =>
+      'لأنك تراجع فقط وما تحفظه ليس كثيرًا: تمرّ عليه كله كل أسبوع.';
+
+  @override
+  String get recommendedWhyJuz =>
+      'لأنك تراجع فقط: جزء كل يوم، فتمرّ على كل ما تحفظه في أيام بعدد أجزائه.';
+
+  @override
+  String get recommendedWhyMonthly =>
+      'لأنك تحفظ القرآن أو أكثره: ختمة كل شهر، نحو جزء في اليوم.';
+
+  @override
+  String get recommendedWhyNothing =>
+      'لم تحدّد ما تحفظه بعد. تظهر المراجعة حين تضيفه من «التقدّم».';
 }
