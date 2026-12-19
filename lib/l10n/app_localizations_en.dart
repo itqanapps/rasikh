@@ -262,6 +262,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restTomorrow => 'tomorrow';
 
   @override
+  String get restRecordPrompt => 'Revised something today? Record it';
+
+  @override
+  String get restRecorded => 'Recorded today';
+
+  @override
   String get restNoNewBanner =>
       'No new memorization today; revision continues.';
 

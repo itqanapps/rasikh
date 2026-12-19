@@ -136,25 +136,36 @@ class TodayView {
     return null;
   }
 
+  /// Progress recorded on [date] (memorized or revised), in order.
+  List<RangeEvent> progressOn(LocalDate date) => [
+    for (final e in eventsOn(date))
+      if (e case Memorized() || Revised()) e as RangeEvent,
+  ];
+
   /// Dots for the day strip: tracks done on past days, today's tasks
   /// (filled once done), and planned tracks on future days.
-  List<DayMark> marks(LocalDate date) {
-    final marks = switch (kind(date)) {
-      DayKind.past => {
-        for (final e in eventsOn(date))
-          if (_trackOf(e) case final track?) DayMark(track, done: true),
-      },
-      DayKind.today => {
-        for (final t in tasks) DayMark(t.task.track, done: t.done),
-      },
-      DayKind.future => {
-        for (final t in projected(date)?.tasks ?? const <Task>[])
-          DayMark(t.track, done: false),
-      },
-    };
-    return marks.toList()
-      ..sort((a, b) => a.track.index.compareTo(b.track.index));
-  }
+  List<DayMark> marks(LocalDate date) => _sorted(switch (kind(date)) {
+    DayKind.past => _recorded(date),
+    DayKind.today => {
+      for (final t in tasks) DayMark(t.task.track, done: t.done),
+    },
+    DayKind.future => {
+      for (final t in projected(date)?.tasks ?? const <Task>[])
+        DayMark(t.track, done: false),
+    },
+  });
+
+  /// Dots for what was recorded on [date], whatever was planned. Used for
+  /// rest days, which plan nothing but may still have progress.
+  List<DayMark> recordedMarks(LocalDate date) => _sorted(_recorded(date));
+
+  Set<DayMark> _recorded(LocalDate date) => {
+    for (final e in eventsOn(date))
+      if (_trackOf(e) case final track?) DayMark(track, done: true),
+  };
+
+  List<DayMark> _sorted(Set<DayMark> marks) =>
+      marks.toList()..sort((a, b) => a.track.index.compareTo(b.track.index));
 
   /// The track a recorded event belongs to, if it is progress. Revisions
   /// from the map belong to no track.

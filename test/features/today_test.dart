@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/plan_repository.dart';
+import 'package:rasikh/features/today/widgets/day_rows.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../data/test_db.dart';
@@ -175,9 +176,7 @@ void main() {
     expect(button<FilledButton>('تم'), findsNothing);
   });
 
-  testWidgets('a rest day previews tomorrow when it has tasks', (
-    tester,
-  ) async {
+  testWidgets('a rest day previews tomorrow when it has tasks', (tester) async {
     final db = memoryDatabase();
     await seedStarter(
       db,
@@ -197,9 +196,7 @@ void main() {
     expect(find.text('الأحد ١١ رجب'), findsOneWidget);
   });
 
-  testWidgets('the preview skips rest days and names the date', (
-    tester,
-  ) async {
+  testWidgets('the preview skips rest days and names the date', (tester) async {
     final db = memoryDatabase();
     await seedStarter(
       db,
@@ -226,6 +223,42 @@ void main() {
     await pumpApp(tester, db);
     expect(find.text('يوم راحة'), findsOneWidget);
     expect(find.textContaining('التالي'), findsNothing);
+  });
+
+  testWidgets('recording on a rest day shows the entry; it can be removed', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [const RestDay(id: 'r', kind: WeekdayRest(DateTime.saturday))],
+    );
+    await pumpApp(tester, db);
+    expect(find.text('ما سجّلته اليوم'), findsNothing);
+
+    await tap(tester, button<TextButton>('راجعت شيئًا اليوم؟ سجّله'));
+    expect(find.text('تسجيل يدوي'), findsOneWidget);
+    await tap(tester, button<FilledButton>('حفظ'));
+
+    final revised = (await EventsRepository(db).all()).whereType<Revised>();
+    expect(revised.single.date, testToday);
+    expect(revised.single.range, Quran.surah(1).range);
+    // Still a rest day, now with the entry and a smaller add button.
+    expect(find.text('يوم راحة'), findsOneWidget);
+    expect(find.text('ما سجّلته اليوم'), findsOneWidget);
+    expect(find.byType(EntryRow), findsOneWidget);
+    expect(button<TextButton>('راجعت شيئًا اليوم؟ سجّله'), findsNothing);
+    expect(button<TextButton>('إضافة'), findsOneWidget);
+    expect(find.text('التالي: غدًا'), findsOneWidget);
+
+    await tap(tester, find.byTooltip('خيارات السجل'));
+    await tap(tester, find.text('حذف'));
+    expect((await EventsRepository(db).all()).whereType<Revised>(), isEmpty);
+    expect(find.byType(EntryRow), findsNothing);
+    expect(button<TextButton>('راجعت شيئًا اليوم؟ سجّله'), findsOneWidget);
+
+    await tap(tester, button<SnackBarAction>('تراجع'));
+    expect(find.byType(EntryRow), findsOneWidget);
   });
 
   testWidgets('a past day shows its entries; a future day its plan', (

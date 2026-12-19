@@ -115,4 +115,68 @@ void main() {
       isTrue,
     );
   });
+
+  test('progress recorded on a rest day keeps it a rest day', () {
+    final memorized = Memorized(
+      id: 'm',
+      date: yesterday,
+      createdAt: t,
+      range: span(1, 1, 1, 7),
+    );
+    final rest = plan.copyWith(
+      restDays: [RestDay(id: 'r', kind: DateRest(testToday))],
+    );
+    final before = view([memorized], withPlan: rest);
+    final v = view([
+      memorized,
+      Revised(id: 'r', date: testToday, createdAt: t, range: span(1, 1, 1, 7)),
+      Memorized(
+        id: 'm2',
+        date: testToday,
+        createdAt: t,
+        range: span(2, 1, 2, 5),
+      ),
+    ], withPlan: rest);
+
+    expect(v.restScope(testToday), RestScope.all);
+    expect(v.tasks, isEmpty);
+    expect(v.progressOn(testToday).map((e) => e.id), ['r', 'm2']);
+    expect(v.recordedMarks(testToday), const [
+      DayMark(Track.newMemorization, done: true),
+      DayMark(Track.near, done: true),
+    ]);
+
+    // Tomorrow is next; new memorization continues after what was recorded.
+    expect(before.nextUp!.date, testToday.addDays(1));
+    expect(v.nextUp!.date, testToday.addDays(1));
+    expect(
+      before.nextUp!.taskFor(Track.newMemorization)!.ranges.first,
+      span(2, 1, 2, 1).start,
+    );
+    expect(
+      v.nextUp!.taskFor(Track.newMemorization)!.ranges.first,
+      span(2, 6, 2, 6).start,
+    );
+  });
+
+  test('next up skips rest days and is null when nothing is ahead', () {
+    final weekend = plan.copyWith(
+      restDays: [
+        const RestDay(id: 'a', kind: WeekdayRest(DateTime.saturday)),
+        const RestDay(id: 'b', kind: WeekdayRest(DateTime.sunday)),
+      ],
+    );
+    expect(
+      view(const [], withPlan: weekend).nextUp!.date,
+      testToday.addDays(2),
+    );
+
+    final always = plan.copyWith(
+      restDays: [
+        for (var d = DateTime.monday; d <= DateTime.sunday; d++)
+          RestDay(id: 'r$d', kind: WeekdayRest(d)),
+      ],
+    );
+    expect(view(const [], withPlan: always).nextUp, isNull);
+  });
 }

@@ -63,6 +63,8 @@
   "restDayBody": "No tasks today. The plan will wait for you; we continue when you are back.",
   "restNextUp": "Next: {day}",
   "restTomorrow": "tomorrow",
+  "restRecordPrompt": "Revised something today? Record it",
+  "restRecorded": "Recorded today",
   "restNoNewBanner": "No new memorization today; revision continues.",
   "undo": "Undo",
   "taskDone": "Done",

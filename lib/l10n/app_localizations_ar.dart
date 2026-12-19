@@ -269,6 +269,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restTomorrow => 'غدًا';
 
   @override
+  String get restRecordPrompt => 'راجعت شيئًا اليوم؟ سجّله';
+
+  @override
+  String get restRecorded => 'ما سجّلته اليوم';
+
+  @override
   String get restNoNewBanner => 'اليوم بلا حفظ جديد، والمراجعة مستمرة.';
 
   @override

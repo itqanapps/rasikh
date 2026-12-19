@@ -103,7 +103,8 @@ class _DayCell extends ConsumerWidget {
     final kind = view.kind(date);
     final selected = (ref.watch(selectedDayProvider) ?? view.today) == date;
     final rest = view.restScope(date) == RestScope.all;
-    final marks = rest ? const <DayMark>[] : view.marks(date);
+    // A rest day shows a leaf, plus anything recorded on it anyway.
+    final marks = rest ? view.recordedMarks(date) : view.marks(date);
     final secondary = dates.secondaryDayNumber(date);
     final muted = TextStyle(color: c.muted, height: 1.2);
 
@@ -155,20 +156,25 @@ class _DayCell extends ConsumerWidget {
                 const SizedBox(height: 2),
                 SizedBox(
                   height: 10,
-                  child: rest
-                      ? Icon(Icons.eco_outlined, size: 10, color: c.muted)
-                      : Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            for (final m in marks)
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 1.5,
-                                ),
-                                child: TrackDot(m.track, filled: m.done),
-                              ),
-                          ],
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (rest)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                          child: Icon(
+                            Icons.eco_outlined,
+                            size: 10,
+                            color: c.muted,
+                          ),
                         ),
+                      for (final m in marks)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                          child: TrackDot(m.track, filled: m.done),
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),

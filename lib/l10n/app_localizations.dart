@@ -473,6 +473,18 @@ abstract class AppLocalizations {
   /// **'غدًا'**
   String get restTomorrow;
 
+  /// Rest day: light button that opens the manual log sheet for today. The day stays a rest day.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعت شيئًا اليوم؟ سجّله'**
+  String get restRecordPrompt;
+
+  /// Rest day: header above what was recorded today.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما سجّلته اليوم'**
+  String get restRecorded;
+
   /// Banner when only new memorization is paused today.
   ///
   /// In ar, this message translates to:

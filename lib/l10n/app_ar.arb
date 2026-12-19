@@ -350,6 +350,14 @@
   "@restTomorrow": {
     "description": "Rest day: the next day with tasks is tomorrow (inside restNextUp)."
   },
+  "restRecordPrompt": "راجعت شيئًا اليوم؟ سجّله",
+  "@restRecordPrompt": {
+    "description": "Rest day: light button that opens the manual log sheet for today. The day stays a rest day."
+  },
+  "restRecorded": "ما سجّلته اليوم",
+  "@restRecorded": {
+    "description": "Rest day: header above what was recorded today."
+  },
   "restNoNewBanner": "اليوم بلا حفظ جديد، والمراجعة مستمرة.",
   "@restNoNewBanner": {
     "description": "Banner when only new memorization is paused today."

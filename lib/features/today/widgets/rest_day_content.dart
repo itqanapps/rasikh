@@ -10,10 +10,12 @@ import '../../../shared/widgets/directional_chevron.dart';
 import '../today_controller.dart';
 import '../today_view.dart';
 import 'day_rows.dart';
+import 'log_sheet.dart';
 
-/// Today as a full rest day: the rest [card], then a quiet preview of the
-/// next day with tasks.
-class RestDayContent extends StatelessWidget {
+/// Today as a full rest day: the rest [card], anything recorded anyway
+/// with a light button to record it, then a quiet preview of the next day
+/// with tasks. Recording keeps the day a rest day.
+class RestDayContent extends ConsumerWidget {
   const RestDayContent({super.key, required this.view, required this.card});
 
   final TodayView view;
@@ -22,14 +24,44 @@ class RestDayContent extends StatelessWidget {
   final Widget card;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    final recorded = view.progressOn(view.today);
     final next = view.nextUp;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         card,
+        if (recorded.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xl),
+          Text(
+            l10n.restRecorded,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          for (final e in recorded) ...[
+            EntryRow(view: view, event: e),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+        ] else
+          const SizedBox(height: AppSpacing.md),
+        Align(
+          alignment: recorded.isEmpty
+              ? AlignmentDirectional.center
+              : AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () => showLogSheet(context, ref, view.today),
+            style: TextButton.styleFrom(
+              foregroundColor: c.primary,
+              minimumSize: const Size(64, 48),
+            ),
+            icon: const Icon(Icons.add, size: 18),
+            label: Text(recorded.isEmpty ? l10n.restRecordPrompt : l10n.dayAdd),
+          ),
+        ),
         if (next != null) ...[
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.xl),
           _NextUp(view: view, day: next),
         ],
       ],
