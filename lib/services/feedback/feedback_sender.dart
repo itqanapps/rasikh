@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../app/app_info.dart';
+import '../diagnostics/error_log.dart';
 import '../diagnostics/log_error.dart';
 import '../diagnostics/text_store.dart';
 import 'feedback_report.dart';
@@ -33,6 +34,7 @@ class FeedbackSender {
   FeedbackSender({
     required this.store,
     required this.client,
+    this.errorLog,
     FeedbackEndpoint? endpoint,
     DateTime Function()? now,
     this.maxPerHour = 5,
@@ -45,6 +47,10 @@ class FeedbackSender {
   /// Where the queue is kept.
   final TextStore store;
   final http.Client client;
+
+  /// The log whose entries are removed once a report that included them is
+  /// delivered.
+  final ErrorLog? errorLog;
   final FeedbackEndpoint _endpoint;
   final DateTime Function() _now;
 
@@ -84,7 +90,11 @@ class FeedbackSender {
     state.submitted
       ..removeWhere((t) => !t.isAfter(hourAgo))
       ..add(_now());
-    state.pending.add(_Pending(report.id, feedbackEnvelope(report), 0));
+    state.pending.add(
+      _Pending(report.id, feedbackEnvelope(report), 0, [
+        for (final e in report.log ?? const <ErrorLogEntry>[]) e.key,
+      ]),
+    );
     while (state.pending.length > maxQueued) {
       state.pending.removeAt(0);
     }
@@ -136,10 +146,16 @@ class FeedbackSender {
         // Rejected: retry a few times (e.g. a temporary configuration
         // problem), then drop it so it cannot block the queue.
         if (item.attempts + 1 < maxAttempts) {
-          state.pending.add(_Pending(item.id, item.body, item.attempts + 1));
+          state.pending.add(
+            _Pending(item.id, item.body, item.attempts + 1, item.logKeys),
+          );
         }
       }
       await _save(state);
+      if (status >= 200 && status < 300) {
+        // Delivered: the log entries it carried are no longer needed here.
+        await errorLog?.remove(item.logKeys);
+      }
     }
   }
 
@@ -181,12 +197,13 @@ class _QueueState {
 }
 
 class _Pending {
-  _Pending(this.id, this.body, this.attempts);
+  _Pending(this.id, this.body, this.attempts, this.logKeys);
 
   factory _Pending.fromJson(Map<String, Object?> json) => _Pending(
     json['id']! as String,
     json['body']! as String,
     json['attempts']! as int,
+    [for (final k in json['logKeys'] as List? ?? const []) k as String],
   );
 
   final String id;
@@ -196,10 +213,14 @@ class _Pending {
   final String body;
   final int attempts;
 
+  /// Keys of the error log entries included in the report.
+  final List<String> logKeys;
+
   Map<String, Object?> toJson() => {
     'id': id,
     'body': body,
     'attempts': attempts,
+    if (logKeys.isNotEmpty) 'logKeys': logKeys,
   };
 }
 

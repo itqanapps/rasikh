@@ -40,6 +40,7 @@ Future<void> main() async {
   final feedback = FeedbackSender(
     store: FileTextStore(File('$dir/feedback_queue.json')),
     client: http.Client(),
+    errorLog: errorLog,
   );
   runApp(
     ProviderScope(

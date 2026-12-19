@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:rasikh/services/diagnostics/error_log.dart';
 import 'package:rasikh/services/diagnostics/text_store.dart';
 import 'package:rasikh/services/feedback/feedback_report.dart';
 import 'package:rasikh/services/feedback/feedback_sender.dart';
@@ -158,5 +159,75 @@ void main() {
     expect(entries.last.error, contains('HTTP 400'));
     // Only technical details: never the message itself.
     expect(entries.map((e) => e.error).join(), isNot(contains('message')));
+  });
+
+  group('sent log entries are removed once delivered', () {
+    var logClock = DateTime.utc(2026, 12, 19, 9);
+    late ErrorLog log;
+
+    Future<void> record(String error) {
+      logClock = logClock.add(const Duration(minutes: 1));
+      return log.record(error, null, source: 'test');
+    }
+
+    Future<FeedbackReport> withLog(String id) async => FeedbackReport(
+      id: id,
+      kind: FeedbackKind.bug,
+      message: 'message $id',
+      createdAt: DateTime.utc(2026, 12, 19),
+      appVersion: '0.1.0',
+      locale: 'en',
+      os: 'Android',
+      log: await log.entries(),
+    );
+
+    FeedbackSender logSender(FakeServer server) => FeedbackSender(
+      store: store,
+      client: server.client,
+      errorLog: log,
+      now: () => clock,
+    );
+
+    Future<List<String>> errors() async => [
+      for (final e in await log.entries()) e.error,
+    ];
+
+    setUp(() {
+      logClock = DateTime.utc(2026, 12, 19, 9);
+      log = ErrorLog(MemoryTextStore(), now: () => logClock);
+    });
+
+    test('right away', () async {
+      await record('one');
+      await record('two');
+      final r = await withLog('a');
+      expect(await logSender(FakeServer([200])).send(r), SendOutcome.sent);
+      expect(await errors(), isEmpty);
+    });
+
+    test('only after a queued report is sent; newer entries stay', () async {
+      await record('one');
+      final r = await withLog('a');
+      final server = FakeServer([0]);
+      expect(await logSender(server).send(r), SendOutcome.queued);
+      expect(await errors(), ['one']);
+
+      await record('two');
+      server.statuses = [200];
+      expect(await logSender(server).flush(), 0);
+      expect(await errors(), ['two']);
+    });
+
+    test('a rejected report removes nothing', () async {
+      await record('one');
+      await logSender(FakeServer([400])).send(await withLog('a'));
+      expect(await errors(), ['one']);
+    });
+
+    test('reports without the log leave it as is', () async {
+      await record('one');
+      await logSender(FakeServer([200])).send(report('a'));
+      expect(await errors(), ['one']);
+    });
   });
 }

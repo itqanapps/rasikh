@@ -44,6 +44,12 @@ class ErrorLogEntry {
   final String appVersion;
   final String os;
 
+  /// Identifies the entry in the log (its time, source and text sizes), so
+  /// entries sent with a report can be removed once it is delivered.
+  String get key =>
+      '${time.toUtc().toIso8601String()}|${source ?? ''}|'
+      '${error.length}|${stack?.length ?? 0}';
+
   Map<String, Object?> toJson() => {
     'time': time.toUtc().toIso8601String(),
     'error': error,
@@ -125,6 +131,21 @@ class ErrorLog {
 
   /// Removes all entries.
   Future<void> clear() => _locked(() => _store.write(''));
+
+  /// Removes the entries whose [ErrorLogEntry.key] is in [keys]; entries
+  /// recorded since stay. Never throws.
+  Future<void> remove(Iterable<String> keys) {
+    final drop = keys.toSet();
+    if (drop.isEmpty) return Future.value();
+    return _locked(() async {
+      final entries = await _read();
+      final kept = [
+        for (final e in entries)
+          if (!drop.contains(e.key)) e,
+      ];
+      if (kept.length != entries.length) await _write(kept);
+    }).catchError((Object _) {});
+  }
 
   Future<List<ErrorLogEntry>> _read() async {
     final text = await _store.read();
