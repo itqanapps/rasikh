@@ -208,6 +208,45 @@ void main() {
     expect(rests.last.scope, RestScope.newOnly);
   });
 
+  testWidgets('saving a draft keeps a rest day set on Today meanwhile', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [
+        const RestDay(id: 'r', kind: WeekdayRest(DateTime.monday)),
+        RestDay(id: 'old', kind: DateRest(testToday.addDays(5))),
+      ],
+    );
+    await pumpApp(tester, db);
+    await openPlan(tester);
+    await tap(tester, find.text('وزّع على بقية الدورة'));
+
+    // While the draft is open: rest today from Today's menu.
+    await tap(tester, find.text('اليوم').last);
+    await tap(tester, find.byTooltip('خيارات اليوم'));
+    await tap(tester, find.text('راحة كاملة اليوم'));
+    await openPlan(tester);
+
+    // The draft shows it too; removing another one-off date in the draft
+    // still removes it.
+    await tester.scrollUntilVisible(
+      find.text('إضافة يوم راحة'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tap(tester, find.byTooltip('إزالة يوم الراحة').at(1));
+    await tap(tester, find.text('حفظ التغييرات'));
+
+    final plan = (await PlanRepository(db).active())!;
+    expect(plan.missedPolicy, MissedPolicy.spread);
+    expect(
+      [for (final r in plan.restDays) r.kind],
+      [const WeekdayRest(DateTime.monday), DateRest(testToday)],
+    );
+  });
+
   testWidgets('changing the preset asks first and keeps rest days', (
     tester,
   ) async {

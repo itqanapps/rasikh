@@ -4,20 +4,26 @@ import 'package:rasikh_core/rasikh_core.dart';
 import '../../app/clock.dart';
 import '../../data/ids.dart';
 import '../../data/providers.dart';
+import 'rest_merge.dart';
 
 /// Unsaved edits of the plan. Null while there are none; the Plan tab then
 /// shows the active plan. Edits are previewed, then saved together.
 final planDraftProvider = NotifierProvider<PlanDraft, Plan?>(PlanDraft.new);
 
-/// The plan as currently edited: the draft, or the active plan.
-final editedPlanProvider = Provider<Plan?>(
-  (ref) => ref.watch(planDraftProvider) ?? ref.watch(activePlanProvider).value,
-);
+/// The plan as currently edited: the draft (with one-off rest days set
+/// elsewhere meanwhile merged in), or the active plan.
+final editedPlanProvider = Provider<Plan?>((ref) {
+  final draft = ref.watch(planDraftProvider);
+  final active = ref.watch(activePlanProvider).value;
+  if (draft == null) return active;
+  return ref.read(planDraftProvider.notifier)._merged(draft, active);
+});
 
 /// Whether the edited plan differs from the saved one.
 final planDirtyProvider = Provider<bool>((ref) {
-  final draft = ref.watch(planDraftProvider);
-  return draft != null && draft != ref.watch(activePlanProvider).value;
+  final active = ref.watch(activePlanProvider).value;
+  return ref.watch(planDraftProvider) != null &&
+      ref.watch(editedPlanProvider) != active;
 });
 
 /// The next 14 days of the edited plan, assuming suggestions are done.
@@ -48,13 +54,37 @@ final rotationStepsProvider = Provider<Map<String, double>>((ref) {
 });
 
 class PlanDraft extends Notifier<Plan?> {
+  /// The active plan as it was when the draft started (or was last merged
+  /// with it), to tell edits made elsewhere from edits made in the draft.
+  Plan? _base;
+
   @override
   Plan? build() => null;
 
+  Plan _merged(Plan draft, Plan? active) {
+    final base = _base;
+    if (base == null || active == null) return draft;
+    return mergeDateRests(base: base, active: active, draft: draft);
+  }
+
+  /// The draft with changes made elsewhere merged in, which becomes the new
+  /// starting point; null without a draft.
+  Plan? _rebased() {
+    final draft = state;
+    if (draft == null) return null;
+    final active = ref.read(activePlanProvider).value;
+    final merged = _merged(draft, active);
+    if (active != null && active.id == _base?.id) _base = active;
+    return merged;
+  }
+
   /// Applies [change] to the edited plan.
   void update(Plan Function(Plan plan) change) {
-    final plan = state ?? ref.read(activePlanProvider).value;
-    if (plan != null) state = change(plan);
+    final active = ref.read(activePlanProvider).value;
+    final plan = _rebased() ?? active;
+    if (plan == null) return;
+    if (state == null) _base = active;
+    state = change(plan);
   }
 
   /// Adds [rule], or replaces the rule with the same id.
@@ -112,12 +142,16 @@ class PlanDraft extends Notifier<Plan?> {
     );
   });
 
-  void discard() => state = null;
+  void discard() {
+    _base = null;
+    state = null;
+  }
 
   /// Saves the edited plan (activating it if it is a new plan) and clears
   /// the draft. Changes apply from today; past events are untouched.
+  /// One-off rest days set elsewhere since the draft started are kept.
   Future<void> save() async {
-    final plan = state;
+    final plan = _rebased();
     if (plan == null) return;
     final repo = ref.read(planRepositoryProvider);
     final active = ref.read(activePlanProvider).value;
@@ -125,6 +159,7 @@ class PlanDraft extends Notifier<Plan?> {
       await repo.save(plan);
       if (active != null && active.id != plan.id) await repo.setActive(plan.id);
     }
+    _base = null;
     state = null;
   }
 }
