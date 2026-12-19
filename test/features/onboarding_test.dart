@@ -106,4 +106,23 @@ void main() {
     await tapText(tester, 'English');
     expect(find.text('Get started'), findsOneWidget);
   });
+
+  testWidgets('language options keep their sides when the direction changes', (
+    tester,
+  ) async {
+    await pumpApp(tester, memoryDatabase());
+    double centerX(String text) => tester.getCenter(find.text(text)).dx;
+
+    // Arabic UI (right to left): Arabic on the right.
+    expect(centerX('العربية'), greaterThan(centerX('English')));
+    final arabicX = centerX('العربية');
+    final englishX = centerX('English');
+
+    await tapText(tester, 'English');
+    expect(find.text('Get started'), findsOneWidget);
+
+    // English UI (left to right): the options did not swap.
+    expect(centerX('العربية'), arabicX);
+    expect(centerX('English'), englishX);
+  });
 }

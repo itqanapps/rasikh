@@ -43,15 +43,20 @@ class WelcomeStep extends ConsumerWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        SegmentedControl<AppLanguage>(
-          segments: [
-            Segment(AppLanguage.ar, l10n.languageArabic),
-            Segment(AppLanguage.en, l10n.languageEnglish),
-          ],
-          selected: language,
-          onChanged: (lang) => ref
-              .read(settingsProvider.notifier)
-              .set(SettingKeys.language, lang),
+        // Fixed right-to-left order (Arabic on the right) so the options
+        // stay in place when the UI direction changes with the language.
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: SegmentedControl<AppLanguage>(
+            segments: [
+              Segment(AppLanguage.ar, l10n.languageArabic),
+              Segment(AppLanguage.en, l10n.languageEnglish),
+            ],
+            selected: language,
+            onChanged: (lang) => ref
+                .read(settingsProvider.notifier)
+                .set(SettingKeys.language, lang),
+          ),
         ),
         Text(l10n.welcomeHint, style: muted),
       ],
