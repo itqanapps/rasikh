@@ -30,15 +30,16 @@ class ErrorLogEntry {
     error: json['error']! as String,
     stack: json['stack'] as String?,
     source: json['source'] as String?,
-    appVersion: json['appVersion']! as String,
-    os: json['os']! as String,
+    appVersion: json['appVersion'] as String? ?? 'unknown',
+    os: json['os'] as String? ?? 'unknown',
   );
 
   final DateTime time;
   final String error;
   final String? stack;
 
-  /// Where it was caught, e.g. «flutter» or «platform».
+  /// Where it was caught, e.g. «flutter», «platform», a handled failure such
+  /// as «updates.install», or «android» for a native crash.
   final String? source;
   final String appVersion;
   final String os;

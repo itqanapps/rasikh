@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rasikh/services/diagnostics/error_log.dart';
 import 'package:rasikh/services/diagnostics/text_store.dart';
+import 'package:rasikh/services/feedback/feedback_report.dart';
 
 void main() {
   var clock = DateTime.utc(2026, 12, 19, 10);
@@ -96,5 +97,61 @@ void main() {
       for (var i = 0; i < 10; i++) l.record('error $i', null),
     ]);
     expect(await l.entries(), hasLength(10));
+  });
+
+  test('native crash lines are read, kept and included in a report', () async {
+    // As written by CrashLog.kt.
+    const native =
+        '{"time":"2026-12-19T09:30:00.000Z",'
+        '"error":"java.lang.IllegalStateException: You need to use a '
+        'Theme.AppCompat theme (or descendant) with this activity.",'
+        '"stack":"java.lang.IllegalStateException: ...\\n\\tat '
+        'androidx.appcompat.app.AppCompatDelegateImpl.onPostCreate",'
+        '"source":"android","appVersion":"0.1.0+4",'
+        '"os":"Android 17 (API 37)"}\n';
+    final store = MemoryTextStore(native);
+    final l = log(store);
+
+    var entries = await l.entries();
+    expect(entries, hasLength(1));
+    final crash = entries.single;
+    expect(crash.source, 'android');
+    expect(crash.time, DateTime.utc(2026, 12, 19, 9, 30));
+    expect(crash.error, startsWith('java.lang.IllegalStateException'));
+    expect(crash.stack, contains('\tat androidx.appcompat'));
+    expect(crash.appVersion, '0.1.0+4');
+    expect(crash.os, 'Android 17 (API 37)');
+
+    // A later Dart entry keeps the native one.
+    await l.record(StateError('later'), null);
+    entries = await l.entries();
+    expect(entries.map((e) => e.source), ['android', null]);
+
+    final event = feedbackEvent(
+      FeedbackReport(
+        id: '0123456789abcdef0123456789abcdef',
+        kind: FeedbackKind.bug,
+        message: 'Update crashed',
+        createdAt: DateTime.utc(2026, 12, 19, 10),
+        appVersion: '0.1.0+4',
+        locale: 'en',
+        os: 'Android 17 (API 37)',
+        log: entries,
+      ),
+    );
+    final extra = event['extra']! as Map<String, Object?>;
+    final logged = extra['error_log']! as List<Object?>;
+    expect((logged.first! as Map<String, Object?>)['source'], 'android');
+  });
+
+  test('entries without version or system are still read', () async {
+    final store = MemoryTextStore(
+      '{"time":"2026-12-19T09:30:00Z","error":"boom","source":"android"}\n'
+      'not json\n',
+    );
+    final entries = await log(store).entries();
+    expect(entries.single.error, 'boom');
+    expect(entries.single.appVersion, 'unknown');
+    expect(entries.single.os, 'unknown');
   });
 }
