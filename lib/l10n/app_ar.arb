@@ -1228,6 +1228,34 @@
   "@statsEstimateFar": {
     "description": "Estimate too far away."
   },
+  "statsEstimateHidden": "مخفي حاليًا. يعطيك تاريخًا تقريبيًا لختم حفظ المصحف بحسب خطتك.",
+  "@statsEstimateHidden": {
+    "description": "Stats estimate card when the estimate is turned off."
+  },
+  "statsEstimateShow": "إظهار التقدير",
+  "@statsEstimateShow": {
+    "description": "Button on the stats estimate card that turns the estimate on."
+  },
+  "statsEstimateConfirmTitle": "إظهار التاريخ المتوقع؟",
+  "@statsEstimateConfirmTitle": {
+    "description": "Title of the dialog confirming the estimate is turned on."
+  },
+  "statsEstimateConfirmBody": "هذا التاريخ تقدير فقط بحسب مقدار الحفظ اليومي في خطتك الحالية، ويتغيّر إذا تغيّرت الخطة أو سير حفظك. ليس موعدًا ملزمًا.\n\nيمكنك إخفاؤه متى شئت من «{more}» ضمن «{section}».",
+  "@statsEstimateConfirmBody": {
+    "description": "Body of the dialog confirming the estimate is turned on. more is the More tab name, section the settings section holding the switch.",
+    "placeholders": {
+      "more": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "statsEstimateConfirmAction": "إظهار",
+  "@statsEstimateConfirmAction": {
+    "description": "Confirm button of the estimate dialog."
+  },
   "listAndSeparator": " و",
   "@listAndSeparator": {
     "description": "Joins items of a short list (not the last), e.g. weekdays."

@@ -927,6 +927,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statsEstimateFar => 'المقدار الحالي صغير جدًا لتقدير قريب.';
 
   @override
+  String get statsEstimateHidden =>
+      'مخفي حاليًا. يعطيك تاريخًا تقريبيًا لختم حفظ المصحف بحسب خطتك.';
+
+  @override
+  String get statsEstimateShow => 'إظهار التقدير';
+
+  @override
+  String get statsEstimateConfirmTitle => 'إظهار التاريخ المتوقع؟';
+
+  @override
+  String statsEstimateConfirmBody(String more, String section) {
+    return 'هذا التاريخ تقدير فقط بحسب مقدار الحفظ اليومي في خطتك الحالية، ويتغيّر إذا تغيّرت الخطة أو سير حفظك. ليس موعدًا ملزمًا.\n\nيمكنك إخفاؤه متى شئت من «$more» ضمن «$section».';
+  }
+
+  @override
+  String get statsEstimateConfirmAction => 'إظهار';
+
+  @override
   String get listAndSeparator => ' و';
 
   @override

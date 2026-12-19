@@ -905,6 +905,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'The current amount is too small for a meaningful estimate.';
 
   @override
+  String get statsEstimateHidden =>
+      'Hidden for now. It gives a rough date for completing the mushaf based on your plan.';
+
+  @override
+  String get statsEstimateShow => 'Show estimate';
+
+  @override
+  String get statsEstimateConfirmTitle => 'Show the estimated date?';
+
+  @override
+  String statsEstimateConfirmBody(String more, String section) {
+    return 'This date is only an estimate based on the daily amount in your current plan. It changes when the plan or your progress changes. It is not a deadline.\n\nYou can hide it any time from $more, under $section.';
+  }
+
+  @override
+  String get statsEstimateConfirmAction => 'Show';
+
+  @override
   String get listAndSeparator => ', ';
 
   @override

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/plan_repository.dart';
 import 'package:rasikh/data/settings.dart';
@@ -156,13 +155,34 @@ void main() {
     expect(find.text('٠٫٥'), findsNothing);
   });
 
-  testWidgets('estimate is hidden unless enabled in settings', (tester) async {
+  testWidgets('hidden estimate can be turned on from stats', (tester) async {
     final db = memoryDatabase();
     await seedStarter(db);
     await pumpApp(tester, db);
     await openProgress(tester);
     await tap(tester, find.text('الإحصاءات التفصيلية'));
-    expect(find.text('التاريخ المتوقع للختم'), findsNothing);
-    expect(find.byType(ListView), findsWidgets);
+
+    expect(find.text('التاريخ المتوقع للختم'), findsOneWidget);
+    expect(find.textContaining('مخفي حاليًا'), findsOneWidget);
+    expect(find.textContaining('تختم حفظ المصحف نحو'), findsNothing);
+
+    // Cancel leaves it off.
+    await tap(tester, find.text('إظهار التقدير'));
+    expect(find.text('إظهار التاريخ المتوقع؟'), findsOneWidget);
+    expect(
+      find.textContaining('من «المزيد» ضمن «الحفظ والمراجعة»'),
+      findsOneWidget,
+    );
+    await tap(tester, find.text('إلغاء'));
+    expect(find.text('إظهار التاريخ المتوقع؟'), findsNothing);
+    expect(find.textContaining('تختم حفظ المصحف نحو'), findsNothing);
+    expect((await SettingsRepository(db).load()).estimatedCompletion, isFalse);
+
+    // Confirm turns it on.
+    await tap(tester, find.text('إظهار التقدير'));
+    await tap(tester, find.text('إظهار'));
+    expect(find.textContaining('تختم حفظ المصحف نحو'), findsOneWidget);
+    expect(find.text('إظهار التقدير'), findsNothing);
+    expect((await SettingsRepository(db).load()).estimatedCompletion, isTrue);
   });
 }

@@ -5,6 +5,7 @@ import 'package:rasikh_core/rasikh_core.dart';
 import '../../app/theme/theme.dart';
 import '../../app/theme/tokens.dart';
 import '../../data/providers.dart';
+import '../../data/settings.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/format/digits.dart';
 import '../../shared/format/formatters.dart';
@@ -19,7 +20,8 @@ void openStats(BuildContext context) =>
         .push(MaterialPageRoute<void>(builder: (_) => const StatsScreen()));
 
 /// Detailed stats: totals, recent activity, state distribution and the
-/// estimated completion date (when enabled in settings).
+/// estimated completion date. The estimate is off by default; its card then
+/// offers to turn it on.
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
@@ -59,15 +61,15 @@ class StatsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             _Card(child: StateDistribution(view: view)),
-            if (showEstimate) ...[
-              const SizedBox(height: AppSpacing.xxl),
-              SectionHeader(
-                title: l10n.statsEstimateTitle,
-                info: l10n.statsEstimateInfo,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              _Card(child: _Estimate(view: view)),
-            ],
+            const SizedBox(height: AppSpacing.xxl),
+            SectionHeader(
+              title: l10n.statsEstimateTitle,
+              info: l10n.statsEstimateInfo,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            showEstimate
+                ? _Card(child: _Estimate(view: view))
+                : const _EstimateHidden(),
           ],
         ),
       ),
@@ -76,9 +78,12 @@ class StatsScreen extends ConsumerWidget {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.child});
+  const _Card({required this.child, this.muted = false});
 
   final Widget child;
+
+  /// A quieter card for content that is turned off.
+  final bool muted;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +91,7 @@ class _Card extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: c.surface,
+        color: muted ? null : c.surface,
         border: Border.all(color: c.line),
         borderRadius: BorderRadius.circular(AppRadii.cardSmall),
       ),
@@ -174,5 +179,67 @@ class _Estimate extends ConsumerWidget {
           : l10n.statsEstimateDate(ref.dateFormatter(context).full(date));
     }
     return Text(text, style: const TextStyle(fontSize: 15, height: 1.7));
+  }
+}
+
+/// The estimate card while the estimate is turned off: a short note and a
+/// button that turns it on after a confirmation.
+class _EstimateHidden extends ConsumerWidget {
+  const _EstimateHidden();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return _Card(
+      muted: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.statsEstimateHidden,
+            style: TextStyle(
+              fontSize: 14,
+              height: 1.7,
+              color: context.colors.muted,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          OutlinedButton(
+            onPressed: () => _confirmShowEstimate(context, ref),
+            child: Text(l10n.statsEstimateShow),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _confirmShowEstimate(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.statsEstimateConfirmTitle),
+        content: Text(
+          l10n.statsEstimateConfirmBody(
+            l10n.tabMore,
+            l10n.settingsMemorization,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.statsEstimateConfirmAction),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref
+        .read(settingsProvider.notifier)
+        .set(SettingKeys.estimatedCompletion, true);
   }
 }

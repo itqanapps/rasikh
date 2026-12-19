@@ -1469,6 +1469,36 @@ abstract class AppLocalizations {
   /// **'المقدار الحالي صغير جدًا لتقدير قريب.'**
   String get statsEstimateFar;
 
+  /// Stats estimate card when the estimate is turned off.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفي حاليًا. يعطيك تاريخًا تقريبيًا لختم حفظ المصحف بحسب خطتك.'**
+  String get statsEstimateHidden;
+
+  /// Button on the stats estimate card that turns the estimate on.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار التقدير'**
+  String get statsEstimateShow;
+
+  /// Title of the dialog confirming the estimate is turned on.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار التاريخ المتوقع؟'**
+  String get statsEstimateConfirmTitle;
+
+  /// Body of the dialog confirming the estimate is turned on. more is the More tab name, section the settings section holding the switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا التاريخ تقدير فقط بحسب مقدار الحفظ اليومي في خطتك الحالية، ويتغيّر إذا تغيّرت الخطة أو سير حفظك. ليس موعدًا ملزمًا.\n\nيمكنك إخفاؤه متى شئت من «{more}» ضمن «{section}».'**
+  String statsEstimateConfirmBody(String more, String section);
+
+  /// Confirm button of the estimate dialog.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار'**
+  String get statsEstimateConfirmAction;
+
   /// Joins items of a short list (not the last), e.g. weekdays.
   ///
   /// In ar, this message translates to:
