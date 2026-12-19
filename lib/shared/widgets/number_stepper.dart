@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/theme.dart';
+import '../../app/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../format/formatters.dart';
 
@@ -26,6 +28,16 @@ class NumberStepper extends ConsumerWidget {
   final int min;
   final int max;
   final ValueChanged<int> onChanged;
+
+  /// Style of the number between the buttons.
+  static const numberStyle = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.w600,
+  );
+
+  /// Width taken by everything but the number: the two buttons, the
+  /// padding and the border.
+  static const _chromeWidth = 2 * 44.0 + 2 * 12 + 2 + 2 * 2;
 
   void _set(int v) {
     final clamped = v.clamp(min, max);
@@ -55,6 +67,9 @@ class NumberStepper extends ConsumerWidget {
         children: [
           Text(
             label,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: c.muted),
           ),
@@ -76,13 +91,20 @@ class NumberStepper extends ConsumerWidget {
                     onTap: () => _type(context),
                     borderRadius: BorderRadius.circular(8),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Text(
-                        ref.number(value),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w600,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 2,
+                        vertical: 6,
+                      ),
+                      // Never wraps: shrinks to fit when space is short.
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            ref.number(value),
+                            maxLines: 1,
+                            softWrap: false,
+                            style: numberStyle,
+                          ),
                         ),
                       ),
                     ),
@@ -99,6 +121,72 @@ class NumberStepper extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+/// Two [NumberStepper]s side by side, stacked instead when the width is too
+/// narrow to show their numbers at a comfortable size (narrow phones, large
+/// system font).
+class NumberStepperPair extends ConsumerWidget {
+  const NumberStepperPair({
+    super.key,
+    required this.first,
+    required this.second,
+  });
+
+  final NumberStepper first;
+  final NumberStepper second;
+
+  static const _gap = AppSpacing.md;
+
+  /// Smallest share of its full size the number may shrink to before the
+  /// steppers stack.
+  static const _minScale = 0.85;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final widest = [
+      first.max,
+      second.max,
+      first.min,
+      second.min,
+    ].map((v) => _textWidth(context, ref.number(v))).reduce(math.max);
+    final needed = NumberStepper._chromeWidth + widest * _minScale;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final each = (constraints.maxWidth - _gap) / 2;
+        if (each >= needed) {
+          return Row(
+            spacing: _gap,
+            children: [
+              Expanded(child: first),
+              Expanded(child: second),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: _gap,
+          children: [first, second],
+        );
+      },
+    );
+  }
+
+  static double _textWidth(BuildContext context, String text) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: DefaultTextStyle.of(context).style
+            .merge(NumberStepper.numberStyle),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 }
 

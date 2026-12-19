@@ -141,30 +141,22 @@ class _RangePickerState extends ConsumerState<RangePicker> {
           _SurahButton(surah: _surah, onTap: _pickSurah),
           const SizedBox(height: AppSpacing.md),
         ],
-        Row(
-          children: [
-            Expanded(
-              child: NumberStepper(
-                label: ayahs ? l10n.rangeFromAyah : l10n.rangeFromPage,
-                value: ayahs ? _fromAyah : _fromPage,
-                min: 1,
-                max: ayahs ? _toAyah : _toPage,
-                onChanged: (v) =>
-                    _update(() => ayahs ? _fromAyah = v : _fromPage = v),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: NumberStepper(
-                label: ayahs ? l10n.rangeToAyah : l10n.rangeToPage,
-                value: ayahs ? _toAyah : _toPage,
-                min: ayahs ? _fromAyah : _fromPage,
-                max: ayahs ? Quran.surah(_surah).ayahCount : _layout.pageCount,
-                onChanged: (v) =>
-                    _update(() => ayahs ? _toAyah = v : _toPage = v),
-              ),
-            ),
-          ],
+        NumberStepperPair(
+          first: NumberStepper(
+            label: ayahs ? l10n.rangeFromAyah : l10n.rangeFromPage,
+            value: ayahs ? _fromAyah : _fromPage,
+            min: 1,
+            max: ayahs ? _toAyah : _toPage,
+            onChanged: (v) =>
+                _update(() => ayahs ? _fromAyah = v : _fromPage = v),
+          ),
+          second: NumberStepper(
+            label: ayahs ? l10n.rangeToAyah : l10n.rangeToPage,
+            value: ayahs ? _toAyah : _toPage,
+            min: ayahs ? _fromAyah : _fromPage,
+            max: ayahs ? Quran.surah(_surah).ayahCount : _layout.pageCount,
+            onChanged: (v) => _update(() => ayahs ? _toAyah = v : _toPage = v),
+          ),
         ),
         if (widget.suggested != null) ...[
           const SizedBox(height: AppSpacing.md),
@@ -244,8 +236,19 @@ class _SurahButton extends StatelessWidget {
                   AppLocalizations.of(context).rangeSurah,
                   style: TextStyle(fontSize: 13, color: c.muted),
                 ),
-                const Spacer(),
-                QuranText(surahName(surah), fontSize: 20, bold: true),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: QuranText(
+                    surahName(surah),
+                    fontSize: 20,
+                    bold: true,
+                    maxLines: 1,
+                    // At the end side, next to the chevron.
+                    textAlign: Directionality.of(context) == TextDirection.rtl
+                        ? TextAlign.left
+                        : TextAlign.right,
+                  ),
+                ),
                 const SizedBox(width: AppSpacing.xs),
                 DirectionalChevron(color: c.muted, size: 18),
               ],
