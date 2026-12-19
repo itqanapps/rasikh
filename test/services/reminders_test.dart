@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/app/clock.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';

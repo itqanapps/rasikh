@@ -72,15 +72,21 @@ class TodayMenu extends ConsumerWidget {
           item(_MenuAction.restUndo, l10n.menuRestUndo),
         item(_MenuAction.log, l10n.menuLog),
       ],
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: c.surface,
-          shape: BoxShape.circle,
-          border: Border.all(color: c.line),
+      // A 48dp tap target around the 44dp circle.
+      child: SizedBox.square(
+        dimension: 48,
+        child: Center(
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: c.surface,
+              shape: BoxShape.circle,
+              border: Border.all(color: c.line),
+            ),
+            child: Icon(Icons.more_horiz, color: c.ink, size: 20),
+          ),
         ),
-        child: Icon(Icons.more_horiz, color: c.ink, size: 20),
       ),
     );
   }

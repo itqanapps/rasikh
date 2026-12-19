@@ -91,7 +91,7 @@ class ListRow extends StatelessWidget {
             ],
           ],
         );
-    return InkWell(
+    final row = InkWell(
       onTap: onTap,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 54),
@@ -138,6 +138,8 @@ class ListRow extends StatelessWidget {
         ),
       ),
     );
+    // A switch row reads as one control: its title labels the switch.
+    return trailing is Switch ? MergeSemantics(child: row) : row;
   }
 }
 

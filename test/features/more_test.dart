@@ -177,6 +177,7 @@ void main() {
     await seedStarter(db);
     await pumpApp(tester, db);
     await openMore(tester);
+    await tester.scrollUntilVisible(find.text('عن راسخ'), 200);
     await tap(tester, find.text('عن راسخ'));
     expect(find.text('الإصدار $appVersion'), findsOneWidget);
     expect(find.text('https://github.com/Yamen-Malik/rasikh'), findsOneWidget);

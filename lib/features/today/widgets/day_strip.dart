@@ -112,7 +112,11 @@ class _DayCell extends ConsumerWidget {
       child: Semantics(
         selected: selected,
         button: true,
-        label: kind == DayKind.today ? l10n.tabToday : dates.short(date),
+        label: [
+          if (kind == DayKind.today) l10n.tabToday,
+          dates.short(date),
+          if (rest) l10n.restDayTitle,
+        ].join(l10n.listSeparator),
         excludeSemantics: true,
         child: Material(
           color: selected || kind == DayKind.today

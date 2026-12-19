@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/theme.dart';
+import '../../app/theme/tokens.dart';
 
 /// One option of a [SegmentedControl].
 class Segment<T> {
@@ -36,57 +37,93 @@ class SegmentedControl<T> extends StatelessWidget {
     final thumb = light ? c.surface : c.line;
     final text = Theme.of(context).textTheme.bodyMedium!;
 
-    return Container(
-      padding: EdgeInsets.all(dense ? 3 : 4),
-      decoration: BoxDecoration(
-        color: track,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          for (final segment in segments)
-            Expanded(
-              child: Semantics(
-                selected: segment.value == selected,
-                inMutuallyExclusiveGroup: true,
-                button: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onChanged(segment.value),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    constraints: BoxConstraints(minHeight: dense ? 34 : 40),
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.symmetric(horizontal: dense ? 4 : 8),
-                    decoration: BoxDecoration(
-                      color: segment.value == selected ? thumb : null,
-                      borderRadius: BorderRadius.circular(9),
-                      boxShadow: segment.value == selected && light
-                          ? const [
-                              BoxShadow(
-                                color: Color(0x1A14181F),
-                                blurRadius: 3,
-                                offset: Offset(0, 1),
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: Text(
-                      segment.label,
-                      textAlign: TextAlign.center,
-                      style: text.copyWith(
-                        fontSize: dense ? 12 : 14,
-                        fontWeight: segment.value == selected
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                        color: segment.value == selected ? c.ink : c.muted,
+    final pad = dense ? 3.0 : 4.0;
+    // Dense controls get transparent space above and below so every
+    // segment's tap area is at least 48 high.
+    final extra = dense ? 4.0 : 0.0;
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: extra),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: track,
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: pad),
+          child: Row(
+            children: [
+              for (final segment in segments)
+                Expanded(
+                  child: _segment(segment, extra + pad, thumb, text, c, light),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _segment(
+    Segment<T> segment,
+    double vertical,
+    Color thumb,
+    TextStyle text,
+    AppColors c,
+    bool light,
+  ) {
+    final isSelected = segment.value == selected;
+    return Semantics(
+      selected: isSelected,
+      inMutuallyExclusiveGroup: true,
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onChanged(segment.value),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: vertical),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            constraints: BoxConstraints(minHeight: dense ? 34 : 40),
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(horizontal: dense ? 4 : 8),
+            decoration: BoxDecoration(
+              color: isSelected ? thumb : null,
+              borderRadius: BorderRadius.circular(9),
+              boxShadow: isSelected && light
+                  ? const [
+                      BoxShadow(
+                        color: Color(0x1A14181F),
+                        blurRadius: 3,
+                        offset: Offset(0, 1),
                       ),
-                    ),
-                  ),
+                    ]
+                  : null,
+            ),
+            // Long labels and large text sizes shrink instead of breaking
+            // inside a word.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                segment.label,
+                maxLines: 1,
+                softWrap: false,
+                textAlign: TextAlign.center,
+                style: text.copyWith(
+                  fontSize: dense ? 12 : 14,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  color: isSelected ? c.ink : c.muted,
                 ),
               ),
             ),
-        ],
+          ),
+        ),
       ),
     );
   }

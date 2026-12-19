@@ -91,10 +91,14 @@ class PreviewBars extends ConsumerWidget {
             for (final (i, day) in days.indexed) ...[
               if (i > 0) const SizedBox(width: 4),
               Expanded(
-                child: Text(
-                  dates.weekdayShort(day.date),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 10, color: c.muted),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    dates.weekdayShort(day.date),
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(fontSize: 10, color: c.muted),
+                  ),
                 ),
               ),
             ],
