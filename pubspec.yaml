@@ -9,6 +9,7 @@ environment:
 dependencies:
   drift: ^2.36.0
   drift_flutter: ^0.3.1
+  file_picker: ^13.6.3
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -30,6 +31,13 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+
+  # Font licenses, shown on the license page.
+  assets:
+    - assets/fonts/amiri/OFL.txt
+    - assets/fonts/inter/OFL.txt
+    - assets/fonts/noto_kufi_arabic/OFL.txt
+    - assets/fonts/noto_sans_arabic/OFL.txt
 
   # Fonts are bundled so the app works fully offline (no runtime downloads).
   # Variable fonts: the engine maps FontWeight onto the 'wght' axis.

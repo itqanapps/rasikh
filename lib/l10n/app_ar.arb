@@ -1892,5 +1892,327 @@
   "calendarGregorianName": "ميلادي",
   "@calendarGregorianName": {
     "description": "Calendar choice."
+  },
+  "settingsDisplay": "العرض",
+  "@settingsDisplay": {
+    "description": "Settings section."
+  },
+  "settingsDigits": "الأرقام",
+  "@settingsDigits": {
+    "description": "Settings row."
+  },
+  "settingsTheme": "المظهر",
+  "@settingsTheme": {
+    "description": "Settings row."
+  },
+  "themeSystem": "تلقائي",
+  "@themeSystem": {
+    "description": "Theme: follow the system."
+  },
+  "themeLight": "فاتح",
+  "@themeLight": {
+    "description": "Theme: light."
+  },
+  "themeDark": "داكن",
+  "@themeDark": {
+    "description": "Theme: dark."
+  },
+  "settingsDate": "التاريخ",
+  "@settingsDate": {
+    "description": "Settings section."
+  },
+  "settingsCalendar": "التقويم",
+  "@settingsCalendar": {
+    "description": "Settings row."
+  },
+  "calendarBoth": "كلاهما",
+  "@calendarBoth": {
+    "description": "Calendar choice: both."
+  },
+  "settingsPrimaryCalendar": "التاريخ الأبرز",
+  "@settingsPrimaryCalendar": {
+    "description": "Settings row."
+  },
+  "settingsPrimaryCalendarHint": "يظهر بخط أكبر، والآخر تحته",
+  "@settingsPrimaryCalendarHint": {
+    "description": "Settings row subtitle."
+  },
+  "calendarHijriDefinite": "الهجري",
+  "@calendarHijriDefinite": {
+    "description": "Calendar as a noun."
+  },
+  "calendarGregorianDefinite": "الميلادي",
+  "@calendarGregorianDefinite": {
+    "description": "Calendar as a noun."
+  },
+  "settingsHijriOffset": "ضبط التاريخ الهجري",
+  "@settingsHijriOffset": {
+    "description": "Settings row."
+  },
+  "settingsHijriOffsetHint": "إن اختلف عن رؤية الهلال في بلدك",
+  "@settingsHijriOffsetHint": {
+    "description": "Settings row subtitle."
+  },
+  "hijriOffsetValue": "{count, plural, other{{n} يوم}}",
+  "@hijriOffsetValue": {
+    "description": "Hijri adjustment value; n is the signed formatted number, count its absolute value.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsHijriOffsetSheet": "قدّم التاريخ الهجري أو أخّره حتى يوافق بداية الشهر في بلدك.",
+  "@settingsHijriOffsetSheet": {
+    "description": "Hijri adjustment sheet subtitle."
+  },
+  "hijriOffsetDays": "الأيام",
+  "@hijriOffsetDays": {
+    "description": "Stepper label."
+  },
+  "hijriOffsetPreview": "اليوم: {date}",
+  "@hijriOffsetPreview": {
+    "description": "Preview of today with the adjustment.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsWeekStart": "بداية الأسبوع",
+  "@settingsWeekStart": {
+    "description": "Settings row."
+  },
+  "settingsMemorization": "الحفظ والمراجعة",
+  "@settingsMemorization": {
+    "description": "Settings section."
+  },
+  "settingsMushaf": "المصحف",
+  "@settingsMushaf": {
+    "description": "Settings row."
+  },
+  "settingsMushafHint": "المصحف الوحيد المتاح حاليًا",
+  "@settingsMushafHint": {
+    "description": "Settings row subtitle."
+  },
+  "mushafMadani": "المدينة ({pages} صفحة)",
+  "@mushafMadani": {
+    "description": "Mushaf name with its page count (formatted).",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsEstimateHint": "يظهر في الإحصاءات",
+  "@settingsEstimateHint": {
+    "description": "Settings row subtitle."
+  },
+  "settingsReminderNote": "تذكير واحد في اليوم كحد أقصى. لا يصل في أيام الراحة ولا بعد إتمام ورد اليوم.",
+  "@settingsReminderNote": {
+    "description": "Note under the reminder settings."
+  },
+  "dataTitle": "بياناتك",
+  "@dataTitle": {
+    "description": "Settings section."
+  },
+  "exportJson": "تصدير إلى ملف JSON",
+  "@exportJson": {
+    "description": "Settings row."
+  },
+  "importJson": "استيراد من ملف JSON",
+  "@importJson": {
+    "description": "Settings row."
+  },
+  "importJsonHint": "يستبدل كل بياناتك الحالية",
+  "@importJsonHint": {
+    "description": "Settings row subtitle."
+  },
+  "dataNote": "كل بياناتك على هذا الجهاز فقط. لا حساب، ولا خوادم.",
+  "@dataNote": {
+    "description": "Note under data rows."
+  },
+  "exportDone": "حُفظ الملف.",
+  "@exportDone": {
+    "description": "Snack bar after export."
+  },
+  "exportFailed": "تعذّر حفظ الملف.",
+  "@exportFailed": {
+    "description": "Snack bar when export fails."
+  },
+  "importReadFailed": "تعذّرت قراءة الملف.",
+  "@importReadFailed": {
+    "description": "Snack bar when the file cannot be read."
+  },
+  "importDone": "استُوردت البيانات.",
+  "@importDone": {
+    "description": "Snack bar after import."
+  },
+  "importErrorTitle": "لا يمكن استيراد هذا الملف",
+  "@importErrorTitle": {
+    "description": "Import error sheet title."
+  },
+  "importErrorNotJson": "الملف ليس بصيغة JSON. اختر ملفًا صدّرته من راسخ.",
+  "@importErrorNotJson": {
+    "description": "Import error: not JSON."
+  },
+  "importErrorNotRasikh": "هذا الملف ليس نسخة من بيانات راسخ.",
+  "@importErrorNotRasikh": {
+    "description": "Import error: not a Rasikh file."
+  },
+  "importErrorVersion": "صُدّر هذا الملف من إصدار أحدث من راسخ. حدّث التطبيق ثم أعد المحاولة.",
+  "@importErrorVersion": {
+    "description": "Import error: newer format."
+  },
+  "importErrorInvalid": "الملف من راسخ لكن بعض محتواه غير صالح، فلم يُستورد شيء.",
+  "@importErrorInvalid": {
+    "description": "Import error: invalid content."
+  },
+  "importConfirmTitle": "استبدال كل بياناتك؟",
+  "@importConfirmTitle": {
+    "description": "Import confirmation title."
+  },
+  "importConfirmBody": "نسخة من {date} فيها {events} و{plans}. ستحلّ محل خطتك وسجلّك وإعداداتك الحالية، ولا يمكن التراجع.",
+  "@importConfirmBody": {
+    "description": "Import confirmation body with formatted counts.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "events": {
+        "type": "String"
+      },
+      "plans": {
+        "type": "String"
+      }
+    }
+  },
+  "entryCount": "{count, plural, =0{لا سجلات} =1{سجل واحد} =2{سجلّان} few{{n} سجلات} many{{n} سجلًا} other{{n} سجل}}",
+  "@entryCount": {
+    "description": "A number of history entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "planCount": "{count, plural, =0{لا خطط} =1{خطة واحدة} =2{خطتان} few{{n} خطط} many{{n} خطة} other{{n} خطة}}",
+  "@planCount": {
+    "description": "A number of plans.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "importConfirmAction": "استبدال واستيراد",
+  "@importConfirmAction": {
+    "description": "Import confirmation button."
+  },
+  "historyTitle": "السجل",
+  "@historyTitle": {
+    "description": "History page title."
+  },
+  "historyAll": "الكل",
+  "@historyAll": {
+    "description": "History filter: all."
+  },
+  "historyOther": "أخرى",
+  "@historyOther": {
+    "description": "History filter: unmarked and not today."
+  },
+  "historyEmpty": "لا سجلات هنا بعد.",
+  "@historyEmpty": {
+    "description": "Empty history."
+  },
+  "entryEditDate": "تغيير التاريخ",
+  "@entryEditDate": {
+    "description": "History entry action."
+  },
+  "aboutTitle": "عن راسخ",
+  "@aboutTitle": {
+    "description": "About page title."
+  },
+  "aboutVersion": "الإصدار {version}",
+  "@aboutVersion": {
+    "description": "App version line.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutLicenseTitle": "الترخيص",
+  "@aboutLicenseTitle": {
+    "description": "About section."
+  },
+  "aboutLicense": "برنامج حر ومفتوح المصدر",
+  "@aboutLicense": {
+    "description": "About row."
+  },
+  "aboutLicenseHint": "رخصة GPL-3.0 أو أحدث. لك أن تستخدمه وتدرسه وتعدّله وتشاركه.",
+  "@aboutLicenseHint": {
+    "description": "About row subtitle."
+  },
+  "aboutSource": "الشيفرة المصدرية",
+  "@aboutSource": {
+    "description": "About row."
+  },
+  "aboutCopyLink": "نسخ الرابط",
+  "@aboutCopyLink": {
+    "description": "Tooltip."
+  },
+  "aboutLinkCopied": "نُسخ الرابط.",
+  "@aboutLinkCopied": {
+    "description": "Snack bar."
+  },
+  "aboutCredits": "شكر وتقدير",
+  "@aboutCredits": {
+    "description": "About section."
+  },
+  "aboutCreditQuran": "بيانات المصحف",
+  "@aboutCreditQuran": {
+    "description": "Credit row."
+  },
+  "aboutCreditQuranHint": "حدود الصفحات والأجزاء والأحزاب وأسماء السور من مشروع quran_android (رخصة GPL-3.0).",
+  "@aboutCreditQuranHint": {
+    "description": "Credit row subtitle."
+  },
+  "aboutCreditFonts": "الخطوط",
+  "@aboutCreditFonts": {
+    "description": "Credit row."
+  },
+  "aboutCreditFontsHint": "Noto Sans Arabic وNoto Kufi Arabic وAmiri وInter، برخصة SIL Open Font License 1.1.",
+  "@aboutCreditFontsHint": {
+    "description": "Credit row subtitle."
+  },
+  "aboutCreditSqlite": "SQLite",
+  "@aboutCreditSqlite": {
+    "description": "Credit row."
+  },
+  "aboutCreditSqliteHint": "قاعدة البيانات، وهي ملك عام.",
+  "@aboutCreditSqliteHint": {
+    "description": "Credit row subtitle."
+  },
+  "aboutPackages": "تراخيص المكتبات",
+  "@aboutPackages": {
+    "description": "Opens the license page."
+  },
+  "aboutLegalese": "رخصة GPL-3.0 أو أحدث",
+  "@aboutLegalese": {
+    "description": "License page legalese."
+  },
+  "aboutPrivacy": "لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.",
+  "@aboutPrivacy": {
+    "description": "About note."
   }
 }

@@ -2224,6 +2224,414 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ميلادي'**
   String get calendarGregorianName;
+
+  /// Settings section.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض'**
+  String get settingsDisplay;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام'**
+  String get settingsDigits;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get settingsTheme;
+
+  /// Theme: follow the system.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get themeSystem;
+
+  /// Theme: light.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get themeLight;
+
+  /// Theme: dark.
+  ///
+  /// In ar, this message translates to:
+  /// **'داكن'**
+  String get themeDark;
+
+  /// Settings section.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get settingsDate;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم'**
+  String get settingsCalendar;
+
+  /// Calendar choice: both.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلاهما'**
+  String get calendarBoth;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ الأبرز'**
+  String get settingsPrimaryCalendar;
+
+  /// Settings row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر بخط أكبر، والآخر تحته'**
+  String get settingsPrimaryCalendarHint;
+
+  /// Calendar as a noun.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهجري'**
+  String get calendarHijriDefinite;
+
+  /// Calendar as a noun.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميلادي'**
+  String get calendarGregorianDefinite;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضبط التاريخ الهجري'**
+  String get settingsHijriOffset;
+
+  /// Settings row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن اختلف عن رؤية الهلال في بلدك'**
+  String get settingsHijriOffsetHint;
+
+  /// Hijri adjustment value; n is the signed formatted number, count its absolute value.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, other{{n} يوم}}'**
+  String hijriOffsetValue(int count, String n);
+
+  /// Hijri adjustment sheet subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قدّم التاريخ الهجري أو أخّره حتى يوافق بداية الشهر في بلدك.'**
+  String get settingsHijriOffsetSheet;
+
+  /// Stepper label.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام'**
+  String get hijriOffsetDays;
+
+  /// Preview of today with the adjustment.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم: {date}'**
+  String hijriOffsetPreview(String date);
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية الأسبوع'**
+  String get settingsWeekStart;
+
+  /// Settings section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ والمراجعة'**
+  String get settingsMemorization;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف'**
+  String get settingsMushaf;
+
+  /// Settings row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف الوحيد المتاح حاليًا'**
+  String get settingsMushafHint;
+
+  /// Mushaf name with its page count (formatted).
+  ///
+  /// In ar, this message translates to:
+  /// **'المدينة ({pages} صفحة)'**
+  String mushafMadani(String pages);
+
+  /// Settings row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر في الإحصاءات'**
+  String get settingsEstimateHint;
+
+  /// Note under the reminder settings.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير واحد في اليوم كحد أقصى. لا يصل في أيام الراحة ولا بعد إتمام ورد اليوم.'**
+  String get settingsReminderNote;
+
+  /// Settings section.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك'**
+  String get dataTitle;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير إلى ملف JSON'**
+  String get exportJson;
+
+  /// Settings row.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد من ملف JSON'**
+  String get importJson;
+
+  /// Settings row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يستبدل كل بياناتك الحالية'**
+  String get importJsonHint;
+
+  /// Note under data rows.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل بياناتك على هذا الجهاز فقط. لا حساب، ولا خوادم.'**
+  String get dataNote;
+
+  /// Snack bar after export.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ الملف.'**
+  String get exportDone;
+
+  /// Snack bar when export fails.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الملف.'**
+  String get exportFailed;
+
+  /// Snack bar when the file cannot be read.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت قراءة الملف.'**
+  String get importReadFailed;
+
+  /// Snack bar after import.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُوردت البيانات.'**
+  String get importDone;
+
+  /// Import error sheet title.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن استيراد هذا الملف'**
+  String get importErrorTitle;
+
+  /// Import error: not JSON.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف ليس بصيغة JSON. اختر ملفًا صدّرته من راسخ.'**
+  String get importErrorNotJson;
+
+  /// Import error: not a Rasikh file.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الملف ليس نسخة من بيانات راسخ.'**
+  String get importErrorNotRasikh;
+
+  /// Import error: newer format.
+  ///
+  /// In ar, this message translates to:
+  /// **'صُدّر هذا الملف من إصدار أحدث من راسخ. حدّث التطبيق ثم أعد المحاولة.'**
+  String get importErrorVersion;
+
+  /// Import error: invalid content.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف من راسخ لكن بعض محتواه غير صالح، فلم يُستورد شيء.'**
+  String get importErrorInvalid;
+
+  /// Import confirmation title.
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال كل بياناتك؟'**
+  String get importConfirmTitle;
+
+  /// Import confirmation body with formatted counts.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة من {date} فيها {events} و{plans}. ستحلّ محل خطتك وسجلّك وإعداداتك الحالية، ولا يمكن التراجع.'**
+  String importConfirmBody(String date, String events, String plans);
+
+  /// A number of history entries.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا سجلات} =1{سجل واحد} =2{سجلّان} few{{n} سجلات} many{{n} سجلًا} other{{n} سجل}}'**
+  String entryCount(int count, String n);
+
+  /// A number of plans.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا خطط} =1{خطة واحدة} =2{خطتان} few{{n} خطط} many{{n} خطة} other{{n} خطة}}'**
+  String planCount(int count, String n);
+
+  /// Import confirmation button.
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال واستيراد'**
+  String get importConfirmAction;
+
+  /// History page title.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get historyTitle;
+
+  /// History filter: all.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get historyAll;
+
+  /// History filter: unmarked and not today.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get historyOther;
+
+  /// Empty history.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا سجلات هنا بعد.'**
+  String get historyEmpty;
+
+  /// History entry action.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير التاريخ'**
+  String get entryEditDate;
+
+  /// About page title.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن راسخ'**
+  String get aboutTitle;
+
+  /// App version line.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String aboutVersion(String version);
+
+  /// About section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترخيص'**
+  String get aboutLicenseTitle;
+
+  /// About row.
+  ///
+  /// In ar, this message translates to:
+  /// **'برنامج حر ومفتوح المصدر'**
+  String get aboutLicense;
+
+  /// About row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رخصة GPL-3.0 أو أحدث. لك أن تستخدمه وتدرسه وتعدّله وتشاركه.'**
+  String get aboutLicenseHint;
+
+  /// About row.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشيفرة المصدرية'**
+  String get aboutSource;
+
+  /// Tooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرابط'**
+  String get aboutCopyLink;
+
+  /// Snack bar.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُسخ الرابط.'**
+  String get aboutLinkCopied;
+
+  /// About section.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكر وتقدير'**
+  String get aboutCredits;
+
+  /// Credit row.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المصحف'**
+  String get aboutCreditQuran;
+
+  /// Credit row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدود الصفحات والأجزاء والأحزاب وأسماء السور من مشروع quran_android (رخصة GPL-3.0).'**
+  String get aboutCreditQuranHint;
+
+  /// Credit row.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوط'**
+  String get aboutCreditFonts;
+
+  /// Credit row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'Noto Sans Arabic وNoto Kufi Arabic وAmiri وInter، برخصة SIL Open Font License 1.1.'**
+  String get aboutCreditFontsHint;
+
+  /// Credit row.
+  ///
+  /// In ar, this message translates to:
+  /// **'SQLite'**
+  String get aboutCreditSqlite;
+
+  /// Credit row subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قاعدة البيانات، وهي ملك عام.'**
+  String get aboutCreditSqliteHint;
+
+  /// Opens the license page.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراخيص المكتبات'**
+  String get aboutPackages;
+
+  /// License page legalese.
+  ///
+  /// In ar, this message translates to:
+  /// **'رخصة GPL-3.0 أو أحدث'**
+  String get aboutLegalese;
+
+  /// About note.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.'**
+  String get aboutPrivacy;
 }
 
 class _AppLocalizationsDelegate

@@ -1381,4 +1381,254 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarGregorianName => 'Gregorian';
+
+  @override
+  String get settingsDisplay => 'Display';
+
+  @override
+  String get settingsDigits => 'Digits';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'Auto';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsDate => 'Date';
+
+  @override
+  String get settingsCalendar => 'Calendar';
+
+  @override
+  String get calendarBoth => 'Both';
+
+  @override
+  String get settingsPrimaryCalendar => 'Prominent date';
+
+  @override
+  String get settingsPrimaryCalendarHint => 'Shown larger, the other below it';
+
+  @override
+  String get calendarHijriDefinite => 'Hijri';
+
+  @override
+  String get calendarGregorianDefinite => 'Gregorian';
+
+  @override
+  String get settingsHijriOffset => 'Hijri date adjustment';
+
+  @override
+  String get settingsHijriOffsetHint =>
+      'If it differs from the moon sighting where you live';
+
+  @override
+  String hijriOffsetValue(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n days',
+      one: '$n day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsHijriOffsetSheet =>
+      'Move the Hijri date forward or back so months start as they do where you live.';
+
+  @override
+  String get hijriOffsetDays => 'Days';
+
+  @override
+  String hijriOffsetPreview(String date) {
+    return 'Today: $date';
+  }
+
+  @override
+  String get settingsWeekStart => 'Week starts on';
+
+  @override
+  String get settingsMemorization => 'Memorization and revision';
+
+  @override
+  String get settingsMushaf => 'Mushaf';
+
+  @override
+  String get settingsMushafHint => 'The only one available for now';
+
+  @override
+  String mushafMadani(String pages) {
+    return 'Madani ($pages pages)';
+  }
+
+  @override
+  String get settingsEstimateHint => 'Shown in the stats';
+
+  @override
+  String get settingsReminderNote =>
+      'At most one reminder a day. None on rest days or once the day is done.';
+
+  @override
+  String get dataTitle => 'Your data';
+
+  @override
+  String get exportJson => 'Export to a JSON file';
+
+  @override
+  String get importJson => 'Import from a JSON file';
+
+  @override
+  String get importJsonHint => 'Replaces all your current data';
+
+  @override
+  String get dataNote =>
+      'All your data stays on this device. No account, no servers.';
+
+  @override
+  String get exportDone => 'File saved.';
+
+  @override
+  String get exportFailed => 'Could not save the file.';
+
+  @override
+  String get importReadFailed => 'Could not read the file.';
+
+  @override
+  String get importDone => 'Data imported.';
+
+  @override
+  String get importErrorTitle => 'This file cannot be imported';
+
+  @override
+  String get importErrorNotJson =>
+      'The file is not JSON. Pick a file exported from Rasikh.';
+
+  @override
+  String get importErrorNotRasikh => 'This file is not a Rasikh backup.';
+
+  @override
+  String get importErrorVersion =>
+      'This file was exported by a newer version of Rasikh. Update the app and try again.';
+
+  @override
+  String get importErrorInvalid =>
+      'The file is from Rasikh but some of its content is invalid, so nothing was imported.';
+
+  @override
+  String get importConfirmTitle => 'Replace all your data?';
+
+  @override
+  String importConfirmBody(String date, String events, String plans) {
+    return 'A backup from $date with $events and $plans. It replaces your current plan, history and settings, and cannot be undone.';
+  }
+
+  @override
+  String entryCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n entries',
+      one: '$n entry',
+      zero: 'no entries',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n plans',
+      one: '$n plan',
+      zero: 'no plans',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importConfirmAction => 'Replace and import';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyAll => 'All';
+
+  @override
+  String get historyOther => 'Other';
+
+  @override
+  String get historyEmpty => 'No entries here yet.';
+
+  @override
+  String get entryEditDate => 'Change date';
+
+  @override
+  String get aboutTitle => 'About Rasikh';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutLicenseTitle => 'License';
+
+  @override
+  String get aboutLicense => 'Free and open source software';
+
+  @override
+  String get aboutLicenseHint =>
+      'GPL-3.0-or-later. You may use, study, change and share it.';
+
+  @override
+  String get aboutSource => 'Source code';
+
+  @override
+  String get aboutCopyLink => 'Copy link';
+
+  @override
+  String get aboutLinkCopied => 'Link copied.';
+
+  @override
+  String get aboutCredits => 'Credits';
+
+  @override
+  String get aboutCreditQuran => 'Mushaf data';
+
+  @override
+  String get aboutCreditQuranHint =>
+      'Page, juz and hizb boundaries and surah names from the quran_android project (GPL-3.0).';
+
+  @override
+  String get aboutCreditFonts => 'Fonts';
+
+  @override
+  String get aboutCreditFontsHint =>
+      'Noto Sans Arabic, Noto Kufi Arabic, Amiri and Inter, under the SIL Open Font License 1.1.';
+
+  @override
+  String get aboutCreditSqlite => 'SQLite';
+
+  @override
+  String get aboutCreditSqliteHint =>
+      'The database engine, in the public domain.';
+
+  @override
+  String get aboutPackages => 'Package licenses';
+
+  @override
+  String get aboutLegalese => 'GPL-3.0-or-later';
+
+  @override
+  String get aboutPrivacy =>
+      'Rasikh collects no data and does not connect to the internet.';
 }

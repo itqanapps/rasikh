@@ -1405,4 +1405,255 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarGregorianName => 'ميلادي';
+
+  @override
+  String get settingsDisplay => 'العرض';
+
+  @override
+  String get settingsDigits => 'الأرقام';
+
+  @override
+  String get settingsTheme => 'المظهر';
+
+  @override
+  String get themeSystem => 'تلقائي';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get settingsDate => 'التاريخ';
+
+  @override
+  String get settingsCalendar => 'التقويم';
+
+  @override
+  String get calendarBoth => 'كلاهما';
+
+  @override
+  String get settingsPrimaryCalendar => 'التاريخ الأبرز';
+
+  @override
+  String get settingsPrimaryCalendarHint => 'يظهر بخط أكبر، والآخر تحته';
+
+  @override
+  String get calendarHijriDefinite => 'الهجري';
+
+  @override
+  String get calendarGregorianDefinite => 'الميلادي';
+
+  @override
+  String get settingsHijriOffset => 'ضبط التاريخ الهجري';
+
+  @override
+  String get settingsHijriOffsetHint => 'إن اختلف عن رؤية الهلال في بلدك';
+
+  @override
+  String hijriOffsetValue(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsHijriOffsetSheet =>
+      'قدّم التاريخ الهجري أو أخّره حتى يوافق بداية الشهر في بلدك.';
+
+  @override
+  String get hijriOffsetDays => 'الأيام';
+
+  @override
+  String hijriOffsetPreview(String date) {
+    return 'اليوم: $date';
+  }
+
+  @override
+  String get settingsWeekStart => 'بداية الأسبوع';
+
+  @override
+  String get settingsMemorization => 'الحفظ والمراجعة';
+
+  @override
+  String get settingsMushaf => 'المصحف';
+
+  @override
+  String get settingsMushafHint => 'المصحف الوحيد المتاح حاليًا';
+
+  @override
+  String mushafMadani(String pages) {
+    return 'المدينة ($pages صفحة)';
+  }
+
+  @override
+  String get settingsEstimateHint => 'يظهر في الإحصاءات';
+
+  @override
+  String get settingsReminderNote =>
+      'تذكير واحد في اليوم كحد أقصى. لا يصل في أيام الراحة ولا بعد إتمام ورد اليوم.';
+
+  @override
+  String get dataTitle => 'بياناتك';
+
+  @override
+  String get exportJson => 'تصدير إلى ملف JSON';
+
+  @override
+  String get importJson => 'استيراد من ملف JSON';
+
+  @override
+  String get importJsonHint => 'يستبدل كل بياناتك الحالية';
+
+  @override
+  String get dataNote => 'كل بياناتك على هذا الجهاز فقط. لا حساب، ولا خوادم.';
+
+  @override
+  String get exportDone => 'حُفظ الملف.';
+
+  @override
+  String get exportFailed => 'تعذّر حفظ الملف.';
+
+  @override
+  String get importReadFailed => 'تعذّرت قراءة الملف.';
+
+  @override
+  String get importDone => 'استُوردت البيانات.';
+
+  @override
+  String get importErrorTitle => 'لا يمكن استيراد هذا الملف';
+
+  @override
+  String get importErrorNotJson =>
+      'الملف ليس بصيغة JSON. اختر ملفًا صدّرته من راسخ.';
+
+  @override
+  String get importErrorNotRasikh => 'هذا الملف ليس نسخة من بيانات راسخ.';
+
+  @override
+  String get importErrorVersion =>
+      'صُدّر هذا الملف من إصدار أحدث من راسخ. حدّث التطبيق ثم أعد المحاولة.';
+
+  @override
+  String get importErrorInvalid =>
+      'الملف من راسخ لكن بعض محتواه غير صالح، فلم يُستورد شيء.';
+
+  @override
+  String get importConfirmTitle => 'استبدال كل بياناتك؟';
+
+  @override
+  String importConfirmBody(String date, String events, String plans) {
+    return 'نسخة من $date فيها $events و$plans. ستحلّ محل خطتك وسجلّك وإعداداتك الحالية، ولا يمكن التراجع.';
+  }
+
+  @override
+  String entryCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n سجل',
+      many: '$n سجلًا',
+      few: '$n سجلات',
+      two: 'سجلّان',
+      one: 'سجل واحد',
+      zero: 'لا سجلات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n خطة',
+      many: '$n خطة',
+      few: '$n خطط',
+      two: 'خطتان',
+      one: 'خطة واحدة',
+      zero: 'لا خطط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importConfirmAction => 'استبدال واستيراد';
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historyAll => 'الكل';
+
+  @override
+  String get historyOther => 'أخرى';
+
+  @override
+  String get historyEmpty => 'لا سجلات هنا بعد.';
+
+  @override
+  String get entryEditDate => 'تغيير التاريخ';
+
+  @override
+  String get aboutTitle => 'عن راسخ';
+
+  @override
+  String aboutVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get aboutLicenseTitle => 'الترخيص';
+
+  @override
+  String get aboutLicense => 'برنامج حر ومفتوح المصدر';
+
+  @override
+  String get aboutLicenseHint =>
+      'رخصة GPL-3.0 أو أحدث. لك أن تستخدمه وتدرسه وتعدّله وتشاركه.';
+
+  @override
+  String get aboutSource => 'الشيفرة المصدرية';
+
+  @override
+  String get aboutCopyLink => 'نسخ الرابط';
+
+  @override
+  String get aboutLinkCopied => 'نُسخ الرابط.';
+
+  @override
+  String get aboutCredits => 'شكر وتقدير';
+
+  @override
+  String get aboutCreditQuran => 'بيانات المصحف';
+
+  @override
+  String get aboutCreditQuranHint =>
+      'حدود الصفحات والأجزاء والأحزاب وأسماء السور من مشروع quran_android (رخصة GPL-3.0).';
+
+  @override
+  String get aboutCreditFonts => 'الخطوط';
+
+  @override
+  String get aboutCreditFontsHint =>
+      'Noto Sans Arabic وNoto Kufi Arabic وAmiri وInter، برخصة SIL Open Font License 1.1.';
+
+  @override
+  String get aboutCreditSqlite => 'SQLite';
+
+  @override
+  String get aboutCreditSqliteHint => 'قاعدة البيانات، وهي ملك عام.';
+
+  @override
+  String get aboutPackages => 'تراخيص المكتبات';
+
+  @override
+  String get aboutLegalese => 'رخصة GPL-3.0 أو أحدث';
+
+  @override
+  String get aboutPrivacy => 'لا يجمع راسخ أي بيانات ولا يتصل بالإنترنت.';
 }

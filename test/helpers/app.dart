@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/app/app.dart';
@@ -17,6 +18,7 @@ Future<ProviderContainer> pumpApp(
   WidgetTester tester,
   AppDatabase db, {
   LocalDate? today,
+  List<Override> overrides = const [],
 }) async {
   tester.view
     ..devicePixelRatio = 2
@@ -28,6 +30,7 @@ Future<ProviderContainer> pumpApp(
       databaseProvider.overrideWithValue(db),
       initialSettingsProvider.overrideWithValue(settings),
       todayProvider.overrideWithValue(today ?? testToday),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

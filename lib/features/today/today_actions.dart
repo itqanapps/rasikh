@@ -126,6 +126,10 @@ class TodayActions {
   Future<void> editRange(RangeEvent e, AyahRange range) =>
       _events.edit(withRange(e, range));
 
+  /// Moves a recorded event to another [date].
+  Future<void> editDate(Event e, LocalDate date) =>
+      _events.edit(withDate(e, date));
+
   Future<void> delete(Event e) => _events.delete(e.id);
 
   /// Puts back a deleted event.
@@ -158,6 +162,43 @@ class TodayActions {
       date: e.date,
       createdAt: e.createdAt,
       range: range,
+    ),
+  };
+
+  /// A copy of [e] on [date].
+  static Event withDate(Event e, LocalDate date) => switch (e) {
+    Memorized() => Memorized(
+      id: e.id,
+      date: date,
+      createdAt: e.createdAt,
+      range: e.range,
+    ),
+    Revised() => Revised(
+      id: e.id,
+      date: date,
+      createdAt: e.createdAt,
+      range: e.range,
+      ruleId: e.ruleId,
+    ),
+    Imported() => Imported(
+      id: e.id,
+      date: date,
+      createdAt: e.createdAt,
+      range: e.range,
+      strength: e.strength,
+    ),
+    Unmarked() => Unmarked(
+      id: e.id,
+      date: date,
+      createdAt: e.createdAt,
+      range: e.range,
+    ),
+    Skipped() => Skipped(
+      id: e.id,
+      date: date,
+      createdAt: e.createdAt,
+      track: e.track,
+      ruleId: e.ruleId,
     ),
   };
 }
