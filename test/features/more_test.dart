@@ -180,7 +180,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('عن راسخ'), 200);
     await tap(tester, find.text('عن راسخ'));
     expect(find.text('الإصدار $appVersion'), findsOneWidget);
-    expect(find.text('https://github.com/Yamen-Malik/rasikh'), findsOneWidget);
+    expect(find.text('https://github.com/itqanapps/rasikh'), findsOneWidget);
     expect(find.text('تراخيص المكتبات'), findsOneWidget);
   });
 

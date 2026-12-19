@@ -3,4 +3,4 @@
 const appVersion = '0.1.0';
 
 /// Where the source code lives.
-const sourceUrl = 'https://github.com/Yamen-Malik/rasikh';
+const sourceUrl = 'https://github.com/itqanapps/rasikh';

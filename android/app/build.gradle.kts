@@ -16,7 +16,7 @@ val keyProperties = Properties().apply {
 val hasReleaseKey = keyProperties.getProperty("storeFile") != null
 
 android {
-    namespace = "io.github.yamen_malik.rasikh"
+    namespace = "io.github.itqanapps.rasikh"
     // flutter_local_notifications needs API 37 to compile against.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.yamen_malik.rasikh"
+        applicationId = "io.github.itqanapps.rasikh"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

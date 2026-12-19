@@ -1,4 +1,4 @@
-package io.github.yamen_malik.rasikh
+package io.github.itqanapps.rasikh
 
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity

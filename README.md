@@ -43,7 +43,7 @@ flutter build apk --release --flavor firebase --target-platform android-arm64
 Outputs: `build/app/outputs/flutter-apk/app-<flavor>-release.apk`.
 
 **Firebase beta:** put the Firebase project's `google-services.json` (Android app
-`io.github.yamen_malik.rasikh`) in `android/app/src/firebase/`. The file is gitignored. Without
+`io.github.itqanapps.rasikh`) in `android/app/src/firebase/`. The file is gitignored. Without
 it the firebase flavor still builds, but update checks report that updates are unavailable.
 The Firebase setup lives in `android/app/firebase.gradle` and `android/app/src/firebase/`.
 
