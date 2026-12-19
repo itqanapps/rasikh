@@ -56,3 +56,6 @@ google-services.json
 
 # Local assistant tooling config
 /.mcp.json
+
+# Kotlin compiler cache
+/android/.kotlin/
