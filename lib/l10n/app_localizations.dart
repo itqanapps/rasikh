@@ -1462,6 +1462,768 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المقدار الحالي صغير جدًا لتقدير قريب.'**
   String get statsEstimateFar;
+
+  /// Joins items of a short list (not the last), e.g. weekdays.
+  ///
+  /// In ar, this message translates to:
+  /// **' و'**
+  String get listAndSeparator;
+
+  /// Joins the last item of a short list.
+  ///
+  /// In ar, this message translates to:
+  /// **' و'**
+  String get listAndLast;
+
+  /// Joins clauses of a summary sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'، و'**
+  String get clauseJoin;
+
+  /// Cadence: every day.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل يوم'**
+  String get cadenceDaily;
+
+  /// Cadence or rest on weekdays; days is a joined list of weekday names (indefinite).
+  ///
+  /// In ar, this message translates to:
+  /// **'كل {days}'**
+  String everyWeekdays(String days);
+
+  /// Weekday name after «كل» (ISO number).
+  ///
+  /// In ar, this message translates to:
+  /// **'{day, select, 1{اثنين} 2{ثلاثاء} 3{أربعاء} 4{خميس} 5{جمعة} 6{سبت} 7{أحد} other{}}'**
+  String weekdayIndefinite(String day);
+
+  /// Cadence on days of the month; days are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم {days} من كل شهر {calendar}'**
+  String monthDaysPhrase(String days, String calendar);
+
+  /// Adjective for a Hijri month.
+  ///
+  /// In ar, this message translates to:
+  /// **'هجري'**
+  String get calendarHijri;
+
+  /// Adjective for a Gregorian month.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميلادي'**
+  String get calendarGregorian;
+
+  /// Rotation pool: established material.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المحفوظ الراسخ'**
+  String get poolEstablished;
+
+  /// Rotation pool: all memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما حفظته'**
+  String get poolAllMemorized;
+
+  /// Rotation pool as an object in a sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظ الراسخ'**
+  String get poolEstablishedObject;
+
+  /// Rotation pool as an object in a sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما حفظته'**
+  String get poolAllObject;
+
+  /// Rotation sizing: cycle length; n is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{دورة كل يوم} =2{دورة كل يومين} few{دورة كل {n} أيام} other{دورة كل {n} يومًا}}'**
+  String sizingCycle(int count, String n);
+
+  /// Rotation sizing: daily amount (formatted pages).
+  ///
+  /// In ar, this message translates to:
+  /// **'{pages} في كل يوم مراجعة'**
+  String sizingAmount(String pages);
+
+  /// Rule row subtitle of a near rule.
+  ///
+  /// In ar, this message translates to:
+  /// **'{cadence}، مراجعة قريبة'**
+  String ruleNearSubtitle(String cadence);
+
+  /// Two parts of a phrase.
+  ///
+  /// In ar, this message translates to:
+  /// **'{first}، {second}'**
+  String twoParts(String first, String second);
+
+  /// Summary clause for a near rule by days; phrase like «آخر ٣ أيام حفظ».
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع ما حفظته في {phrase}'**
+  String summaryReviseDays(String phrase);
+
+  /// Summary clause for a near rule by pages; phrase like «آخر ٢٠ صفحة».
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع {phrase} حفظتها'**
+  String summaryRevisePages(String phrase);
+
+  /// Summary clause: new memorization amount.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ نحو {amount}'**
+  String summaryMemorize(String amount);
+
+  /// Bold label at the start of a summary line.
+  ///
+  /// In ar, this message translates to:
+  /// **'{text}:'**
+  String summaryLabel(String text);
+
+  /// Ends a sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'{text}.'**
+  String sentence(String text);
+
+  /// Summary label of an established-material rotation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباقي'**
+  String get summaryPoolEstablished;
+
+  /// Summary label of an all-memorized rotation.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المحفوظ'**
+  String get summaryPoolAll;
+
+  /// Summary: rotation cycle; n is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{كل يوم} =2{مرة كل يومين} few{مرة كل {n} أيام} other{مرة كل {n} يومًا}}'**
+  String summaryCycle(int count, String n);
+
+  /// Summary: rotation daily amount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{pages} في كل يوم مراجعة'**
+  String summaryAmount(String pages);
+
+  /// Summary: computed daily amount of a rotation.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {pages} يوميًا'**
+  String summaryAbout(String pages);
+
+  /// Summary: weekly rest.
+  ///
+  /// In ar, this message translates to:
+  /// **'راحة'**
+  String get summaryRest;
+
+  /// Summary: weekly rest from new memorization only.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا حفظ جديد'**
+  String get summaryRestNewOnly;
+
+  /// Summary of an empty plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قواعد بعد. فعّل الحفظ الجديد أو أضف قاعدة مراجعة.'**
+  String get summaryEmpty;
+
+  /// A span of two dates.
+  ///
+  /// In ar, this message translates to:
+  /// **'{from} إلى {to}'**
+  String dateSpan(String from, String to);
+
+  /// Days of a Hijri month every year.
+  ///
+  /// In ar, this message translates to:
+  /// **'{from} إلى {to} {month}'**
+  String hijriDaySpan(String from, String to, String month);
+
+  /// Rest-day repeat: weekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي'**
+  String get restWeekly;
+
+  /// Rest-day repeat: one-off.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة واحدة'**
+  String get restOnce;
+
+  /// Rest-day repeat: monthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل شهر'**
+  String get restMonthly;
+
+  /// Rest-day repeat: yearly.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل سنة'**
+  String get restYearly;
+
+  /// Missed-day policy: shift.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزِح الجدول'**
+  String get missedShift;
+
+  /// Missed-day policy hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكمل من حيث توقفت، وتنتهي الدورة لاحقًا قليلًا.'**
+  String get missedShiftHint;
+
+  /// Missed-day policy: spread.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزّع على بقية الدورة'**
+  String get missedSpread;
+
+  /// Missed-day policy hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يزيد مقدار الأيام القادمة قليلًا لتنتهي في موعدها.'**
+  String get missedSpreadHint;
+
+  /// Missed-day policy: skip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطَّ'**
+  String get missedSkip;
+
+  /// Missed-day policy hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُترك الجزء الفائت لهذه الدورة، وتمضي.'**
+  String get missedSkipHint;
+
+  /// Boundary: no snapping.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقدار تمامًا'**
+  String get boundaryAyah;
+
+  /// Boundary hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا تقريب، وقد ينتهي الورد وسط صفحة.'**
+  String get boundaryAyahHint;
+
+  /// Boundary: page.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاية الصفحة'**
+  String get boundaryPage;
+
+  /// Boundary hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب نهاية صفحة.'**
+  String get boundaryPageHint;
+
+  /// Boundary: rub.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاية الربع'**
+  String get boundaryRub;
+
+  /// Boundary hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب نهاية ربع حزب.'**
+  String get boundaryRubHint;
+
+  /// Boundary: hizb.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاية الحزب'**
+  String get boundaryHizb;
+
+  /// Boundary hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب نهاية حزب، فيتفاوت المقدار أكثر.'**
+  String get boundaryHizbHint;
+
+  /// Boundary: surah.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاية السورة'**
+  String get boundarySurah;
+
+  /// Boundary hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب نهاية سورة، والسور الطويلة تُقسم عند نهاية صفحة.'**
+  String get boundarySurahHint;
+
+  /// Accessible label of an empty preview day.
+  ///
+  /// In ar, this message translates to:
+  /// **'{date}: لا مهام'**
+  String previewDayEmpty(String date);
+
+  /// Accessible label of a preview day.
+  ///
+  /// In ar, this message translates to:
+  /// **'{date}: {parts}'**
+  String previewDay(String date, String parts);
+
+  /// Closes a sheet after changes.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get done;
+
+  /// Plan section title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ الجديد'**
+  String get planNewTitle;
+
+  /// Plan section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدار تقريبي نقترحه كل يوم. تسجّل بعدها ما حفظته فعلًا.'**
+  String get planNewSubtitle;
+
+  /// Switch in the new memorization sheet.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح حفظًا جديدًا كل يوم'**
+  String get planNewEnabled;
+
+  /// Plan row.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقدار اليومي المقترح'**
+  String get planNewAmount;
+
+  /// Plan row value when new memorization is off.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف'**
+  String get planNewOff;
+
+  /// Plan section title.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدود المقاطع'**
+  String get planBoundaryTitle;
+
+  /// Plan section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين ينتهي ورد المراجعة البعيدة كل يوم.'**
+  String get planBoundarySubtitle;
+
+  /// Plan row.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنهِ المقطع عند'**
+  String get planBoundaryRow;
+
+  /// Preset change confirmation title.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبديل إلى «{name}»؟'**
+  String presetConfirmTitle(String name);
+
+  /// Preset change confirmation body.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُستبدل قواعد المراجعة ومقدار الحفظ بما في القالب. أيام الراحة تبقى، وسجلّك لا يتغير. ترى المعاينة قبل الحفظ.'**
+  String get presetConfirmBody;
+
+  /// Preset change confirmation button.
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال'**
+  String get presetConfirmAction;
+
+  /// Preset sheet subtitle in Plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قالبًا لتبدأ منه من جديد.'**
+  String get presetSheetSubtitle;
+
+  /// Rest weekday sheet title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام الراحة الأسبوعية'**
+  String get planRestAddTitle;
+
+  /// Rest weekday sheet subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر أيامًا تتكرر كل أسبوع. وليوم واحد، اضغط عليه في شريط الأيام في «اليوم».'**
+  String get planRestAddSubtitle;
+
+  /// Adds a revision rule.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة قاعدة'**
+  String get ruleAdd;
+
+  /// Rest scope: pause everything.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل شيء'**
+  String get restScopeAll;
+
+  /// Rest scope: pause new memorization only.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ فقط'**
+  String get restScopeNewOnly;
+
+  /// Tooltip of the remove button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة يوم الراحة'**
+  String get restRemove;
+
+  /// Adds rest days.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة يوم راحة'**
+  String get restAdd;
+
+  /// Plan header subtitle with the plan name.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبنية على «{name}»'**
+  String planBasedOn(String name);
+
+  /// Opens the preset picker.
+  ///
+  /// In ar, this message translates to:
+  /// **'القوالب'**
+  String get planPresets;
+
+  /// Plan section title.
+  ///
+  /// In ar, this message translates to:
+  /// **'قواعد المراجعة'**
+  String get planRulesTitle;
+
+  /// Plan section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل قاعدة تحدد ماذا تراجع، ومتى، وكم.'**
+  String get planRulesSubtitle;
+
+  /// Info tip on rules.
+  ///
+  /// In ar, this message translates to:
+  /// **'القريبة لما حفظته حديثًا حتى يثبت. والبعيدة تدور على ما ثبت، فتمر عليه كله في المدة التي تختارها. ينتقل المحفوظ من القريبة إلى البعيدة تلقائيًا.'**
+  String get planRulesInfo;
+
+  /// Plan section title; days is formatted (14).
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة {days} يومًا'**
+  String planPreviewTitle(String days);
+
+  /// Plan section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الورد المتوقع لكل يوم بحسب قواعدك. الأيام الفارغة أيام راحة أو بلا مهام.'**
+  String get planPreviewSubtitle;
+
+  /// Plan section title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا فاتتك مراجعة'**
+  String get planMissedTitle;
+
+  /// Plan section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمراجعة البعيدة فقط. الحفظ الجديد يكمل دائمًا من حيث توقفت.'**
+  String get planMissedSubtitle;
+
+  /// Info tip on the missed-day policy.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة القريبة تتبع آخر ما حفظته، فلا يتراكم منها شيء. وما فاتك منها يبقى «قيد التثبيت» في الخريطة حتى تراجعه.'**
+  String get planMissedInfo;
+
+  /// Plan section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لكل يوم راحة أن يوقف كل شيء، أو الحفظ الجديد فقط.'**
+  String get planRestSubtitle;
+
+  /// Save bar note.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغييرات غير محفوظة. تسري من اليوم، وسجلّك السابق لا يتغير.'**
+  String get planUnsaved;
+
+  /// Snack bar after saving the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت الخطة.'**
+  String get planSaved;
+
+  /// Save bar button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التغييرات'**
+  String get planSave;
+
+  /// Save bar button.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get planDiscard;
+
+  /// No-plan action: pick a preset.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قالبًا'**
+  String get planPickPreset;
+
+  /// Rule editor title for a new rule.
+  ///
+  /// In ar, this message translates to:
+  /// **'قاعدة جديدة'**
+  String get ruleNewTitle;
+
+  /// Rule editor title.
+  ///
+  /// In ar, this message translates to:
+  /// **'قاعدة مراجعة'**
+  String get ruleEditTitle;
+
+  /// Rule editor step 1.
+  ///
+  /// In ar, this message translates to:
+  /// **'أولًا: ماذا تراجع؟'**
+  String get ruleStepWhat;
+
+  /// Info tip on selectors.
+  ///
+  /// In ar, this message translates to:
+  /// **'«أيام حفظت فيها» تتجاهل أيام الراحة والانقطاع، فتبقى المراجعة على آخر ما حفظته مهما طال الغياب. «أيام من التقويم» تعدّ كل يوم، فإن غبت أسبوعًا لم يبقَ فيها شيء.'**
+  String get ruleStepWhatInfo;
+
+  /// Rule editor step 2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثانيًا: متى؟'**
+  String get ruleStepWhen;
+
+  /// Rule editor step 3.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثالثًا: كم؟'**
+  String get ruleStepHowMuch;
+
+  /// Info tip on sizing.
+  ///
+  /// In ar, this message translates to:
+  /// **'«مدة الدورة»: تحدد عدد الأيام ونحسب المقدار اليومي. «مقدار يومي»: تحدد الصفحات ونحسب طول الدورة.'**
+  String get ruleStepHowMuchInfo;
+
+  /// Rule editor footer when invalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الاختيار لحفظ القاعدة.'**
+  String get ruleIncomplete;
+
+  /// Rule editor button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ القاعدة'**
+  String get ruleSave;
+
+  /// Rule editor delete button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get ruleDelete;
+
+  /// Rule editor summary of a rotation rule.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع {pool} بالتناوب، {sizing}'**
+  String ruleRotationSentence(String pool, String sizing);
+
+  /// Rule editor hint with an empty pool.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا محفوظ في هذه المجموعة بعد، فلا مهام لها حتى تحفظ أو تحدد ما تحفظه.'**
+  String get ruleSizingEmpty;
+
+  /// Rule editor computed daily amount.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {perDay} في كل يوم مراجعة، من {pool} في المجموعة.'**
+  String ruleSizingPerDay(String perDay, String pool);
+
+  /// Rule editor computed cycle length; n is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{دورة كاملة كل يوم، من {pool} في المجموعة.} =2{نحو دورة كاملة كل يومين، من {pool} في المجموعة.} few{نحو دورة كاملة كل {n} أيام، من {pool} في المجموعة.} other{نحو دورة كاملة كل {n} يومًا، من {pool} في المجموعة.}}'**
+  String ruleSizingCycle(int count, String pool, String n);
+
+  /// Sizing segment.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الدورة'**
+  String get ruleSizingByCycle;
+
+  /// Sizing segment.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدار يومي'**
+  String get ruleSizingByAmount;
+
+  /// Stepper label.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام الدورة'**
+  String get ruleCycleDays;
+
+  /// Stepper label.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات يوميًا'**
+  String get rulePagesPerDay;
+
+  /// Selector option.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر … أيام حفظت فيها'**
+  String get selMemDays;
+
+  /// Selector hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُعدّ أيام الحفظ فقط. أيام الراحة والانقطاع لا تُحسب.'**
+  String get selMemDaysHint;
+
+  /// Selector option.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر … أيام من التقويم'**
+  String get selCalDays;
+
+  /// Selector hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُعدّ كل الأيام، حفظت فيها أم لم تحفظ.'**
+  String get selCalDaysHint;
+
+  /// Selector option.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر … صفحات حفظتها'**
+  String get selLastPages;
+
+  /// Selector hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالمقدار لا بالأيام.'**
+  String get selLastPagesHint;
+
+  /// Selector hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تجاوز المراجعة القريبة وثبت.'**
+  String get selEstablishedHint;
+
+  /// Selector hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'القديم والجديد معًا.'**
+  String get selAllHint;
+
+  /// Selector option.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقطع محدد'**
+  String get selFixedRange;
+
+  /// Selector hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سور أو أجزاء تختارها.'**
+  String get selFixedRangeHint;
+
+  /// Adds a range to a fixed-range rule.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مقطع'**
+  String get selFixedRangeAdd;
+
+  /// Stepper label for N.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدد'**
+  String get selCount;
+
+  /// Cadence segment.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام الأسبوع'**
+  String get cadenceWeekdays;
+
+  /// Cadence segment.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام الشهر'**
+  String get cadenceMonthDays;
+
+  /// Month days row when empty.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر أيامًا من الشهر'**
+  String get cadenceMonthDaysNone;
+
+  /// Month days sheet title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام من الشهر'**
+  String get cadenceMonthDaysTitle;
+
+  /// Month days sheet subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم الذي لا يحتويه شهر ما لا يُحسب فيه.'**
+  String get cadenceMonthDaysSubtitle;
+
+  /// Calendar choice.
+  ///
+  /// In ar, this message translates to:
+  /// **'هجري'**
+  String get calendarHijriName;
+
+  /// Calendar choice.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميلادي'**
+  String get calendarGregorianName;
 }
 
 class _AppLocalizationsDelegate

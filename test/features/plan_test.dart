@@ -1,0 +1,210 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rasikh/data/plan_repository.dart';
+import 'package:rasikh/data/settings.dart';
+import 'package:rasikh/data/settings_repository.dart';
+import 'package:rasikh_core/rasikh_core.dart';
+
+import '../data/test_db.dart';
+import '../helpers/app.dart';
+import 'today_fixture.dart';
+
+void main() {
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> openPlan(WidgetTester tester) =>
+      tap(tester, find.text('الخطة').last);
+
+  Finder rich(String text) => find.text(text, findRichText: true);
+
+  testWidgets('summarizes the plan in plain language', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [const RestDay(id: 'r', kind: WeekdayRest(DateTime.monday))],
+    );
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    expect(find.text('مبنية على «للمبتدئ»'), findsOneWidget);
+    expect(
+      rich('كل يوم: احفظ نحو ٥ آيات، وراجع ما حفظته في آخر ٣ أيام حفظ.'),
+      findsOneWidget,
+    );
+    expect(rich('كل جمعة: راجع ما حفظته في آخر ٧ أيام.'), findsOneWidget);
+    expect(
+      rich('الباقي: مرة كل ٣٠ يومًا، نحو صفحة واحدة يوميًا.'),
+      findsOneWidget,
+    );
+    expect(rich('كل اثنين: راحة.'), findsOneWidget);
+    expect(find.text('آخر ٣ أيام حفظ'), findsOneWidget);
+    expect(find.text('كل جمعة، مراجعة قريبة'), findsOneWidget);
+    expect(find.text('دورة كل ٣٠ يومًا'), findsOneWidget);
+  });
+
+  testWidgets('summary in English', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await SettingsRepository(db).set(SettingKeys.language, AppLanguage.en);
+    await pumpApp(tester, db);
+    await tap(tester, find.text('Plan'));
+    expect(
+      rich(
+        'Every day: memorize about ٥ ayahs, and revise what you memorized '
+        'in the last ٣ memorization days.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Last ٣ memorization days'), findsOneWidget);
+  });
+
+  testWidgets('rule editor adds a rule, preview shows it, save persists', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    await tap(tester, find.text('إضافة قاعدة'));
+    expect(find.text('قاعدة جديدة'), findsOneWidget);
+    await tap(tester, find.text('كل ما حفظته'));
+    await tap(tester, find.text('أيام الأسبوع'));
+    await tap(tester, find.text('مقدار يومي'));
+    expect(
+      rich('كل جمعة: راجع كل ما حفظته بالتناوب، ٢٠ صفحة في كل يوم مراجعة.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('في المجموعة'), findsOneWidget);
+    await tap(tester, find.text('حفظ القاعدة'));
+
+    // Back on the plan: the new rule, the preview and the save bar.
+    expect(find.text('كل ما حفظته'), findsOneWidget);
+    expect(find.text('٢٠ صفحة في كل يوم مراجعة، كل جمعة'), findsOneWidget);
+    await tester.ensureVisible(find.text('معاينة ١٤ يومًا'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.label ==
+                'الجمعة ١٦ رجب: حفظ ٠٫٥ صفحة، قريبة ٤٫٥ صفحة، '
+                    'بعيدة ٠٫٥ صفحة، بعيدة ٢٠ صفحة',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('حفظ التغييرات'), findsOneWidget);
+    expect((await PlanRepository(db).active())!.rules, hasLength(3));
+
+    await tap(tester, find.text('حفظ التغييرات'));
+    final rules = (await PlanRepository(db).active())!.rules;
+    expect(rules, hasLength(4));
+    final rule = rules.last;
+    expect(rule.selector, const AllMemorizedSelector());
+    expect(rule.cadence, const WeekdaysCadence({DateTime.friday}));
+    expect(rule.sizing, const FixedAmount(20));
+    expect(rule.createdAt, testToday);
+    expect(find.text('حفظ التغييرات'), findsNothing);
+  });
+
+  testWidgets('edits and deletes a rule; discard restores', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    await tap(tester, find.text('دورة كل ٣٠ يومًا'));
+    expect(find.text('قاعدة مراجعة'), findsOneWidget);
+    await tap(tester, find.text('حذف'));
+    expect(find.text('دورة كل ٣٠ يومًا'), findsNothing);
+    await tap(tester, find.text('تجاهل'));
+    expect(find.text('دورة كل ٣٠ يومًا'), findsOneWidget);
+
+    await tap(tester, find.text('آخر ٣ أيام حفظ'));
+    await tap(tester, find.bySemanticsLabel('زيادة').first);
+    await tap(tester, find.text('حفظ القاعدة'));
+    await tap(tester, find.text('حفظ التغييرات'));
+    final near = (await PlanRepository(db).active())!.rules.first;
+    expect(near.id, 'p.near');
+    expect(near.selector, const MemDaysSelector(4));
+  });
+
+  testWidgets('new memorization, missed policy, rest scope and boundary', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [const RestDay(id: 'r', kind: WeekdayRest(DateTime.monday))],
+    );
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    await tap(tester, find.text('المقدار اليومي المقترح'));
+    await tap(tester, find.text('صفحات'));
+    await tap(tester, find.text('تم').last);
+    await tap(tester, find.text('وزّع على بقية الدورة'));
+    await tap(tester, find.text('الحفظ فقط'));
+    await tap(tester, find.text('أنهِ المقطع عند'));
+    await tap(tester, find.text('نهاية الصفحة'));
+    await tap(tester, find.text('حفظ التغييرات'));
+
+    final plan = (await PlanRepository(db).active())!;
+    expect(plan.newTrack.unit, AmountUnit.pages);
+    expect(plan.missedPolicy, MissedPolicy.spread);
+    expect(plan.restDays.single.scope, RestScope.newOnly);
+    expect(plan.boundary, Boundary.page);
+  });
+
+  testWidgets('changing the preset asks first and keeps rest days', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(
+      db,
+      restDays: [const RestDay(id: 'r', kind: WeekdayRest(DateTime.monday))],
+    );
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    await tap(tester, find.text('القوالب'));
+    await tap(tester, find.text('ختمة شهرية'));
+    expect(find.text('التبديل إلى «ختمة شهرية»؟'), findsOneWidget);
+    await tap(tester, find.text('استبدال'));
+    expect(
+      rich('كل المحفوظ: مرة كل ٣٠ يومًا، نحو صفحة واحدة يوميًا.'),
+      findsOneWidget,
+    );
+    await tap(tester, find.text('حفظ التغييرات'));
+
+    final plan = (await PlanRepository(db).active())!;
+    expect(plan.id, isNot('p'));
+    expect(plan.name, 'ختمة شهرية');
+    expect(plan.newTrack.enabled, isFalse);
+    expect(plan.rules.single.selector, const AllMemorizedSelector());
+    expect(plan.restDays.single.kind, const WeekdayRest(DateTime.monday));
+    expect(await PlanRepository(db).all(), hasLength(2));
+  });
+
+  testWidgets('without a plan offers setup or a preset', (tester) async {
+    final db = memoryDatabase();
+    await SettingsRepository(db).set(SettingKeys.onboardingDone, true);
+    await pumpApp(tester, db);
+    await openPlan(tester);
+
+    expect(find.text('لا خطة بعد'), findsOneWidget);
+    await tap(tester, find.text('اختر قالبًا'));
+    await tap(tester, find.text('للمبتدئ'));
+    final plan = (await PlanRepository(db).active())!;
+    expect(plan.rules, hasLength(3));
+    expect(
+      find.textContaining('الباقي: مرة كل ٣٠ يومًا', findRichText: true),
+      findsOneWidget,
+    );
+  });
+}

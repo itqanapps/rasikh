@@ -922,4 +922,487 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statsEstimateFar => 'المقدار الحالي صغير جدًا لتقدير قريب.';
+
+  @override
+  String get listAndSeparator => ' و';
+
+  @override
+  String get listAndLast => ' و';
+
+  @override
+  String get clauseJoin => '، و';
+
+  @override
+  String get cadenceDaily => 'كل يوم';
+
+  @override
+  String everyWeekdays(String days) {
+    return 'كل $days';
+  }
+
+  @override
+  String weekdayIndefinite(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'اثنين',
+      '2': 'ثلاثاء',
+      '3': 'أربعاء',
+      '4': 'خميس',
+      '5': 'جمعة',
+      '6': 'سبت',
+      '7': 'أحد',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String monthDaysPhrase(String days, String calendar) {
+    return 'يوم $days من كل شهر $calendar';
+  }
+
+  @override
+  String get calendarHijri => 'هجري';
+
+  @override
+  String get calendarGregorian => 'ميلادي';
+
+  @override
+  String get poolEstablished => 'كل المحفوظ الراسخ';
+
+  @override
+  String get poolAllMemorized => 'كل ما حفظته';
+
+  @override
+  String get poolEstablishedObject => 'المحفوظ الراسخ';
+
+  @override
+  String get poolAllObject => 'كل ما حفظته';
+
+  @override
+  String sizingCycle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دورة كل $n يومًا',
+      few: 'دورة كل $n أيام',
+      two: 'دورة كل يومين',
+      one: 'دورة كل يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sizingAmount(String pages) {
+    return '$pages في كل يوم مراجعة';
+  }
+
+  @override
+  String ruleNearSubtitle(String cadence) {
+    return '$cadence، مراجعة قريبة';
+  }
+
+  @override
+  String twoParts(String first, String second) {
+    return '$first، $second';
+  }
+
+  @override
+  String summaryReviseDays(String phrase) {
+    return 'راجع ما حفظته في $phrase';
+  }
+
+  @override
+  String summaryRevisePages(String phrase) {
+    return 'راجع $phrase حفظتها';
+  }
+
+  @override
+  String summaryMemorize(String amount) {
+    return 'احفظ نحو $amount';
+  }
+
+  @override
+  String summaryLabel(String text) {
+    return '$text:';
+  }
+
+  @override
+  String sentence(String text) {
+    return '$text.';
+  }
+
+  @override
+  String get summaryPoolEstablished => 'الباقي';
+
+  @override
+  String get summaryPoolAll => 'كل المحفوظ';
+
+  @override
+  String summaryCycle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مرة كل $n يومًا',
+      few: 'مرة كل $n أيام',
+      two: 'مرة كل يومين',
+      one: 'كل يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryAmount(String pages) {
+    return '$pages في كل يوم مراجعة';
+  }
+
+  @override
+  String summaryAbout(String pages) {
+    return 'نحو $pages يوميًا';
+  }
+
+  @override
+  String get summaryRest => 'راحة';
+
+  @override
+  String get summaryRestNewOnly => 'بلا حفظ جديد';
+
+  @override
+  String get summaryEmpty =>
+      'لا قواعد بعد. فعّل الحفظ الجديد أو أضف قاعدة مراجعة.';
+
+  @override
+  String dateSpan(String from, String to) {
+    return '$from إلى $to';
+  }
+
+  @override
+  String hijriDaySpan(String from, String to, String month) {
+    return '$from إلى $to $month';
+  }
+
+  @override
+  String get restWeekly => 'أسبوعي';
+
+  @override
+  String get restOnce => 'مرة واحدة';
+
+  @override
+  String get restMonthly => 'كل شهر';
+
+  @override
+  String get restYearly => 'كل سنة';
+
+  @override
+  String get missedShift => 'أزِح الجدول';
+
+  @override
+  String get missedShiftHint =>
+      'تكمل من حيث توقفت، وتنتهي الدورة لاحقًا قليلًا.';
+
+  @override
+  String get missedSpread => 'وزّع على بقية الدورة';
+
+  @override
+  String get missedSpreadHint =>
+      'يزيد مقدار الأيام القادمة قليلًا لتنتهي في موعدها.';
+
+  @override
+  String get missedSkip => 'تخطَّ';
+
+  @override
+  String get missedSkipHint => 'يُترك الجزء الفائت لهذه الدورة، وتمضي.';
+
+  @override
+  String get boundaryAyah => 'المقدار تمامًا';
+
+  @override
+  String get boundaryAyahHint => 'بلا تقريب، وقد ينتهي الورد وسط صفحة.';
+
+  @override
+  String get boundaryPage => 'نهاية الصفحة';
+
+  @override
+  String get boundaryPageHint => 'أقرب نهاية صفحة.';
+
+  @override
+  String get boundaryRub => 'نهاية الربع';
+
+  @override
+  String get boundaryRubHint => 'أقرب نهاية ربع حزب.';
+
+  @override
+  String get boundaryHizb => 'نهاية الحزب';
+
+  @override
+  String get boundaryHizbHint => 'أقرب نهاية حزب، فيتفاوت المقدار أكثر.';
+
+  @override
+  String get boundarySurah => 'نهاية السورة';
+
+  @override
+  String get boundarySurahHint =>
+      'أقرب نهاية سورة، والسور الطويلة تُقسم عند نهاية صفحة.';
+
+  @override
+  String previewDayEmpty(String date) {
+    return '$date: لا مهام';
+  }
+
+  @override
+  String previewDay(String date, String parts) {
+    return '$date: $parts';
+  }
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get planNewTitle => 'الحفظ الجديد';
+
+  @override
+  String get planNewSubtitle =>
+      'مقدار تقريبي نقترحه كل يوم. تسجّل بعدها ما حفظته فعلًا.';
+
+  @override
+  String get planNewEnabled => 'اقترح حفظًا جديدًا كل يوم';
+
+  @override
+  String get planNewAmount => 'المقدار اليومي المقترح';
+
+  @override
+  String get planNewOff => 'متوقف';
+
+  @override
+  String get planBoundaryTitle => 'حدود المقاطع';
+
+  @override
+  String get planBoundarySubtitle => 'أين ينتهي ورد المراجعة البعيدة كل يوم.';
+
+  @override
+  String get planBoundaryRow => 'أنهِ المقطع عند';
+
+  @override
+  String presetConfirmTitle(String name) {
+    return 'التبديل إلى «$name»؟';
+  }
+
+  @override
+  String get presetConfirmBody =>
+      'تُستبدل قواعد المراجعة ومقدار الحفظ بما في القالب. أيام الراحة تبقى، وسجلّك لا يتغير. ترى المعاينة قبل الحفظ.';
+
+  @override
+  String get presetConfirmAction => 'استبدال';
+
+  @override
+  String get presetSheetSubtitle => 'اختر قالبًا لتبدأ منه من جديد.';
+
+  @override
+  String get planRestAddTitle => 'أيام الراحة الأسبوعية';
+
+  @override
+  String get planRestAddSubtitle =>
+      'اختر أيامًا تتكرر كل أسبوع. وليوم واحد، اضغط عليه في شريط الأيام في «اليوم».';
+
+  @override
+  String get ruleAdd => 'إضافة قاعدة';
+
+  @override
+  String get restScopeAll => 'كل شيء';
+
+  @override
+  String get restScopeNewOnly => 'الحفظ فقط';
+
+  @override
+  String get restRemove => 'إزالة يوم الراحة';
+
+  @override
+  String get restAdd => 'إضافة يوم راحة';
+
+  @override
+  String planBasedOn(String name) {
+    return 'مبنية على «$name»';
+  }
+
+  @override
+  String get planPresets => 'القوالب';
+
+  @override
+  String get planRulesTitle => 'قواعد المراجعة';
+
+  @override
+  String get planRulesSubtitle => 'كل قاعدة تحدد ماذا تراجع، ومتى، وكم.';
+
+  @override
+  String get planRulesInfo =>
+      'القريبة لما حفظته حديثًا حتى يثبت. والبعيدة تدور على ما ثبت، فتمر عليه كله في المدة التي تختارها. ينتقل المحفوظ من القريبة إلى البعيدة تلقائيًا.';
+
+  @override
+  String planPreviewTitle(String days) {
+    return 'معاينة $days يومًا';
+  }
+
+  @override
+  String get planPreviewSubtitle =>
+      'حجم الورد المتوقع لكل يوم بحسب قواعدك. الأيام الفارغة أيام راحة أو بلا مهام.';
+
+  @override
+  String get planMissedTitle => 'إذا فاتتك مراجعة';
+
+  @override
+  String get planMissedSubtitle =>
+      'للمراجعة البعيدة فقط. الحفظ الجديد يكمل دائمًا من حيث توقفت.';
+
+  @override
+  String get planMissedInfo =>
+      'المراجعة القريبة تتبع آخر ما حفظته، فلا يتراكم منها شيء. وما فاتك منها يبقى «قيد التثبيت» في الخريطة حتى تراجعه.';
+
+  @override
+  String get planRestSubtitle =>
+      'لكل يوم راحة أن يوقف كل شيء، أو الحفظ الجديد فقط.';
+
+  @override
+  String get planUnsaved =>
+      'تغييرات غير محفوظة. تسري من اليوم، وسجلّك السابق لا يتغير.';
+
+  @override
+  String get planSaved => 'حُفظت الخطة.';
+
+  @override
+  String get planSave => 'حفظ التغييرات';
+
+  @override
+  String get planDiscard => 'تجاهل';
+
+  @override
+  String get planPickPreset => 'اختر قالبًا';
+
+  @override
+  String get ruleNewTitle => 'قاعدة جديدة';
+
+  @override
+  String get ruleEditTitle => 'قاعدة مراجعة';
+
+  @override
+  String get ruleStepWhat => 'أولًا: ماذا تراجع؟';
+
+  @override
+  String get ruleStepWhatInfo =>
+      '«أيام حفظت فيها» تتجاهل أيام الراحة والانقطاع، فتبقى المراجعة على آخر ما حفظته مهما طال الغياب. «أيام من التقويم» تعدّ كل يوم، فإن غبت أسبوعًا لم يبقَ فيها شيء.';
+
+  @override
+  String get ruleStepWhen => 'ثانيًا: متى؟';
+
+  @override
+  String get ruleStepHowMuch => 'ثالثًا: كم؟';
+
+  @override
+  String get ruleStepHowMuchInfo =>
+      '«مدة الدورة»: تحدد عدد الأيام ونحسب المقدار اليومي. «مقدار يومي»: تحدد الصفحات ونحسب طول الدورة.';
+
+  @override
+  String get ruleIncomplete => 'أكمل الاختيار لحفظ القاعدة.';
+
+  @override
+  String get ruleSave => 'حفظ القاعدة';
+
+  @override
+  String get ruleDelete => 'حذف';
+
+  @override
+  String ruleRotationSentence(String pool, String sizing) {
+    return 'راجع $pool بالتناوب، $sizing';
+  }
+
+  @override
+  String get ruleSizingEmpty =>
+      'لا محفوظ في هذه المجموعة بعد، فلا مهام لها حتى تحفظ أو تحدد ما تحفظه.';
+
+  @override
+  String ruleSizingPerDay(String perDay, String pool) {
+    return 'نحو $perDay في كل يوم مراجعة، من $pool في المجموعة.';
+  }
+
+  @override
+  String ruleSizingCycle(int count, String pool, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نحو دورة كاملة كل $n يومًا، من $pool في المجموعة.',
+      few: 'نحو دورة كاملة كل $n أيام، من $pool في المجموعة.',
+      two: 'نحو دورة كاملة كل يومين، من $pool في المجموعة.',
+      one: 'دورة كاملة كل يوم، من $pool في المجموعة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ruleSizingByCycle => 'مدة الدورة';
+
+  @override
+  String get ruleSizingByAmount => 'مقدار يومي';
+
+  @override
+  String get ruleCycleDays => 'أيام الدورة';
+
+  @override
+  String get rulePagesPerDay => 'صفحات يوميًا';
+
+  @override
+  String get selMemDays => 'آخر … أيام حفظت فيها';
+
+  @override
+  String get selMemDaysHint =>
+      'تُعدّ أيام الحفظ فقط. أيام الراحة والانقطاع لا تُحسب.';
+
+  @override
+  String get selCalDays => 'آخر … أيام من التقويم';
+
+  @override
+  String get selCalDaysHint => 'تُعدّ كل الأيام، حفظت فيها أم لم تحفظ.';
+
+  @override
+  String get selLastPages => 'آخر … صفحات حفظتها';
+
+  @override
+  String get selLastPagesHint => 'بالمقدار لا بالأيام.';
+
+  @override
+  String get selEstablishedHint => 'ما تجاوز المراجعة القريبة وثبت.';
+
+  @override
+  String get selAllHint => 'القديم والجديد معًا.';
+
+  @override
+  String get selFixedRange => 'مقطع محدد';
+
+  @override
+  String get selFixedRangeHint => 'سور أو أجزاء تختارها.';
+
+  @override
+  String get selFixedRangeAdd => 'إضافة مقطع';
+
+  @override
+  String get selCount => 'العدد';
+
+  @override
+  String get cadenceWeekdays => 'أيام الأسبوع';
+
+  @override
+  String get cadenceMonthDays => 'أيام الشهر';
+
+  @override
+  String get cadenceMonthDaysNone => 'اختر أيامًا من الشهر';
+
+  @override
+  String get cadenceMonthDaysTitle => 'أيام من الشهر';
+
+  @override
+  String get cadenceMonthDaysSubtitle =>
+      'اليوم الذي لا يحتويه شهر ما لا يُحسب فيه.';
+
+  @override
+  String get calendarHijriName => 'هجري';
+
+  @override
+  String get calendarGregorianName => 'ميلادي';
 }

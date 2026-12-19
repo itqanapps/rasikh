@@ -1223,5 +1223,674 @@
   "statsEstimateFar": "المقدار الحالي صغير جدًا لتقدير قريب.",
   "@statsEstimateFar": {
     "description": "Estimate too far away."
+  },
+  "listAndSeparator": " و",
+  "@listAndSeparator": {
+    "description": "Joins items of a short list (not the last), e.g. weekdays."
+  },
+  "listAndLast": " و",
+  "@listAndLast": {
+    "description": "Joins the last item of a short list."
+  },
+  "clauseJoin": "، و",
+  "@clauseJoin": {
+    "description": "Joins clauses of a summary sentence."
+  },
+  "cadenceDaily": "كل يوم",
+  "@cadenceDaily": {
+    "description": "Cadence: every day."
+  },
+  "everyWeekdays": "كل {days}",
+  "@everyWeekdays": {
+    "description": "Cadence or rest on weekdays; days is a joined list of weekday names (indefinite).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayIndefinite": "{day, select, 1{اثنين} 2{ثلاثاء} 3{أربعاء} 4{خميس} 5{جمعة} 6{سبت} 7{أحد} other{}}",
+  "@weekdayIndefinite": {
+    "description": "Weekday name after «كل» (ISO number).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "monthDaysPhrase": "يوم {days} من كل شهر {calendar}",
+  "@monthDaysPhrase": {
+    "description": "Cadence on days of the month; days are formatted.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "calendar": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarHijri": "هجري",
+  "@calendarHijri": {
+    "description": "Adjective for a Hijri month."
+  },
+  "calendarGregorian": "ميلادي",
+  "@calendarGregorian": {
+    "description": "Adjective for a Gregorian month."
+  },
+  "poolEstablished": "كل المحفوظ الراسخ",
+  "@poolEstablished": {
+    "description": "Rotation pool: established material."
+  },
+  "poolAllMemorized": "كل ما حفظته",
+  "@poolAllMemorized": {
+    "description": "Rotation pool: all memorized."
+  },
+  "poolEstablishedObject": "المحفوظ الراسخ",
+  "@poolEstablishedObject": {
+    "description": "Rotation pool as an object in a sentence."
+  },
+  "poolAllObject": "كل ما حفظته",
+  "@poolAllObject": {
+    "description": "Rotation pool as an object in a sentence."
+  },
+  "sizingCycle": "{count, plural, =1{دورة كل يوم} =2{دورة كل يومين} few{دورة كل {n} أيام} other{دورة كل {n} يومًا}}",
+  "@sizingCycle": {
+    "description": "Rotation sizing: cycle length; n is formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sizingAmount": "{pages} في كل يوم مراجعة",
+  "@sizingAmount": {
+    "description": "Rotation sizing: daily amount (formatted pages).",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleNearSubtitle": "{cadence}، مراجعة قريبة",
+  "@ruleNearSubtitle": {
+    "description": "Rule row subtitle of a near rule.",
+    "placeholders": {
+      "cadence": {
+        "type": "String"
+      }
+    }
+  },
+  "twoParts": "{first}، {second}",
+  "@twoParts": {
+    "description": "Two parts of a phrase.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryReviseDays": "راجع ما حفظته في {phrase}",
+  "@summaryReviseDays": {
+    "description": "Summary clause for a near rule by days; phrase like «آخر ٣ أيام حفظ».",
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryRevisePages": "راجع {phrase} حفظتها",
+  "@summaryRevisePages": {
+    "description": "Summary clause for a near rule by pages; phrase like «آخر ٢٠ صفحة».",
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryMemorize": "احفظ نحو {amount}",
+  "@summaryMemorize": {
+    "description": "Summary clause: new memorization amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryLabel": "{text}:",
+  "@summaryLabel": {
+    "description": "Bold label at the start of a summary line.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "sentence": "{text}.",
+  "@sentence": {
+    "description": "Ends a sentence.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryPoolEstablished": "الباقي",
+  "@summaryPoolEstablished": {
+    "description": "Summary label of an established-material rotation."
+  },
+  "summaryPoolAll": "كل المحفوظ",
+  "@summaryPoolAll": {
+    "description": "Summary label of an all-memorized rotation."
+  },
+  "summaryCycle": "{count, plural, =1{كل يوم} =2{مرة كل يومين} few{مرة كل {n} أيام} other{مرة كل {n} يومًا}}",
+  "@summaryCycle": {
+    "description": "Summary: rotation cycle; n is formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryAmount": "{pages} في كل يوم مراجعة",
+  "@summaryAmount": {
+    "description": "Summary: rotation daily amount.",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryAbout": "نحو {pages} يوميًا",
+  "@summaryAbout": {
+    "description": "Summary: computed daily amount of a rotation.",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryRest": "راحة",
+  "@summaryRest": {
+    "description": "Summary: weekly rest."
+  },
+  "summaryRestNewOnly": "بلا حفظ جديد",
+  "@summaryRestNewOnly": {
+    "description": "Summary: weekly rest from new memorization only."
+  },
+  "summaryEmpty": "لا قواعد بعد. فعّل الحفظ الجديد أو أضف قاعدة مراجعة.",
+  "@summaryEmpty": {
+    "description": "Summary of an empty plan."
+  },
+  "dateSpan": "{from} إلى {to}",
+  "@dateSpan": {
+    "description": "A span of two dates.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriDaySpan": "{from} إلى {to} {month}",
+  "@hijriDaySpan": {
+    "description": "Days of a Hijri month every year.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "restWeekly": "أسبوعي",
+  "@restWeekly": {
+    "description": "Rest-day repeat: weekly."
+  },
+  "restOnce": "مرة واحدة",
+  "@restOnce": {
+    "description": "Rest-day repeat: one-off."
+  },
+  "restMonthly": "كل شهر",
+  "@restMonthly": {
+    "description": "Rest-day repeat: monthly."
+  },
+  "restYearly": "كل سنة",
+  "@restYearly": {
+    "description": "Rest-day repeat: yearly."
+  },
+  "missedShift": "أزِح الجدول",
+  "@missedShift": {
+    "description": "Missed-day policy: shift."
+  },
+  "missedShiftHint": "تكمل من حيث توقفت، وتنتهي الدورة لاحقًا قليلًا.",
+  "@missedShiftHint": {
+    "description": "Missed-day policy hint."
+  },
+  "missedSpread": "وزّع على بقية الدورة",
+  "@missedSpread": {
+    "description": "Missed-day policy: spread."
+  },
+  "missedSpreadHint": "يزيد مقدار الأيام القادمة قليلًا لتنتهي في موعدها.",
+  "@missedSpreadHint": {
+    "description": "Missed-day policy hint."
+  },
+  "missedSkip": "تخطَّ",
+  "@missedSkip": {
+    "description": "Missed-day policy: skip."
+  },
+  "missedSkipHint": "يُترك الجزء الفائت لهذه الدورة، وتمضي.",
+  "@missedSkipHint": {
+    "description": "Missed-day policy hint."
+  },
+  "boundaryAyah": "المقدار تمامًا",
+  "@boundaryAyah": {
+    "description": "Boundary: no snapping."
+  },
+  "boundaryAyahHint": "بلا تقريب، وقد ينتهي الورد وسط صفحة.",
+  "@boundaryAyahHint": {
+    "description": "Boundary hint."
+  },
+  "boundaryPage": "نهاية الصفحة",
+  "@boundaryPage": {
+    "description": "Boundary: page."
+  },
+  "boundaryPageHint": "أقرب نهاية صفحة.",
+  "@boundaryPageHint": {
+    "description": "Boundary hint."
+  },
+  "boundaryRub": "نهاية الربع",
+  "@boundaryRub": {
+    "description": "Boundary: rub."
+  },
+  "boundaryRubHint": "أقرب نهاية ربع حزب.",
+  "@boundaryRubHint": {
+    "description": "Boundary hint."
+  },
+  "boundaryHizb": "نهاية الحزب",
+  "@boundaryHizb": {
+    "description": "Boundary: hizb."
+  },
+  "boundaryHizbHint": "أقرب نهاية حزب، فيتفاوت المقدار أكثر.",
+  "@boundaryHizbHint": {
+    "description": "Boundary hint."
+  },
+  "boundarySurah": "نهاية السورة",
+  "@boundarySurah": {
+    "description": "Boundary: surah."
+  },
+  "boundarySurahHint": "أقرب نهاية سورة، والسور الطويلة تُقسم عند نهاية صفحة.",
+  "@boundarySurahHint": {
+    "description": "Boundary hint."
+  },
+  "previewDayEmpty": "{date}: لا مهام",
+  "@previewDayEmpty": {
+    "description": "Accessible label of an empty preview day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "previewDay": "{date}: {parts}",
+  "@previewDay": {
+    "description": "Accessible label of a preview day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "done": "تم",
+  "@done": {
+    "description": "Closes a sheet after changes."
+  },
+  "planNewTitle": "الحفظ الجديد",
+  "@planNewTitle": {
+    "description": "Plan section title."
+  },
+  "planNewSubtitle": "مقدار تقريبي نقترحه كل يوم. تسجّل بعدها ما حفظته فعلًا.",
+  "@planNewSubtitle": {
+    "description": "Plan section subtitle."
+  },
+  "planNewEnabled": "اقترح حفظًا جديدًا كل يوم",
+  "@planNewEnabled": {
+    "description": "Switch in the new memorization sheet."
+  },
+  "planNewAmount": "المقدار اليومي المقترح",
+  "@planNewAmount": {
+    "description": "Plan row."
+  },
+  "planNewOff": "متوقف",
+  "@planNewOff": {
+    "description": "Plan row value when new memorization is off."
+  },
+  "planBoundaryTitle": "حدود المقاطع",
+  "@planBoundaryTitle": {
+    "description": "Plan section title."
+  },
+  "planBoundarySubtitle": "أين ينتهي ورد المراجعة البعيدة كل يوم.",
+  "@planBoundarySubtitle": {
+    "description": "Plan section subtitle."
+  },
+  "planBoundaryRow": "أنهِ المقطع عند",
+  "@planBoundaryRow": {
+    "description": "Plan row."
+  },
+  "presetConfirmTitle": "التبديل إلى «{name}»؟",
+  "@presetConfirmTitle": {
+    "description": "Preset change confirmation title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetConfirmBody": "تُستبدل قواعد المراجعة ومقدار الحفظ بما في القالب. أيام الراحة تبقى، وسجلّك لا يتغير. ترى المعاينة قبل الحفظ.",
+  "@presetConfirmBody": {
+    "description": "Preset change confirmation body."
+  },
+  "presetConfirmAction": "استبدال",
+  "@presetConfirmAction": {
+    "description": "Preset change confirmation button."
+  },
+  "presetSheetSubtitle": "اختر قالبًا لتبدأ منه من جديد.",
+  "@presetSheetSubtitle": {
+    "description": "Preset sheet subtitle in Plan."
+  },
+  "planRestAddTitle": "أيام الراحة الأسبوعية",
+  "@planRestAddTitle": {
+    "description": "Rest weekday sheet title."
+  },
+  "planRestAddSubtitle": "اختر أيامًا تتكرر كل أسبوع. وليوم واحد، اضغط عليه في شريط الأيام في «اليوم».",
+  "@planRestAddSubtitle": {
+    "description": "Rest weekday sheet subtitle."
+  },
+  "ruleAdd": "إضافة قاعدة",
+  "@ruleAdd": {
+    "description": "Adds a revision rule."
+  },
+  "restScopeAll": "كل شيء",
+  "@restScopeAll": {
+    "description": "Rest scope: pause everything."
+  },
+  "restScopeNewOnly": "الحفظ فقط",
+  "@restScopeNewOnly": {
+    "description": "Rest scope: pause new memorization only."
+  },
+  "restRemove": "إزالة يوم الراحة",
+  "@restRemove": {
+    "description": "Tooltip of the remove button."
+  },
+  "restAdd": "إضافة يوم راحة",
+  "@restAdd": {
+    "description": "Adds rest days."
+  },
+  "planBasedOn": "مبنية على «{name}»",
+  "@planBasedOn": {
+    "description": "Plan header subtitle with the plan name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planPresets": "القوالب",
+  "@planPresets": {
+    "description": "Opens the preset picker."
+  },
+  "planRulesTitle": "قواعد المراجعة",
+  "@planRulesTitle": {
+    "description": "Plan section title."
+  },
+  "planRulesSubtitle": "كل قاعدة تحدد ماذا تراجع، ومتى، وكم.",
+  "@planRulesSubtitle": {
+    "description": "Plan section subtitle."
+  },
+  "planRulesInfo": "القريبة لما حفظته حديثًا حتى يثبت. والبعيدة تدور على ما ثبت، فتمر عليه كله في المدة التي تختارها. ينتقل المحفوظ من القريبة إلى البعيدة تلقائيًا.",
+  "@planRulesInfo": {
+    "description": "Info tip on rules."
+  },
+  "planPreviewTitle": "معاينة {days} يومًا",
+  "@planPreviewTitle": {
+    "description": "Plan section title; days is formatted (14).",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "planPreviewSubtitle": "حجم الورد المتوقع لكل يوم بحسب قواعدك. الأيام الفارغة أيام راحة أو بلا مهام.",
+  "@planPreviewSubtitle": {
+    "description": "Plan section subtitle."
+  },
+  "planMissedTitle": "إذا فاتتك مراجعة",
+  "@planMissedTitle": {
+    "description": "Plan section title."
+  },
+  "planMissedSubtitle": "للمراجعة البعيدة فقط. الحفظ الجديد يكمل دائمًا من حيث توقفت.",
+  "@planMissedSubtitle": {
+    "description": "Plan section subtitle."
+  },
+  "planMissedInfo": "المراجعة القريبة تتبع آخر ما حفظته، فلا يتراكم منها شيء. وما فاتك منها يبقى «قيد التثبيت» في الخريطة حتى تراجعه.",
+  "@planMissedInfo": {
+    "description": "Info tip on the missed-day policy."
+  },
+  "planRestSubtitle": "لكل يوم راحة أن يوقف كل شيء، أو الحفظ الجديد فقط.",
+  "@planRestSubtitle": {
+    "description": "Plan section subtitle."
+  },
+  "planUnsaved": "تغييرات غير محفوظة. تسري من اليوم، وسجلّك السابق لا يتغير.",
+  "@planUnsaved": {
+    "description": "Save bar note."
+  },
+  "planSaved": "حُفظت الخطة.",
+  "@planSaved": {
+    "description": "Snack bar after saving the plan."
+  },
+  "planSave": "حفظ التغييرات",
+  "@planSave": {
+    "description": "Save bar button."
+  },
+  "planDiscard": "تجاهل",
+  "@planDiscard": {
+    "description": "Save bar button."
+  },
+  "planPickPreset": "اختر قالبًا",
+  "@planPickPreset": {
+    "description": "No-plan action: pick a preset."
+  },
+  "ruleNewTitle": "قاعدة جديدة",
+  "@ruleNewTitle": {
+    "description": "Rule editor title for a new rule."
+  },
+  "ruleEditTitle": "قاعدة مراجعة",
+  "@ruleEditTitle": {
+    "description": "Rule editor title."
+  },
+  "ruleStepWhat": "أولًا: ماذا تراجع؟",
+  "@ruleStepWhat": {
+    "description": "Rule editor step 1."
+  },
+  "ruleStepWhatInfo": "«أيام حفظت فيها» تتجاهل أيام الراحة والانقطاع، فتبقى المراجعة على آخر ما حفظته مهما طال الغياب. «أيام من التقويم» تعدّ كل يوم، فإن غبت أسبوعًا لم يبقَ فيها شيء.",
+  "@ruleStepWhatInfo": {
+    "description": "Info tip on selectors."
+  },
+  "ruleStepWhen": "ثانيًا: متى؟",
+  "@ruleStepWhen": {
+    "description": "Rule editor step 2."
+  },
+  "ruleStepHowMuch": "ثالثًا: كم؟",
+  "@ruleStepHowMuch": {
+    "description": "Rule editor step 3."
+  },
+  "ruleStepHowMuchInfo": "«مدة الدورة»: تحدد عدد الأيام ونحسب المقدار اليومي. «مقدار يومي»: تحدد الصفحات ونحسب طول الدورة.",
+  "@ruleStepHowMuchInfo": {
+    "description": "Info tip on sizing."
+  },
+  "ruleIncomplete": "أكمل الاختيار لحفظ القاعدة.",
+  "@ruleIncomplete": {
+    "description": "Rule editor footer when invalid."
+  },
+  "ruleSave": "حفظ القاعدة",
+  "@ruleSave": {
+    "description": "Rule editor button."
+  },
+  "ruleDelete": "حذف",
+  "@ruleDelete": {
+    "description": "Rule editor delete button."
+  },
+  "ruleRotationSentence": "راجع {pool} بالتناوب، {sizing}",
+  "@ruleRotationSentence": {
+    "description": "Rule editor summary of a rotation rule.",
+    "placeholders": {
+      "pool": {
+        "type": "String"
+      },
+      "sizing": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSizingEmpty": "لا محفوظ في هذه المجموعة بعد، فلا مهام لها حتى تحفظ أو تحدد ما تحفظه.",
+  "@ruleSizingEmpty": {
+    "description": "Rule editor hint with an empty pool."
+  },
+  "ruleSizingPerDay": "نحو {perDay} في كل يوم مراجعة، من {pool} في المجموعة.",
+  "@ruleSizingPerDay": {
+    "description": "Rule editor computed daily amount.",
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "pool": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSizingCycle": "{count, plural, =1{دورة كاملة كل يوم، من {pool} في المجموعة.} =2{نحو دورة كاملة كل يومين، من {pool} في المجموعة.} few{نحو دورة كاملة كل {n} أيام، من {pool} في المجموعة.} other{نحو دورة كاملة كل {n} يومًا، من {pool} في المجموعة.}}",
+  "@ruleSizingCycle": {
+    "description": "Rule editor computed cycle length; n is formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pool": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSizingByCycle": "مدة الدورة",
+  "@ruleSizingByCycle": {
+    "description": "Sizing segment."
+  },
+  "ruleSizingByAmount": "مقدار يومي",
+  "@ruleSizingByAmount": {
+    "description": "Sizing segment."
+  },
+  "ruleCycleDays": "أيام الدورة",
+  "@ruleCycleDays": {
+    "description": "Stepper label."
+  },
+  "rulePagesPerDay": "صفحات يوميًا",
+  "@rulePagesPerDay": {
+    "description": "Stepper label."
+  },
+  "selMemDays": "آخر … أيام حفظت فيها",
+  "@selMemDays": {
+    "description": "Selector option."
+  },
+  "selMemDaysHint": "تُعدّ أيام الحفظ فقط. أيام الراحة والانقطاع لا تُحسب.",
+  "@selMemDaysHint": {
+    "description": "Selector hint."
+  },
+  "selCalDays": "آخر … أيام من التقويم",
+  "@selCalDays": {
+    "description": "Selector option."
+  },
+  "selCalDaysHint": "تُعدّ كل الأيام، حفظت فيها أم لم تحفظ.",
+  "@selCalDaysHint": {
+    "description": "Selector hint."
+  },
+  "selLastPages": "آخر … صفحات حفظتها",
+  "@selLastPages": {
+    "description": "Selector option."
+  },
+  "selLastPagesHint": "بالمقدار لا بالأيام.",
+  "@selLastPagesHint": {
+    "description": "Selector hint."
+  },
+  "selEstablishedHint": "ما تجاوز المراجعة القريبة وثبت.",
+  "@selEstablishedHint": {
+    "description": "Selector hint."
+  },
+  "selAllHint": "القديم والجديد معًا.",
+  "@selAllHint": {
+    "description": "Selector hint."
+  },
+  "selFixedRange": "مقطع محدد",
+  "@selFixedRange": {
+    "description": "Selector option."
+  },
+  "selFixedRangeHint": "سور أو أجزاء تختارها.",
+  "@selFixedRangeHint": {
+    "description": "Selector hint."
+  },
+  "selFixedRangeAdd": "إضافة مقطع",
+  "@selFixedRangeAdd": {
+    "description": "Adds a range to a fixed-range rule."
+  },
+  "selCount": "العدد",
+  "@selCount": {
+    "description": "Stepper label for N."
+  },
+  "cadenceWeekdays": "أيام الأسبوع",
+  "@cadenceWeekdays": {
+    "description": "Cadence segment."
+  },
+  "cadenceMonthDays": "أيام الشهر",
+  "@cadenceMonthDays": {
+    "description": "Cadence segment."
+  },
+  "cadenceMonthDaysNone": "اختر أيامًا من الشهر",
+  "@cadenceMonthDaysNone": {
+    "description": "Month days row when empty."
+  },
+  "cadenceMonthDaysTitle": "أيام من الشهر",
+  "@cadenceMonthDaysTitle": {
+    "description": "Month days sheet title."
+  },
+  "cadenceMonthDaysSubtitle": "اليوم الذي لا يحتويه شهر ما لا يُحسب فيه.",
+  "@cadenceMonthDaysSubtitle": {
+    "description": "Month days sheet subtitle."
+  },
+  "calendarHijriName": "هجري",
+  "@calendarHijriName": {
+    "description": "Calendar choice."
+  },
+  "calendarGregorianName": "ميلادي",
+  "@calendarGregorianName": {
+    "description": "Calendar choice."
   }
 }

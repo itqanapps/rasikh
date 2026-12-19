@@ -900,4 +900,485 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get statsEstimateFar =>
       'The current amount is too small for a meaningful estimate.';
+
+  @override
+  String get listAndSeparator => ', ';
+
+  @override
+  String get listAndLast => ' and ';
+
+  @override
+  String get clauseJoin => ', and ';
+
+  @override
+  String get cadenceDaily => 'Every day';
+
+  @override
+  String everyWeekdays(String days) {
+    return 'Every $days';
+  }
+
+  @override
+  String weekdayIndefinite(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'Monday',
+      '2': 'Tuesday',
+      '3': 'Wednesday',
+      '4': 'Thursday',
+      '5': 'Friday',
+      '6': 'Saturday',
+      '7': 'Sunday',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String monthDaysPhrase(String days, String calendar) {
+    return 'On day $days of every $calendar month';
+  }
+
+  @override
+  String get calendarHijri => 'Hijri';
+
+  @override
+  String get calendarGregorian => 'Gregorian';
+
+  @override
+  String get poolEstablished => 'All established material';
+
+  @override
+  String get poolAllMemorized => 'Everything you memorized';
+
+  @override
+  String get poolEstablishedObject => 'established material';
+
+  @override
+  String get poolAllObject => 'everything you memorized';
+
+  @override
+  String sizingCycle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'a cycle every $n days',
+      one: 'a cycle every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sizingAmount(String pages) {
+    return '$pages on each revision day';
+  }
+
+  @override
+  String ruleNearSubtitle(String cadence) {
+    return '$cadence, near revision';
+  }
+
+  @override
+  String twoParts(String first, String second) {
+    return '$first, $second';
+  }
+
+  @override
+  String summaryReviseDays(String phrase) {
+    return 'revise what you memorized in the $phrase';
+  }
+
+  @override
+  String summaryRevisePages(String phrase) {
+    return 'revise the $phrase you memorized';
+  }
+
+  @override
+  String summaryMemorize(String amount) {
+    return 'memorize about $amount';
+  }
+
+  @override
+  String summaryLabel(String text) {
+    return '$text:';
+  }
+
+  @override
+  String sentence(String text) {
+    return '$text.';
+  }
+
+  @override
+  String get summaryPoolEstablished => 'Everything else';
+
+  @override
+  String get summaryPoolAll => 'Everything memorized';
+
+  @override
+  String summaryCycle(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'once every $n days',
+      one: 'every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryAmount(String pages) {
+    return '$pages on each revision day';
+  }
+
+  @override
+  String summaryAbout(String pages) {
+    return 'about $pages a day';
+  }
+
+  @override
+  String get summaryRest => 'rest';
+
+  @override
+  String get summaryRestNewOnly => 'no new memorization';
+
+  @override
+  String get summaryEmpty =>
+      'No rules yet. Turn on new memorization or add a revision rule.';
+
+  @override
+  String dateSpan(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String hijriDaySpan(String from, String to, String month) {
+    return '$from to $to $month';
+  }
+
+  @override
+  String get restWeekly => 'Weekly';
+
+  @override
+  String get restOnce => 'Once';
+
+  @override
+  String get restMonthly => 'Monthly';
+
+  @override
+  String get restYearly => 'Yearly';
+
+  @override
+  String get missedShift => 'Shift the schedule';
+
+  @override
+  String get missedShiftHint =>
+      'Continue where you stopped; the cycle ends a little later.';
+
+  @override
+  String get missedSpread => 'Spread over the rest of the cycle';
+
+  @override
+  String get missedSpreadHint =>
+      'The coming days get a little more so the cycle ends on time.';
+
+  @override
+  String get missedSkip => 'Skip';
+
+  @override
+  String get missedSkipHint =>
+      'The missed part is left for this cycle, and you move on.';
+
+  @override
+  String get boundaryAyah => 'The exact amount';
+
+  @override
+  String get boundaryAyahHint => 'No rounding; a portion may end mid-page.';
+
+  @override
+  String get boundaryPage => 'End of a page';
+
+  @override
+  String get boundaryPageHint => 'The nearest page end.';
+
+  @override
+  String get boundaryRub => 'End of a quarter hizb';
+
+  @override
+  String get boundaryRubHint => 'The nearest end of a quarter hizb.';
+
+  @override
+  String get boundaryHizb => 'End of a hizb';
+
+  @override
+  String get boundaryHizbHint => 'The nearest hizb end, so amounts vary more.';
+
+  @override
+  String get boundarySurah => 'End of a surah';
+
+  @override
+  String get boundarySurahHint =>
+      'The nearest surah end; long surahs split at a page end.';
+
+  @override
+  String previewDayEmpty(String date) {
+    return '$date: nothing planned';
+  }
+
+  @override
+  String previewDay(String date, String parts) {
+    return '$date: $parts';
+  }
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get planNewTitle => 'New memorization';
+
+  @override
+  String get planNewSubtitle =>
+      'An approximate amount suggested each day. You then record what you actually memorized.';
+
+  @override
+  String get planNewEnabled => 'Suggest new memorization every day';
+
+  @override
+  String get planNewAmount => 'Suggested daily amount';
+
+  @override
+  String get planNewOff => 'Off';
+
+  @override
+  String get planBoundaryTitle => 'Where portions end';
+
+  @override
+  String get planBoundarySubtitle =>
+      'Where each day\'s far revision portion ends.';
+
+  @override
+  String get planBoundaryRow => 'End portions at';
+
+  @override
+  String presetConfirmTitle(String name) {
+    return 'Switch to \"$name\"?';
+  }
+
+  @override
+  String get presetConfirmBody =>
+      'Your revision rules and new memorization amount are replaced by the preset. Rest days stay, and your history does not change. You see a preview before saving.';
+
+  @override
+  String get presetConfirmAction => 'Replace';
+
+  @override
+  String get presetSheetSubtitle => 'Pick a preset to start over from.';
+
+  @override
+  String get planRestAddTitle => 'Weekly rest days';
+
+  @override
+  String get planRestAddSubtitle =>
+      'Pick days that repeat every week. For a single day, tap it in the day strip on Today.';
+
+  @override
+  String get ruleAdd => 'Add a rule';
+
+  @override
+  String get restScopeAll => 'Everything';
+
+  @override
+  String get restScopeNewOnly => 'New only';
+
+  @override
+  String get restRemove => 'Remove rest day';
+
+  @override
+  String get restAdd => 'Add a rest day';
+
+  @override
+  String planBasedOn(String name) {
+    return 'Based on \"$name\"';
+  }
+
+  @override
+  String get planPresets => 'Presets';
+
+  @override
+  String get planRulesTitle => 'Revision rules';
+
+  @override
+  String get planRulesSubtitle =>
+      'Each rule sets what to revise, when, and how much.';
+
+  @override
+  String get planRulesInfo =>
+      'Near revision is for what you memorized recently, until it settles. Far revision rotates over settled material, covering it all in the time you choose. Material moves from near to far automatically.';
+
+  @override
+  String planPreviewTitle(String days) {
+    return '$days-day preview';
+  }
+
+  @override
+  String get planPreviewSubtitle =>
+      'The expected size of each day\'s portion under your rules. Empty days are rest days or have nothing planned.';
+
+  @override
+  String get planMissedTitle => 'If you miss a revision';
+
+  @override
+  String get planMissedSubtitle =>
+      'For far revision only. New memorization always continues where you stopped.';
+
+  @override
+  String get planMissedInfo =>
+      'Near revision follows what you memorized last, so nothing piles up. What you miss stays \"consolidating\" on the map until you revise it.';
+
+  @override
+  String get planRestSubtitle =>
+      'Each rest day pauses everything, or only new memorization.';
+
+  @override
+  String get planUnsaved =>
+      'Unsaved changes. They apply from today; your past history stays as it is.';
+
+  @override
+  String get planSaved => 'Plan saved.';
+
+  @override
+  String get planSave => 'Save changes';
+
+  @override
+  String get planDiscard => 'Discard';
+
+  @override
+  String get planPickPreset => 'Pick a preset';
+
+  @override
+  String get ruleNewTitle => 'New rule';
+
+  @override
+  String get ruleEditTitle => 'Revision rule';
+
+  @override
+  String get ruleStepWhat => 'First: what to revise?';
+
+  @override
+  String get ruleStepWhatInfo =>
+      '\"Days you memorized on\" skips rest days and breaks, so revision stays on what you memorized last however long you were away. \"Calendar days\" counts every day, so after a week away nothing is left in it.';
+
+  @override
+  String get ruleStepWhen => 'Second: when?';
+
+  @override
+  String get ruleStepHowMuch => 'Third: how much?';
+
+  @override
+  String get ruleStepHowMuchInfo =>
+      '\"Cycle length\": you set the days and we work out the daily amount. \"Daily amount\": you set the pages and we work out the cycle length.';
+
+  @override
+  String get ruleIncomplete => 'Complete your choices to save the rule.';
+
+  @override
+  String get ruleSave => 'Save rule';
+
+  @override
+  String get ruleDelete => 'Delete';
+
+  @override
+  String ruleRotationSentence(String pool, String sizing) {
+    return 'revise $pool in rotation, $sizing';
+  }
+
+  @override
+  String get ruleSizingEmpty =>
+      'Nothing memorized in this group yet, so it has no tasks until you memorize or mark what you know.';
+
+  @override
+  String ruleSizingPerDay(String perDay, String pool) {
+    return 'About $perDay on each revision day, out of $pool in the group.';
+  }
+
+  @override
+  String ruleSizingCycle(int count, String pool, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A full cycle about every $n days, out of $pool in the group.',
+      one: 'A full cycle every day, out of $pool in the group.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ruleSizingByCycle => 'Cycle length';
+
+  @override
+  String get ruleSizingByAmount => 'Daily amount';
+
+  @override
+  String get ruleCycleDays => 'Days per cycle';
+
+  @override
+  String get rulePagesPerDay => 'Pages a day';
+
+  @override
+  String get selMemDays => 'Last … days you memorized on';
+
+  @override
+  String get selMemDaysHint =>
+      'Only days you memorized on count. Rest days and breaks do not.';
+
+  @override
+  String get selCalDays => 'Last … calendar days';
+
+  @override
+  String get selCalDaysHint =>
+      'Every day counts, whether you memorized or not.';
+
+  @override
+  String get selLastPages => 'Last … pages you memorized';
+
+  @override
+  String get selLastPagesHint => 'By amount, not by days.';
+
+  @override
+  String get selEstablishedHint => 'What has left near revision and settled.';
+
+  @override
+  String get selAllHint => 'Old and new together.';
+
+  @override
+  String get selFixedRange => 'A specific part';
+
+  @override
+  String get selFixedRangeHint => 'Surahs or parts you choose.';
+
+  @override
+  String get selFixedRangeAdd => 'Add a range';
+
+  @override
+  String get selCount => 'Count';
+
+  @override
+  String get cadenceWeekdays => 'Weekdays';
+
+  @override
+  String get cadenceMonthDays => 'Month days';
+
+  @override
+  String get cadenceMonthDaysNone => 'Pick days of the month';
+
+  @override
+  String get cadenceMonthDaysTitle => 'Days of the month';
+
+  @override
+  String get cadenceMonthDaysSubtitle =>
+      'A day a month does not have is skipped that month.';
+
+  @override
+  String get calendarHijriName => 'Hijri';
+
+  @override
+  String get calendarGregorianName => 'Gregorian';
 }

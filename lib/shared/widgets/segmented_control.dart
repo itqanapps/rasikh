@@ -18,11 +18,15 @@ class SegmentedControl<T> extends StatelessWidget {
     required this.segments,
     required this.selected,
     required this.onChanged,
+    this.dense = false,
   });
 
   final List<Segment<T>> segments;
   final T selected;
   final ValueChanged<T> onChanged;
+
+  /// Smaller text and height, for use inside a list row.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +37,7 @@ class SegmentedControl<T> extends StatelessWidget {
     final text = Theme.of(context).textTheme.bodyMedium!;
 
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: EdgeInsets.all(dense ? 3 : 4),
       decoration: BoxDecoration(
         color: track,
         borderRadius: BorderRadius.circular(12),
@@ -51,9 +55,9 @@ class SegmentedControl<T> extends StatelessWidget {
                   onTap: () => onChanged(segment.value),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 150),
-                    constraints: const BoxConstraints(minHeight: 40),
+                    constraints: BoxConstraints(minHeight: dense ? 34 : 40),
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    padding: EdgeInsets.symmetric(horizontal: dense ? 4 : 8),
                     decoration: BoxDecoration(
                       color: segment.value == selected ? thumb : null,
                       borderRadius: BorderRadius.circular(9),
@@ -71,7 +75,7 @@ class SegmentedControl<T> extends StatelessWidget {
                       segment.label,
                       textAlign: TextAlign.center,
                       style: text.copyWith(
-                        fontSize: 14,
+                        fontSize: dense ? 12 : 14,
                         fontWeight: segment.value == selected
                             ? FontWeight.w600
                             : FontWeight.w400,
