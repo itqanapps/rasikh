@@ -694,4 +694,232 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get stateNotStarted => 'لم يبدأ';
+
+  @override
+  String get statePartial => 'جزئي';
+
+  @override
+  String get stateConsolidating => 'قيد التثبيت';
+
+  @override
+  String get stateEstablished => 'راسخ';
+
+  @override
+  String get stateDue => 'يحتاج مراجعة';
+
+  @override
+  String get mapBySurah => 'سورة';
+
+  @override
+  String get mapByJuz => 'جزء';
+
+  @override
+  String get mapByHizb => 'حزب';
+
+  @override
+  String surahUnit(String name) {
+    return 'سورة $name';
+  }
+
+  @override
+  String hizbCell(String n) {
+    return 'الحزب $n';
+  }
+
+  @override
+  String mapCellLabel(String name, String state) {
+    return '$name، $state';
+  }
+
+  @override
+  String summaryJuz(String percent) {
+    return 'جزء محفوظ ($percent٪)';
+  }
+
+  @override
+  String get summaryConsolidating => 'صفحات قيد التثبيت';
+
+  @override
+  String get summaryDue => 'صفحات تحتاج مراجعة';
+
+  @override
+  String get statsDetailed => 'الإحصاءات التفصيلية';
+
+  @override
+  String get unitMemorizedPart => 'المحفوظ منها';
+
+  @override
+  String get unitMemorizedOn => 'الحفظ';
+
+  @override
+  String get unitLastRevised => 'آخر مراجعة';
+
+  @override
+  String get unitNextPlanned => 'المراجعة التالية';
+
+  @override
+  String get unitNotYet => 'لا شيء بعد';
+
+  @override
+  String unitNotPlanned(String days) {
+    return 'ليست في خطة الأيام الـ$days القادمة';
+  }
+
+  @override
+  String get relToday => 'اليوم';
+
+  @override
+  String get relYesterday => 'أمس';
+
+  @override
+  String get relTomorrow => 'غدًا';
+
+  @override
+  String relDaysAgo(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $n يومًا',
+      few: 'قبل $n أيام',
+      two: 'قبل يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String relInDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $n يومًا',
+      few: 'بعد $n أيام',
+      two: 'بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateWithRelative(String date, String relative) {
+    return '$date ($relative)';
+  }
+
+  @override
+  String get unitMarkRevised => 'روجعت اليوم';
+
+  @override
+  String get unitMarkMemorized => 'تحديد كمحفوظ';
+
+  @override
+  String get unitMarkNotMemorized => 'ليست محفوظة';
+
+  @override
+  String get unitRevisedDone => 'سُجّلت المراجعة.';
+
+  @override
+  String get unitMemorizedDone => 'أُضيف إلى المحفوظ.';
+
+  @override
+  String get unitUnmarkedDone => 'أُزيل من المحفوظ.';
+
+  @override
+  String get statsTitle => 'الإحصاءات';
+
+  @override
+  String get statsTotalTitle => 'المحفوظ';
+
+  @override
+  String get statsTotalSubtitle => 'كل ما حفظته أو حدّدته كمحفوظ.';
+
+  @override
+  String statsAyahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آية',
+      few: 'آيات',
+      two: 'آيتان',
+      one: 'آية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPages(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'صفحة',
+      few: 'صفحات',
+      two: 'صفحتان',
+      one: 'صفحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsShare => 'من المصحف';
+
+  @override
+  String get statsJuz => 'جزء تقريبًا';
+
+  @override
+  String percent(String value) {
+    return '$value٪';
+  }
+
+  @override
+  String get statsActivityTitle => 'النشاط في الأسابيع الأخيرة';
+
+  @override
+  String get statsActivitySubtitle => 'الصفحات التي حفظتها وراجعتها كل أسبوع.';
+
+  @override
+  String statsThisWeek(String pages) {
+    return 'هذا الأسبوع: $pages';
+  }
+
+  @override
+  String get statsThisWeekNone => 'لا شيء مسجّل هذا الأسبوع بعد.';
+
+  @override
+  String statsWeekLabel(String date, String memorized, String revised) {
+    return 'أسبوع $date: حفظ $memorized، مراجعة $revised';
+  }
+
+  @override
+  String get statsRevision => 'مراجعة';
+
+  @override
+  String get statsStatesTitle => 'حال المحفوظ';
+
+  @override
+  String get statsStatesSubtitle => 'بالصفحات، من المصحف كله.';
+
+  @override
+  String get statsStatesInfo =>
+      '«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته.';
+
+  @override
+  String get statsEstimateTitle => 'التاريخ المتوقع للختم';
+
+  @override
+  String get statsEstimateInfo =>
+      'تقدير تقريبي بحسب مقدار الحفظ اليومي في خطتك، دون أيام الراحة. ليس موعدًا ملزمًا.';
+
+  @override
+  String statsEstimateDate(String date) {
+    return 'بالمقدار الحالي تختم حفظ المصحف نحو $date.';
+  }
+
+  @override
+  String get statsEstimateOff => 'فعّل الحفظ الجديد في الخطة لترى تقديرًا.';
+
+  @override
+  String get statsEstimateDone => 'حفظت المصحف كله. بارك الله فيك.';
+
+  @override
+  String get statsEstimateFar => 'المقدار الحالي صغير جدًا لتقدير قريب.';
 }

@@ -29,3 +29,15 @@ String applyDigitStyle(String input, DigitStyle style) {
 /// Formats an integer in [style], without grouping separators.
 String formatInt(int value, DigitStyle style) =>
     applyDigitStyle(value.toString(), style);
+
+/// Formats [value] with at most [fractionDigits] decimals in [style],
+/// dropping a zero fraction (e.g. «٤٫٨», «٥»). Arabic-Indic digits use the
+/// Arabic decimal separator «٫».
+String formatDecimal(double value, DigitStyle style, {int fractionDigits = 1}) {
+  var text = value.toStringAsFixed(fractionDigits);
+  if (text.contains('.')) {
+    text = text.replaceFirst(RegExp(r'\.?0+$'), '');
+  }
+  text = applyDigitStyle(text, style);
+  return style == DigitStyle.arabicIndic ? text.replaceAll('.', '٫') : text;
+}

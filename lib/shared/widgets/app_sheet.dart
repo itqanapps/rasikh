@@ -21,13 +21,17 @@ Future<T?> showAppSheet<T>(
 class SheetScaffold extends StatelessWidget {
   const SheetScaffold({
     super.key,
-    required this.title,
+    this.title = '',
+    this.titleWidget,
     this.subtitle,
     this.body,
     this.actions = const [],
   });
 
   final String title;
+
+  /// Replaces the [title] text, e.g. a title row with a status chip.
+  final Widget? titleWidget;
 
   /// Short text (or rich text) below the title.
   final Widget? subtitle;
@@ -58,13 +62,14 @@ class SheetScaffold extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text(
-              title,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            titleWidget ??
+                Text(
+                  title,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
             if (subtitle != null) ...[
               const SizedBox(height: AppSpacing.xs),
               DefaultTextStyle.merge(

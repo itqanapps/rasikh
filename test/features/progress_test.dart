@@ -1,0 +1,116 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rasikh/data/events_repository.dart';
+import 'package:rasikh/data/settings.dart';
+import 'package:rasikh/data/settings_repository.dart';
+import 'package:rasikh_core/rasikh_core.dart';
+
+import '../data/test_db.dart';
+import '../helpers/app.dart';
+import 'today_fixture.dart';
+
+void main() {
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> openProgress(WidgetTester tester) =>
+      tap(tester, find.text('التقدّم').last);
+
+  testWidgets('map shows unit states with a legend', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    expect(find.bySemanticsLabel('سورة الفاتحة، قيد التثبيت'), findsOneWidget);
+    expect(find.bySemanticsLabel('سورة الملك، لم يبدأ'), findsOneWidget);
+    expect(find.bySemanticsLabel('سورة الناس، راسخ'), findsOneWidget);
+    expect(find.text('يحتاج مراجعة'), findsOneWidget);
+
+    await tap(tester, find.text('جزء'));
+    expect(find.bySemanticsLabel('الجزء ٣٠، راسخ'), findsOneWidget);
+    expect(find.bySemanticsLabel('الجزء ١، جزئي'), findsOneWidget);
+  });
+
+  testWidgets('cell sheet marks a surah memorized, with undo', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    await tap(tester, find.bySemanticsLabel('سورة الملك، لم يبدأ'));
+    expect(find.text('سورة الملك'), findsOneWidget);
+    expect(find.text('لا شيء بعد'), findsNWidgets(2));
+    await tap(tester, find.text('تحديد كمحفوظ'));
+
+    final imported = (await EventsRepository(
+      db,
+    ).all()).whereType<Imported>().last;
+    expect(imported.range, Quran.surah(67).range);
+    expect(imported.date, testToday);
+    expect(imported.strength, Strength.solid);
+    expect(find.bySemanticsLabel('سورة الملك، راسخ'), findsOneWidget);
+
+    await tap(tester, find.text('تراجع'));
+    expect(find.bySemanticsLabel('سورة الملك، لم يبدأ'), findsOneWidget);
+  });
+
+  testWidgets('cell sheet records a revision and unmarks', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    await tap(tester, find.bySemanticsLabel('سورة الناس، راسخ'));
+    await tap(tester, find.text('روجعت اليوم'));
+    final revised = (await EventsRepository(
+      db,
+    ).all()).whereType<Revised>().single;
+    expect(revised.range, Quran.surah(114).range);
+    expect(revised.ruleId, isNull);
+
+    await tap(tester, find.bySemanticsLabel('سورة الناس، راسخ'));
+    expect(find.textContaining('(اليوم)'), findsOneWidget);
+    await tap(tester, find.text('ليست محفوظة'));
+    final unmarked = (await EventsRepository(
+      db,
+    ).all()).whereType<Unmarked>().single;
+    expect(unmarked.range, Quran.surah(114).range);
+    expect(find.bySemanticsLabel('سورة الناس، لم يبدأ'), findsOneWidget);
+  });
+
+  testWidgets('stats show totals, distribution and the estimate', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await SettingsRepository(db).set(SettingKeys.estimatedCompletion, true);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    // Juz 30 (23 pages) and al-Fatiha (1 page): 24 of 604 pages.
+    expect(find.text('١٫٢'), findsOneWidget);
+    expect(find.text('جزء محفوظ (٤٪)'), findsOneWidget);
+
+    await tap(tester, find.text('الإحصاءات التفصيلية'));
+    expect(find.text('٥٧١'), findsOneWidget);
+    expect(find.text('٢٤'), findsOneWidget);
+    expect(find.text('٢٣ صفحة'), findsOneWidget);
+    expect(find.text('صفحة واحدة'), findsOneWidget);
+    expect(find.text('هذا الأسبوع: صفحة واحدة'), findsOneWidget);
+    expect(find.textContaining('تختم حفظ المصحف نحو'), findsOneWidget);
+  });
+
+  testWidgets('estimate is hidden unless enabled in settings', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+    await tap(tester, find.text('الإحصاءات التفصيلية'));
+    expect(find.text('التاريخ المتوقع للختم'), findsNothing);
+    expect(find.byType(ListView), findsWidgets);
+  });
+}

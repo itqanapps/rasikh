@@ -911,5 +911,317 @@
   "languageEnglish": "English",
   "@languageEnglish": {
     "description": "Name of the English language, always in English."
+  },
+  "stateNotStarted": "لم يبدأ",
+  "@stateNotStarted": {
+    "description": "Map state: nothing memorized."
+  },
+  "statePartial": "جزئي",
+  "@statePartial": {
+    "description": "Map state: some ayahs memorized."
+  },
+  "stateConsolidating": "قيد التثبيت",
+  "@stateConsolidating": {
+    "description": "Map state: memorized recently, still in near revision."
+  },
+  "stateEstablished": "راسخ",
+  "@stateEstablished": {
+    "description": "Map state: settled and revised on time."
+  },
+  "stateDue": "يحتاج مراجعة",
+  "@stateDue": {
+    "description": "Map state: not revised for longer than its cycle."
+  },
+  "mapBySurah": "سورة",
+  "@mapBySurah": {
+    "description": "Map view segment: by surah."
+  },
+  "mapByJuz": "جزء",
+  "@mapByJuz": {
+    "description": "Map view segment: by juz."
+  },
+  "mapByHizb": "حزب",
+  "@mapByHizb": {
+    "description": "Map view segment: by hizb."
+  },
+  "surahUnit": "سورة {name}",
+  "@surahUnit": {
+    "description": "A surah by name; the name stays in Arabic.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hizbCell": "الحزب {n}",
+  "@hizbCell": {
+    "description": "A hizb by number (formatted).",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCellLabel": "{name}، {state}",
+  "@mapCellLabel": {
+    "description": "Accessible label of a map cell: unit name and its state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryJuz": "جزء محفوظ ({percent}٪)",
+  "@summaryJuz": {
+    "description": "Progress tile under the memorized juz amount; percent is formatted.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryConsolidating": "صفحات قيد التثبيت",
+  "@summaryConsolidating": {
+    "description": "Progress tile: pages still in near revision."
+  },
+  "summaryDue": "صفحات تحتاج مراجعة",
+  "@summaryDue": {
+    "description": "Progress tile: pages due for revision."
+  },
+  "statsDetailed": "الإحصاءات التفصيلية",
+  "@statsDetailed": {
+    "description": "Link from the map to the stats page."
+  },
+  "unitMemorizedPart": "المحفوظ منها",
+  "@unitMemorizedPart": {
+    "description": "Unit sheet: the memorized part of a partial unit."
+  },
+  "unitMemorizedOn": "الحفظ",
+  "@unitMemorizedOn": {
+    "description": "Unit sheet label: when it was memorized."
+  },
+  "unitLastRevised": "آخر مراجعة",
+  "@unitLastRevised": {
+    "description": "Unit sheet label: last revision date."
+  },
+  "unitNextPlanned": "المراجعة التالية",
+  "@unitNextPlanned": {
+    "description": "Unit sheet label: next day with a task on the unit."
+  },
+  "unitNotYet": "لا شيء بعد",
+  "@unitNotYet": {
+    "description": "Unit sheet: no date to show."
+  },
+  "unitNotPlanned": "ليست في خطة الأيام الـ{days} القادمة",
+  "@unitNotPlanned": {
+    "description": "Unit sheet: no task on the unit in the projection; days is formatted.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "relToday": "اليوم",
+  "@relToday": {
+    "description": "Relative day: today."
+  },
+  "relYesterday": "أمس",
+  "@relYesterday": {
+    "description": "Relative day: yesterday."
+  },
+  "relTomorrow": "غدًا",
+  "@relTomorrow": {
+    "description": "Relative day: tomorrow."
+  },
+  "relDaysAgo": "{count, plural, =2{قبل يومين} few{قبل {n} أيام} other{قبل {n} يومًا}}",
+  "@relDaysAgo": {
+    "description": "Relative day in the past; n is formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "relInDays": "{count, plural, =2{بعد يومين} few{بعد {n} أيام} other{بعد {n} يومًا}}",
+  "@relInDays": {
+    "description": "Relative day in the future; n is formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dateWithRelative": "{date} ({relative})",
+  "@dateWithRelative": {
+    "description": "A date followed by a relative day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "unitMarkRevised": "روجعت اليوم",
+  "@unitMarkRevised": {
+    "description": "Unit sheet action: record a revision today."
+  },
+  "unitMarkMemorized": "تحديد كمحفوظ",
+  "@unitMarkMemorized": {
+    "description": "Unit sheet action: mark the unit as known."
+  },
+  "unitMarkNotMemorized": "ليست محفوظة",
+  "@unitMarkNotMemorized": {
+    "description": "Unit sheet action: mark the unit as not memorized."
+  },
+  "unitRevisedDone": "سُجّلت المراجعة.",
+  "@unitRevisedDone": {
+    "description": "Snack bar after recording a revision from the map."
+  },
+  "unitMemorizedDone": "أُضيف إلى المحفوظ.",
+  "@unitMemorizedDone": {
+    "description": "Snack bar after marking a unit as memorized."
+  },
+  "unitUnmarkedDone": "أُزيل من المحفوظ.",
+  "@unitUnmarkedDone": {
+    "description": "Snack bar after marking a unit as not memorized."
+  },
+  "statsTitle": "الإحصاءات",
+  "@statsTitle": {
+    "description": "Stats page title."
+  },
+  "statsTotalTitle": "المحفوظ",
+  "@statsTotalTitle": {
+    "description": "Stats section: totals."
+  },
+  "statsTotalSubtitle": "كل ما حفظته أو حدّدته كمحفوظ.",
+  "@statsTotalSubtitle": {
+    "description": "Stats section subtitle."
+  },
+  "statsAyahs": "{count, plural, =1{آية} =2{آيتان} few{آيات} other{آية}}",
+  "@statsAyahs": {
+    "description": "Stats tile label under an ayah count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPages": "{count, plural, =1{صفحة} =2{صفحتان} few{صفحات} other{صفحة}}",
+  "@statsPages": {
+    "description": "Stats tile label under a page count.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "statsShare": "من المصحف",
+  "@statsShare": {
+    "description": "Stats tile label under the memorized percentage."
+  },
+  "statsJuz": "جزء تقريبًا",
+  "@statsJuz": {
+    "description": "Stats tile label under the juz equivalent."
+  },
+  "percent": "{value}٪",
+  "@percent": {
+    "description": "A percentage; value is formatted.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statsActivityTitle": "النشاط في الأسابيع الأخيرة",
+  "@statsActivityTitle": {
+    "description": "Stats section: activity."
+  },
+  "statsActivitySubtitle": "الصفحات التي حفظتها وراجعتها كل أسبوع.",
+  "@statsActivitySubtitle": {
+    "description": "Stats section subtitle."
+  },
+  "statsThisWeek": "هذا الأسبوع: {pages}",
+  "@statsThisWeek": {
+    "description": "Stats: amount this week (formatted page count).",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "statsThisWeekNone": "لا شيء مسجّل هذا الأسبوع بعد.",
+  "@statsThisWeekNone": {
+    "description": "Stats: nothing this week."
+  },
+  "statsWeekLabel": "أسبوع {date}: حفظ {memorized}، مراجعة {revised}",
+  "@statsWeekLabel": {
+    "description": "Accessible label of a week bar.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "memorized": {
+        "type": "String"
+      },
+      "revised": {
+        "type": "String"
+      }
+    }
+  },
+  "statsRevision": "مراجعة",
+  "@statsRevision": {
+    "description": "Activity legend: revision."
+  },
+  "statsStatesTitle": "حال المحفوظ",
+  "@statsStatesTitle": {
+    "description": "Stats section: state distribution."
+  },
+  "statsStatesSubtitle": "بالصفحات، من المصحف كله.",
+  "@statsStatesSubtitle": {
+    "description": "Stats section subtitle."
+  },
+  "statsStatesInfo": "«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته.",
+  "@statsStatesInfo": {
+    "description": "Info tip explaining the states."
+  },
+  "statsEstimateTitle": "التاريخ المتوقع للختم",
+  "@statsEstimateTitle": {
+    "description": "Stats section: estimated completion date."
+  },
+  "statsEstimateInfo": "تقدير تقريبي بحسب مقدار الحفظ اليومي في خطتك، دون أيام الراحة. ليس موعدًا ملزمًا.",
+  "@statsEstimateInfo": {
+    "description": "Info tip for the estimate."
+  },
+  "statsEstimateDate": "بالمقدار الحالي تختم حفظ المصحف نحو {date}.",
+  "@statsEstimateDate": {
+    "description": "Estimated completion sentence.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statsEstimateOff": "فعّل الحفظ الجديد في الخطة لترى تقديرًا.",
+  "@statsEstimateOff": {
+    "description": "Estimate unavailable: new memorization is off."
+  },
+  "statsEstimateDone": "حفظت المصحف كله. بارك الله فيك.",
+  "@statsEstimateDone": {
+    "description": "Estimate when everything is memorized."
+  },
+  "statsEstimateFar": "المقدار الحالي صغير جدًا لتقدير قريب.",
+  "@statsEstimateFar": {
+    "description": "Estimate too far away."
   }
 }

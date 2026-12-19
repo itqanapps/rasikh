@@ -119,7 +119,6 @@ class AppColors extends ThemeExtension<AppColors> {
     trackFar: Color(0xFF8CC4BA),
   );
 
-  // Map colors here are provisional until the dark theme pass.
   static const dark = AppColors(
     ink: Color(0xFFE8EAED),
     inkSoft: Color(0xFFC5CBD3),
@@ -132,11 +131,13 @@ class AppColors extends ThemeExtension<AppColors> {
     primary: Color(0xFF4FB3A6),
     primarySoft: Color(0xFF16322F),
     due: Color(0xFFE9A23B),
+    // Lightness rises with how settled material is; due keeps its hue but
+    // is toned down to stay calm on the dark background.
     mapNotStarted: Color(0xFF252B32),
-    mapPartial: Color(0xFF2F5E57),
-    mapConsolidating: Color(0xFF3E9C8F),
-    mapEstablished: Color(0xFF7CC7BB),
-    mapDue: Color(0xFFE9A23B),
+    mapPartial: Color(0xFF2B4F49),
+    mapConsolidating: Color(0xFF2F8074),
+    mapEstablished: Color(0xFF6CBDB0),
+    mapDue: Color(0xFFD99A3C),
     trackNew: Color(0xFF7CC7BB),
     trackNear: Color(0xFF4FB3A6),
     trackFar: Color(0xFF2F6F67),

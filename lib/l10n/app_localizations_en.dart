@@ -674,4 +674,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get stateNotStarted => 'Not started';
+
+  @override
+  String get statePartial => 'Partial';
+
+  @override
+  String get stateConsolidating => 'Consolidating';
+
+  @override
+  String get stateEstablished => 'Established';
+
+  @override
+  String get stateDue => 'Needs revision';
+
+  @override
+  String get mapBySurah => 'Surah';
+
+  @override
+  String get mapByJuz => 'Juz';
+
+  @override
+  String get mapByHizb => 'Hizb';
+
+  @override
+  String surahUnit(String name) {
+    return 'Surah $name';
+  }
+
+  @override
+  String hizbCell(String n) {
+    return 'Hizb $n';
+  }
+
+  @override
+  String mapCellLabel(String name, String state) {
+    return '$name, $state';
+  }
+
+  @override
+  String summaryJuz(String percent) {
+    return 'juz memorized ($percent%)';
+  }
+
+  @override
+  String get summaryConsolidating => 'pages consolidating';
+
+  @override
+  String get summaryDue => 'pages need revision';
+
+  @override
+  String get statsDetailed => 'Detailed stats';
+
+  @override
+  String get unitMemorizedPart => 'Memorized part';
+
+  @override
+  String get unitMemorizedOn => 'Memorized';
+
+  @override
+  String get unitLastRevised => 'Last revised';
+
+  @override
+  String get unitNextPlanned => 'Next planned';
+
+  @override
+  String get unitNotYet => 'Not yet';
+
+  @override
+  String unitNotPlanned(String days) {
+    return 'Not in the next $days days';
+  }
+
+  @override
+  String get relToday => 'today';
+
+  @override
+  String get relYesterday => 'yesterday';
+
+  @override
+  String get relTomorrow => 'tomorrow';
+
+  @override
+  String relDaysAgo(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n days ago',
+      one: '$n day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String relInDays(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $n days',
+      one: 'in $n day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateWithRelative(String date, String relative) {
+    return '$date ($relative)';
+  }
+
+  @override
+  String get unitMarkRevised => 'Revised today';
+
+  @override
+  String get unitMarkMemorized => 'Mark as memorized';
+
+  @override
+  String get unitMarkNotMemorized => 'Not memorized';
+
+  @override
+  String get unitRevisedDone => 'Revision recorded.';
+
+  @override
+  String get unitMemorizedDone => 'Added to memorized.';
+
+  @override
+  String get unitUnmarkedDone => 'Removed from memorized.';
+
+  @override
+  String get statsTitle => 'Stats';
+
+  @override
+  String get statsTotalTitle => 'Memorized';
+
+  @override
+  String get statsTotalSubtitle =>
+      'Everything you memorized or marked as known.';
+
+  @override
+  String statsAyahs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ayahs',
+      one: 'ayah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPages(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pages',
+      one: 'page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsShare => 'of the mushaf';
+
+  @override
+  String get statsJuz => 'juz, about';
+
+  @override
+  String percent(String value) {
+    return '$value%';
+  }
+
+  @override
+  String get statsActivityTitle => 'Recent weeks';
+
+  @override
+  String get statsActivitySubtitle => 'Pages memorized and revised each week.';
+
+  @override
+  String statsThisWeek(String pages) {
+    return 'This week: $pages';
+  }
+
+  @override
+  String get statsThisWeekNone => 'Nothing recorded this week yet.';
+
+  @override
+  String statsWeekLabel(String date, String memorized, String revised) {
+    return 'Week of $date: memorized $memorized, revised $revised';
+  }
+
+  @override
+  String get statsRevision => 'Revision';
+
+  @override
+  String get statsStatesTitle => 'State of your memorization';
+
+  @override
+  String get statsStatesSubtitle => 'In pages, out of the whole mushaf.';
+
+  @override
+  String get statsStatesInfo =>
+      '\"Consolidating\": memorized recently, still in near revision. \"Established\": settled and revised on time. \"Needs revision\": longer than its cycle since it was last revised.';
+
+  @override
+  String get statsEstimateTitle => 'Estimated completion';
+
+  @override
+  String get statsEstimateInfo =>
+      'A rough estimate from the daily amount in your plan, skipping rest days. Not a deadline.';
+
+  @override
+  String statsEstimateDate(String date) {
+    return 'At the current amount you would complete the mushaf around $date.';
+  }
+
+  @override
+  String get statsEstimateOff =>
+      'Turn on new memorization in your plan to see an estimate.';
+
+  @override
+  String get statsEstimateDone =>
+      'You have memorized the whole mushaf. May Allah bless you.';
+
+  @override
+  String get statsEstimateFar =>
+      'The current amount is too small for a meaningful estimate.';
 }

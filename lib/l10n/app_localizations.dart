@@ -1126,6 +1126,342 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// Map state: nothing memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يبدأ'**
+  String get stateNotStarted;
+
+  /// Map state: some ayahs memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزئي'**
+  String get statePartial;
+
+  /// Map state: memorized recently, still in near revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التثبيت'**
+  String get stateConsolidating;
+
+  /// Map state: settled and revised on time.
+  ///
+  /// In ar, this message translates to:
+  /// **'راسخ'**
+  String get stateEstablished;
+
+  /// Map state: not revised for longer than its cycle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج مراجعة'**
+  String get stateDue;
+
+  /// Map view segment: by surah.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة'**
+  String get mapBySurah;
+
+  /// Map view segment: by juz.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزء'**
+  String get mapByJuz;
+
+  /// Map view segment: by hizb.
+  ///
+  /// In ar, this message translates to:
+  /// **'حزب'**
+  String get mapByHizb;
+
+  /// A surah by name; the name stays in Arabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {name}'**
+  String surahUnit(String name);
+
+  /// A hizb by number (formatted).
+  ///
+  /// In ar, this message translates to:
+  /// **'الحزب {n}'**
+  String hizbCell(String n);
+
+  /// Accessible label of a map cell: unit name and its state.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name}، {state}'**
+  String mapCellLabel(String name, String state);
+
+  /// Progress tile under the memorized juz amount; percent is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزء محفوظ ({percent}٪)'**
+  String summaryJuz(String percent);
+
+  /// Progress tile: pages still in near revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات قيد التثبيت'**
+  String get summaryConsolidating;
+
+  /// Progress tile: pages due for revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات تحتاج مراجعة'**
+  String get summaryDue;
+
+  /// Link from the map to the stats page.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحصاءات التفصيلية'**
+  String get statsDetailed;
+
+  /// Unit sheet: the memorized part of a partial unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظ منها'**
+  String get unitMemorizedPart;
+
+  /// Unit sheet label: when it was memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ'**
+  String get unitMemorizedOn;
+
+  /// Unit sheet label: last revision date.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مراجعة'**
+  String get unitLastRevised;
+
+  /// Unit sheet label: next day with a task on the unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة التالية'**
+  String get unitNextPlanned;
+
+  /// Unit sheet: no date to show.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء بعد'**
+  String get unitNotYet;
+
+  /// Unit sheet: no task on the unit in the projection; days is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست في خطة الأيام الـ{days} القادمة'**
+  String unitNotPlanned(String days);
+
+  /// Relative day: today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get relToday;
+
+  /// Relative day: yesterday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get relYesterday;
+
+  /// Relative day: tomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غدًا'**
+  String get relTomorrow;
+
+  /// Relative day in the past; n is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =2{قبل يومين} few{قبل {n} أيام} other{قبل {n} يومًا}}'**
+  String relDaysAgo(int count, String n);
+
+  /// Relative day in the future; n is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =2{بعد يومين} few{بعد {n} أيام} other{بعد {n} يومًا}}'**
+  String relInDays(int count, String n);
+
+  /// A date followed by a relative day.
+  ///
+  /// In ar, this message translates to:
+  /// **'{date} ({relative})'**
+  String dateWithRelative(String date, String relative);
+
+  /// Unit sheet action: record a revision today.
+  ///
+  /// In ar, this message translates to:
+  /// **'روجعت اليوم'**
+  String get unitMarkRevised;
+
+  /// Unit sheet action: mark the unit as known.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد كمحفوظ'**
+  String get unitMarkMemorized;
+
+  /// Unit sheet action: mark the unit as not memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست محفوظة'**
+  String get unitMarkNotMemorized;
+
+  /// Snack bar after recording a revision from the map.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّلت المراجعة.'**
+  String get unitRevisedDone;
+
+  /// Snack bar after marking a unit as memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيف إلى المحفوظ.'**
+  String get unitMemorizedDone;
+
+  /// Snack bar after marking a unit as not memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُزيل من المحفوظ.'**
+  String get unitUnmarkedDone;
+
+  /// Stats page title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحصاءات'**
+  String get statsTitle;
+
+  /// Stats section: totals.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظ'**
+  String get statsTotalTitle;
+
+  /// Stats section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما حفظته أو حدّدته كمحفوظ.'**
+  String get statsTotalSubtitle;
+
+  /// Stats tile label under an ayah count.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{آية} =2{آيتان} few{آيات} other{آية}}'**
+  String statsAyahs(int count);
+
+  /// Stats tile label under a page count.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{صفحة} =2{صفحتان} few{صفحات} other{صفحة}}'**
+  String statsPages(num count);
+
+  /// Stats tile label under the memorized percentage.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المصحف'**
+  String get statsShare;
+
+  /// Stats tile label under the juz equivalent.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزء تقريبًا'**
+  String get statsJuz;
+
+  /// A percentage; value is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value}٪'**
+  String percent(String value);
+
+  /// Stats section: activity.
+  ///
+  /// In ar, this message translates to:
+  /// **'النشاط في الأسابيع الأخيرة'**
+  String get statsActivityTitle;
+
+  /// Stats section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحات التي حفظتها وراجعتها كل أسبوع.'**
+  String get statsActivitySubtitle;
+
+  /// Stats: amount this week (formatted page count).
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الأسبوع: {pages}'**
+  String statsThisWeek(String pages);
+
+  /// Stats: nothing this week.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء مسجّل هذا الأسبوع بعد.'**
+  String get statsThisWeekNone;
+
+  /// Accessible label of a week bar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع {date}: حفظ {memorized}، مراجعة {revised}'**
+  String statsWeekLabel(String date, String memorized, String revised);
+
+  /// Activity legend: revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة'**
+  String get statsRevision;
+
+  /// Stats section: state distribution.
+  ///
+  /// In ar, this message translates to:
+  /// **'حال المحفوظ'**
+  String get statsStatesTitle;
+
+  /// Stats section subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالصفحات، من المصحف كله.'**
+  String get statsStatesSubtitle;
+
+  /// Info tip explaining the states.
+  ///
+  /// In ar, this message translates to:
+  /// **'«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته.'**
+  String get statsStatesInfo;
+
+  /// Stats section: estimated completion date.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ المتوقع للختم'**
+  String get statsEstimateTitle;
+
+  /// Info tip for the estimate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدير تقريبي بحسب مقدار الحفظ اليومي في خطتك، دون أيام الراحة. ليس موعدًا ملزمًا.'**
+  String get statsEstimateInfo;
+
+  /// Estimated completion sentence.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالمقدار الحالي تختم حفظ المصحف نحو {date}.'**
+  String statsEstimateDate(String date);
+
+  /// Estimate unavailable: new memorization is off.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل الحفظ الجديد في الخطة لترى تقديرًا.'**
+  String get statsEstimateOff;
+
+  /// Estimate when everything is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظت المصحف كله. بارك الله فيك.'**
+  String get statsEstimateDone;
+
+  /// Estimate too far away.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقدار الحالي صغير جدًا لتقدير قريب.'**
+  String get statsEstimateFar;
 }
 
 class _AppLocalizationsDelegate
