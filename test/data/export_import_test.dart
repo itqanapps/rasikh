@@ -106,6 +106,43 @@ void main() {
       );
     });
 
+    test('revisions keep their source; older exports have none', () async {
+      final at = DateTime.utc(2026, 12, 18, 7);
+      final range = Quran.surah(114).range;
+      final old = {
+        'type': 'revised',
+        'id': 'old',
+        'date': '2026-12-18',
+        'createdAt': '2026-12-18T07:00:00.000Z',
+        'start': range.start,
+        'end': range.end,
+        'ruleId': null,
+      };
+      final fromMap = Revised(
+        id: 'map',
+        date: LocalDate(2026, 12, 18),
+        createdAt: at.add(const Duration(seconds: 1)),
+        range: range,
+        source: RevisionSource.map,
+      );
+      final doc = _validDoc()..['events'] = [old, fromMap.toJson()];
+
+      final target = memoryDatabase();
+      await importBackup(target, decodeBackup(jsonEncode(doc)));
+      final events = (await EventsRepository(target).all()).cast<Revised>();
+      expect(
+        [for (final e in events) e.source],
+        [RevisionSource.task, RevisionSource.map],
+      );
+
+      final again = memoryDatabase();
+      await importBackup(again, decodeBackup(await _export(target)));
+      expect(eventsJson(await EventsRepository(again).all()), [
+        old,
+        fromMap.toJson(),
+      ]);
+    });
+
     test('import replaces existing data', () async {
       final target = await _populated();
       final doc = _validDoc()

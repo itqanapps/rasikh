@@ -189,6 +189,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trackNameFar => 'المراجعة البعيدة';
 
   @override
+  String get eventRevisedFree => 'مراجعة حرة';
+
+  @override
   String get eventImported => 'محفوظ سابقًا';
 
   @override

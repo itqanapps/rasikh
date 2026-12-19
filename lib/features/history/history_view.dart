@@ -13,15 +13,21 @@ bool isNearRevision(Plan? plan, String? ruleId) {
   return false;
 }
 
+bool _fromMap(Revised e) => e.source == RevisionSource.map;
+
 /// Whether [e] passes [filter].
 bool matchesFilter(Event e, HistoryFilter filter, Plan? plan) =>
     switch (filter) {
       HistoryFilter.all => true,
       HistoryFilter.memorized => e is Memorized,
-      HistoryFilter.near => e is Revised && isNearRevision(plan, e.ruleId),
-      HistoryFilter.far => e is Revised && !isNearRevision(plan, e.ruleId),
+      HistoryFilter.near =>
+        e is Revised && !_fromMap(e) && isNearRevision(plan, e.ruleId),
+      HistoryFilter.far =>
+        e is Revised && !_fromMap(e) && !isNearRevision(plan, e.ruleId),
       HistoryFilter.imported => e is Imported,
-      HistoryFilter.other => e is Unmarked || e is Skipped,
+      // Free revisions from the map belong to no track.
+      HistoryFilter.other =>
+        e is Unmarked || e is Skipped || (e is Revised && _fromMap(e)),
     };
 
 /// The events passing [filter], grouped by day, newest day first (events

@@ -236,6 +236,10 @@
   "@trackNameFar": {
     "description": "The far revision track inside a sentence."
   },
+  "eventRevisedFree": "مراجعة حرة",
+  "@eventRevisedFree": {
+    "description": "Label of a revision recorded from the memorization map, not part of a day's task."
+  },
   "eventImported": "محفوظ سابقًا",
   "@eventImported": {
     "description": "History row label: material imported as already memorized."

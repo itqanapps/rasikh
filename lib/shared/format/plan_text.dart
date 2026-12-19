@@ -24,6 +24,7 @@ extension PlanText on AppLocalizations {
   String eventLabel(Event e, {required bool Function(String?) isNearRule}) =>
       switch (e) {
         Memorized() => trackNew,
+        Revised(source: RevisionSource.map) => eventRevisedFree,
         Revised(:final ruleId) => isNearRule(ruleId) ? trackNear : trackFar,
         Imported() => eventImported,
         Unmarked() => eventUnmarked,

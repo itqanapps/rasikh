@@ -81,4 +81,38 @@ void main() {
     expect(v.tasks, isEmpty);
     expect(v.allDone, isFalse);
   });
+
+  test('a revision from the map completes no task and marks no track', () {
+    final memorized = Memorized(
+      id: 'm',
+      date: yesterday,
+      createdAt: t,
+      range: span(1, 1, 1, 7),
+    );
+    Revised revised(LocalDate date, RevisionSource source) => Revised(
+      id: 'r${date.toIso()}',
+      date: date,
+      createdAt: t,
+      range: span(1, 1, 1, 7),
+      source: source,
+    );
+
+    final fromMap = view([
+      memorized,
+      revised(testToday, RevisionSource.map),
+      revised(yesterday, RevisionSource.map),
+    ]);
+    final near = fromMap.tasks.firstWhere((t) => t.task.track == Track.near);
+    expect(near.done, isFalse);
+    expect(fromMap.marks(yesterday), const [
+      DayMark(Track.newMemorization, done: true),
+    ]);
+
+    // A manual log (or the task's own action) still counts.
+    final manual = view([memorized, revised(testToday, RevisionSource.task)]);
+    expect(
+      manual.tasks.firstWhere((t) => t.task.track == Track.near).done,
+      isTrue,
+    );
+  });
 }

@@ -149,6 +149,7 @@ class TodayActions {
       createdAt: e.createdAt,
       range: range,
       ruleId: e.ruleId,
+      source: e.source,
     ),
     Imported() => Imported(
       id: e.id,
@@ -179,6 +180,7 @@ class TodayActions {
       createdAt: e.createdAt,
       range: e.range,
       ruleId: e.ruleId,
+      source: e.source,
     ),
     Imported() => Imported(
       id: e.id,

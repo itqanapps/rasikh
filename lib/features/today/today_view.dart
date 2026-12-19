@@ -93,7 +93,7 @@ class TodayView {
     for (final task in dayPlan?.tasks ?? const <Task>[])
       TodayTask(task, [
         for (final e in eventsOn(today))
-          if (e is RangeEvent && _countsFor(task, e)) e,
+          if (e is RangeEvent && task.isProgress(e)) e,
       ]),
   ];
 
@@ -147,9 +147,11 @@ class TodayView {
       ..sort((a, b) => a.track.index.compareTo(b.track.index));
   }
 
-  /// The track a recorded event belongs to, if it is progress.
+  /// The track a recorded event belongs to, if it is progress. Revisions
+  /// from the map belong to no track.
   Track? _trackOf(Event e) => switch (e) {
     Memorized() => Track.newMemorization,
+    Revised(source: RevisionSource.map) => null,
     Revised(:final ruleId) => _isNearRule(ruleId) ? Track.near : Track.far,
     _ => null,
   };
@@ -161,14 +163,4 @@ class TodayView {
     }
     return false;
   }
-
-  /// Whether a recorded event counts as progress on [task]; mirrors how the
-  /// engine's projection matches events to tasks.
-  static bool _countsFor(Task task, RangeEvent e) => switch ((task.track, e)) {
-    (Track.newMemorization, Memorized()) => true,
-    (Track.near, Revised(:final ruleId)) =>
-      ruleId == null || task.ruleIds.contains(ruleId),
-    (Track.far, Revised(:final ruleId)) => task.ruleIds.contains(ruleId),
-    _ => false,
-  };
 }

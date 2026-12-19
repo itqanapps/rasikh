@@ -71,6 +71,7 @@ void main() {
     ).all()).whereType<Revised>().single;
     expect(revised.range, Quran.surah(114).range);
     expect(revised.ruleId, isNull);
+    expect(revised.source, RevisionSource.map);
 
     await tap(tester, find.bySemanticsLabel('سورة الناس، راسخ'));
     expect(find.textContaining('(اليوم)'), findsOneWidget);

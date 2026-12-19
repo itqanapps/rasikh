@@ -39,6 +39,7 @@
   "trackNameNew": "new memorization",
   "trackNameNear": "near revision",
   "trackNameFar": "far revision",
+  "eventRevisedFree": "Free revision",
   "eventImported": "Memorized before",
   "eventUnmarked": "Unmarked",
   "eventSkipped": "Not today: {track}",

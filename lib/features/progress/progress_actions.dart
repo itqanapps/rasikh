@@ -38,10 +38,17 @@ class ProgressActions {
     (id, at) => Unmarked(id: id, date: date, createdAt: at, range: unit),
   ]);
 
-  /// Records a free revision of the memorized parts of a unit.
+  /// Records a free revision of the memorized parts of a unit. It counts
+  /// for the map's states but does not complete any task on Today.
   Future<List<Event>> markRevised(RangeSet memorized, LocalDate date) => _add([
     for (final r in memorized.ranges)
-      (id, at) => Revised(id: id, date: date, createdAt: at, range: r),
+      (id, at) => Revised(
+        id: id,
+        date: date,
+        createdAt: at,
+        range: r,
+        source: RevisionSource.map,
+      ),
   ]);
 
   /// Removes events added by one of the actions above.

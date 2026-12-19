@@ -329,6 +329,12 @@ abstract class AppLocalizations {
   /// **'المراجعة البعيدة'**
   String get trackNameFar;
 
+  /// Label of a revision recorded from the memorization map, not part of a day's task.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة حرة'**
+  String get eventRevisedFree;
+
   /// History row label: material imported as already memorized.
   ///
   /// In ar, this message translates to:

@@ -180,6 +180,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackNameFar => 'far revision';
 
   @override
+  String get eventRevisedFree => 'Free revision';
+
+  @override
   String get eventImported => 'Memorized before';
 
   @override
