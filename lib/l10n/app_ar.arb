@@ -2448,9 +2448,21 @@
   "@updateStarting": {
     "description": "Snack bar after tapping Update now."
   },
-  "updateStartFailed": "تعذّر بدء التحديث. حاول لاحقًا.",
+  "updateStartFailed": "تعذّر التحديث الآن. يمكنك تثبيته من رسالة دعوة المختبِرين أو من تطبيق App Tester.",
   "@updateStartFailed": {
-    "description": "Snack bar when the update could not start."
+    "description": "Snack bar when the update failed for another reason."
+  },
+  "updateDownloadFailed": "تعذّر تنزيل التحديث. تحقّق من الاتصال وحاول مجددًا.",
+  "@updateDownloadFailed": {
+    "description": "Snack bar when the update download failed."
+  },
+  "updateInstallFailed": "تعذّر تثبيت التحديث. يمكنك تثبيته من رسالة دعوة المختبِرين أو من تطبيق App Tester.",
+  "@updateInstallFailed": {
+    "description": "Snack bar when the downloaded update was not installed."
+  },
+  "updateCancelled": "أُلغي التحديث. يمكنك المحاولة مجددًا في أي وقت.",
+  "@updateCancelled": {
+    "description": "Snack bar when the tester cancelled the update."
   },
   "onboardingSaveFailed": "تعذّر حفظ الإعداد. حاول مرة أخرى.",
   "@onboardingSaveFailed": {

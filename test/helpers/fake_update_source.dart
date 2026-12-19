@@ -7,7 +7,9 @@ class FakeUpdateSource implements UpdateSource {
   ]);
 
   UpdateCheck result;
-  bool updateStarts = true;
+
+  /// What [startUpdate] answers; null means the update started.
+  UpdateFailure? updateFailure;
   final checks = <bool>[];
   var updates = 0;
 
@@ -21,9 +23,9 @@ class FakeUpdateSource implements UpdateSource {
   }
 
   @override
-  Future<bool> startUpdate() async {
+  Future<UpdateFailure?> startUpdate() async {
     updates++;
-    return updateStarts;
+    return updateFailure;
   }
 }
 

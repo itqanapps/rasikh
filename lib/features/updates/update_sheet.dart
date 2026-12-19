@@ -37,10 +37,16 @@ class UpdateSheet extends ConsumerWidget {
     Future<void> update() async {
       navigator.pop();
       messenger.showSnackBar(SnackBar(content: Text(l10n.updateStarting)));
-      if (!await controller.startUpdate()) {
+      final failure = await controller.startUpdate();
+      if (failure != null) {
         messenger
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.updateStartFailed)));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(updateFailureText(l10n, failure.kind)),
+              duration: const Duration(seconds: 8),
+            ),
+          );
       }
     }
 
@@ -101,3 +107,14 @@ class UpdateSheet extends ConsumerWidget {
     );
   }
 }
+
+/// A calm message for a failed update, by [kind].
+String updateFailureText(AppLocalizations l10n, UpdateFailureKind kind) =>
+    switch (kind) {
+      UpdateFailureKind.download => l10n.updateDownloadFailed,
+      UpdateFailureKind.install => l10n.updateInstallFailed,
+      UpdateFailureKind.cancelled => l10n.updateCancelled,
+      UpdateFailureKind.signIn => l10n.updatesSignInNeeded,
+      UpdateFailureKind.notAvailable => l10n.updatesUpToDate,
+      UpdateFailureKind.other => l10n.updateStartFailed,
+    };

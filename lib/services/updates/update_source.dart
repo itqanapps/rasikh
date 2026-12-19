@@ -45,6 +45,63 @@ class UpdateCheck {
   final UpdateInfo? info;
 }
 
+/// Why an update could not be installed, in categories the user can act on.
+enum UpdateFailureKind {
+  /// The download failed, usually the connection.
+  download,
+
+  /// The download worked but the system did not install it.
+  install,
+
+  /// The tester cancelled (the installer, the sign-in, or left the screen).
+  cancelled,
+
+  /// The tester has to sign in again.
+  signIn,
+
+  /// There is no newer release to install.
+  notAvailable,
+
+  /// Anything else.
+  other,
+}
+
+/// A failed update, with the platform's error code and message for the
+/// error log.
+class UpdateFailure implements Exception {
+  const UpdateFailure(this.kind, {this.code, this.message});
+
+  /// Maps the platform's [code] (a Firebase App Distribution error or
+  /// update status name) to a [UpdateFailureKind].
+  factory UpdateFailure.fromCode(String? code, [String? message]) {
+    final kind = switch (code) {
+      'DOWNLOAD_FAILURE' ||
+      'DOWNLOAD_FAILED' ||
+      'NETWORK_FAILURE' ||
+      'NEW_RELEASE_CHECK_FAILED' => UpdateFailureKind.download,
+      'INSTALLATION_FAILURE' || 'INSTALL_FAILED' => UpdateFailureKind.install,
+      'INSTALLATION_CANCELED' ||
+      'INSTALL_CANCELED' ||
+      'UPDATE_CANCELED' ||
+      'AUTHENTICATION_CANCELED' ||
+      'HOST_ACTIVITY_INTERRUPTED' => UpdateFailureKind.cancelled,
+      'AUTHENTICATION_FAILURE' => UpdateFailureKind.signIn,
+      'UPDATE_NOT_AVAILABLE' ||
+      'NEW_RELEASE_NOT_AVAILABLE' => UpdateFailureKind.notAvailable,
+      _ => UpdateFailureKind.other,
+    };
+    return UpdateFailure(kind, code: code, message: message);
+  }
+
+  final UpdateFailureKind kind;
+  final String? code;
+  final String? message;
+
+  @override
+  String toString() =>
+      'UpdateFailure(${code ?? kind.name})${message == null ? '' : ': $message'}';
+}
+
 /// Where new versions come from. Builds distributed through a store (e.g.
 /// F-Droid) have none: the store's own client handles updates.
 abstract interface class UpdateSource {
@@ -55,9 +112,9 @@ abstract interface class UpdateSource {
   /// user to sign in first; otherwise it stays quiet.
   Future<UpdateCheck> checkForUpdate({bool interactive = false});
 
-  /// Downloads and installs the newer version. Returns false if it could
-  /// not be started.
-  Future<bool> startUpdate();
+  /// Downloads and installs the newer version. Returns null when it
+  /// started, or why it failed.
+  Future<UpdateFailure?> startUpdate();
 }
 
 /// No update source (store builds, tests).
@@ -72,7 +129,8 @@ class NoUpdateSource implements UpdateSource {
       const UpdateCheck(UpdateCheckStatus.unavailable);
 
   @override
-  Future<bool> startUpdate() async => false;
+  Future<UpdateFailure?> startUpdate() async =>
+      const UpdateFailure(UpdateFailureKind.other, code: 'NO_SOURCE');
 }
 
 /// An update source implemented on the platform side, reached through the
@@ -92,6 +150,14 @@ class ChannelUpdateSource implements UpdateSource {
       final result = await _channel.invokeMapMethod<String, Object?>('check', {
         'interactive': interactive,
       });
+      final code = result?['code'];
+      if (code is String) {
+        final message = result?['message'];
+        logError(
+          'updates.check',
+          UpdateFailure.fromCode(code, message is String ? message : null),
+        );
+      }
       return parseCheck(result);
     } on MissingPluginException {
       return const UpdateCheck(UpdateCheckStatus.unavailable);
@@ -102,13 +168,29 @@ class ChannelUpdateSource implements UpdateSource {
   }
 
   @override
-  Future<bool> startUpdate() async {
+  Future<UpdateFailure?> startUpdate() async {
     try {
-      return await _channel.invokeMethod<bool>('update') ?? false;
+      final failure = parseUpdate(
+        await _channel.invokeMapMethod<String, Object?>('update'),
+      );
+      if (failure != null) logError('updates.install', failure);
+      return failure;
     } on Object catch (e, s) {
       logError('updates.start', e, s);
-      return false;
+      return UpdateFailure(UpdateFailureKind.other, message: '$e');
     }
+  }
+
+  /// Reads the platform's answer to `update`: `status` started, or failed
+  /// with `code` and `message`. Returns null when the update started.
+  static UpdateFailure? parseUpdate(Map<String, Object?>? result) {
+    if (result?['status'] == 'started') return null;
+    final code = result?['code'];
+    final message = result?['message'];
+    return UpdateFailure.fromCode(
+      code is String ? code : null,
+      message is String ? message : null,
+    );
   }
 
   /// Reads the platform's answer: `status` plus, when a version is

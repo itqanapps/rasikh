@@ -1838,7 +1838,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updateStarting => 'جارٍ تنزيل التحديث…';
 
   @override
-  String get updateStartFailed => 'تعذّر بدء التحديث. حاول لاحقًا.';
+  String get updateStartFailed =>
+      'تعذّر التحديث الآن. يمكنك تثبيته من رسالة دعوة المختبِرين أو من تطبيق App Tester.';
+
+  @override
+  String get updateDownloadFailed =>
+      'تعذّر تنزيل التحديث. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get updateInstallFailed =>
+      'تعذّر تثبيت التحديث. يمكنك تثبيته من رسالة دعوة المختبِرين أو من تطبيق App Tester.';
+
+  @override
+  String get updateCancelled =>
+      'أُلغي التحديث. يمكنك المحاولة مجددًا في أي وقت.';
 
   @override
   String get onboardingSaveFailed => 'تعذّر حفظ الإعداد. حاول مرة أخرى.';

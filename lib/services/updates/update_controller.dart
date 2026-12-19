@@ -73,8 +73,9 @@ class UpdateController {
     }
   }
 
-  /// Starts the download and install.
-  Future<bool> startUpdate() => _source.startUpdate();
+  /// Starts the download and install. Returns null when it started, or why
+  /// it failed.
+  Future<UpdateFailure?> startUpdate() => _source.startUpdate();
 
   /// «Remind me later»: no prompt for [remindLaterDelay].
   Future<void> remindLater() => _settings.set(

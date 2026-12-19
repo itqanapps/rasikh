@@ -20,9 +20,12 @@ object FlavorChannels {
  * Answers the app's `rasikh/updates` calls:
  * - `check` (`interactive`: may ask the tester to sign in) returns a map with
  *   `status` (available, upToDate, signInRequired, unavailable, failed) and,
- *   when available, `version`, `build` and `notes`.
- * - `update` downloads and installs the new release; returns whether it
- *   started.
+ *   when available, `version`, `build` and `notes`; when failed, `code` and
+ *   `message`.
+ * - `update` downloads and installs the new release. Returns a map with
+ *   `status` started, or failed with `code` (the SDK's error or update
+ *   status name) and `message`. A successful install restarts the app, so a
+ *   started update may not answer at all.
  */
 private class UpdateChannel(private val activity: Activity) : MethodChannel.MethodCallHandler {
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -37,7 +40,11 @@ private class UpdateChannel(private val activity: Activity) : MethodChannel.Meth
             }
             "update" -> {
                 val distribution = distribution()
-                if (distribution == null) result.success(false) else update(distribution, result)
+                if (distribution == null) {
+                    result.success(mapOf("status" to "failed", "code" to "NOT_CONFIGURED"))
+                } else {
+                    update(distribution, result)
+                }
             }
             else -> result.notImplemented()
         }
@@ -64,7 +71,7 @@ private class UpdateChannel(private val activity: Activity) : MethodChannel.Meth
         }
         distribution.signInTester()
             .addOnSuccessListener { fetch(distribution, result) }
-            .addOnFailureListener { result.success(status(failure(it))) }
+            .addOnFailureListener { result.success(checkFailure(it)) }
     }
 
     private fun fetch(distribution: FirebaseAppDistribution, result: MethodChannel.Result) {
@@ -83,48 +90,54 @@ private class UpdateChannel(private val activity: Activity) : MethodChannel.Meth
                     )
                 }
             }
-            .addOnFailureListener { result.success(status(failure(it))) }
+            .addOnFailureListener { result.success(checkFailure(it)) }
     }
 
     private fun update(distribution: FirebaseAppDistribution, result: MethodChannel.Result) {
         var replied = false
-        fun reply(started: Boolean) {
+        fun reply(answer: Map<String, Any?>) {
             if (!replied) {
                 replied = true
-                result.success(started)
+                result.success(answer)
             }
         }
+        fun failed(code: String, message: String?) =
+            reply(mapOf("status" to "failed", "code" to code, "message" to message))
         // The SDK shows the download progress in a notification and then
-        // opens the system installer.
+        // opens the system installer. The answer waits for the outcome, so
+        // download and install failures reach the app.
         distribution.updateApp()
             .addOnProgressListener { progress ->
-                when (progress.updateStatus) {
-                    UpdateStatus.DOWNLOADING,
-                    UpdateStatus.DOWNLOADED,
-                    UpdateStatus.REDIRECTED_TO_PLAY,
-                    -> reply(true)
+                when (val state = progress.updateStatus) {
+                    UpdateStatus.REDIRECTED_TO_PLAY -> reply(status("started"))
                     UpdateStatus.DOWNLOAD_FAILED,
                     UpdateStatus.INSTALL_FAILED,
+                    UpdateStatus.INSTALL_CANCELED,
                     UpdateStatus.NEW_RELEASE_CHECK_FAILED,
                     UpdateStatus.NEW_RELEASE_NOT_AVAILABLE,
                     UpdateStatus.UPDATE_CANCELED,
-                    -> reply(false)
+                    -> failed(state.name, null)
                     else -> Unit
                 }
             }
-            .addOnSuccessListener { reply(true) }
-            .addOnFailureListener { reply(false) }
+            .addOnSuccessListener { reply(status("started")) }
+            .addOnFailureListener { failed(errorCode(it), it.message) }
     }
 
-    private fun failure(error: Exception): String {
+    private fun checkFailure(error: Exception): Map<String, Any?> {
         val code = (error as? FirebaseAppDistributionException)?.errorCode
-        return when (code) {
+        val value = when (code) {
             FirebaseAppDistributionException.Status.AUTHENTICATION_CANCELED,
             FirebaseAppDistributionException.Status.AUTHENTICATION_FAILURE,
             -> "signInRequired"
             else -> "failed"
         }
+        return mapOf("status" to value, "code" to errorCode(error), "message" to error.message)
     }
 
-    private fun status(value: String) = mapOf("status" to value)
+    private fun errorCode(error: Exception): String =
+        (error as? FirebaseAppDistributionException)?.errorCode?.name
+            ?: error.javaClass.simpleName
+
+    private fun status(value: String): Map<String, Any?> = mapOf("status" to value)
 }

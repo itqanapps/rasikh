@@ -1809,7 +1809,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateStartFailed =>
-      'Could not start the update. Try again later.';
+      'Could not update right now. You can install it from the tester invite email or the App Tester app.';
+
+  @override
+  String get updateDownloadFailed =>
+      'Could not download the update. Check your connection and try again.';
+
+  @override
+  String get updateInstallFailed =>
+      'Could not install the update. You can install it from the tester invite email or the App Tester app.';
+
+  @override
+  String get updateCancelled =>
+      'The update was cancelled. You can try again any time.';
 
   @override
   String get onboardingSaveFailed =>

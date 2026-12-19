@@ -49,7 +49,7 @@ void main() {
   });
 
   testWidgets('update now starts the update', (tester) async {
-    final source = FakeUpdateSource(available)..updateStarts = false;
+    final source = FakeUpdateSource(available);
     await pumpApp(
       tester,
       await seeded(),
@@ -57,7 +57,28 @@ void main() {
     );
     await tap(tester, find.text('التحديث الآن'));
     expect(source.updates, 1);
-    expect(find.text('تعذّر بدء التحديث. حاول لاحقًا.'), findsOneWidget);
+    expect(find.text('جارٍ تنزيل التحديث…'), findsOneWidget);
+  });
+
+  testWidgets('a failed install says why and where else to get it', (
+    tester,
+  ) async {
+    final source = FakeUpdateSource(available)
+      ..updateFailure = UpdateFailure.fromCode('INSTALLATION_FAILURE');
+    await pumpApp(
+      tester,
+      await seeded(),
+      overrides: [updateSourceProvider.overrideWithValue(source)],
+    );
+    await tap(tester, find.text('التحديث الآن'));
+    expect(source.updates, 1);
+    expect(
+      find.text(
+        'تعذّر تثبيت التحديث. يمكنك تثبيته من رسالة دعوة المختبِرين '
+        'أو من تطبيق App Tester.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets("skip and don't ask again are stored and undone in Settings", (

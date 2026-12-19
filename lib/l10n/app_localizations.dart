@@ -2921,11 +2921,29 @@ abstract class AppLocalizations {
   /// **'جارٍ تنزيل التحديث…'**
   String get updateStarting;
 
-  /// Snack bar when the update could not start.
+  /// Snack bar when the update failed for another reason.
   ///
   /// In ar, this message translates to:
-  /// **'تعذّر بدء التحديث. حاول لاحقًا.'**
+  /// **'تعذّر التحديث الآن. يمكنك تثبيته من رسالة دعوة المختبِرين أو من تطبيق App Tester.'**
   String get updateStartFailed;
+
+  /// Snack bar when the update download failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تنزيل التحديث. تحقّق من الاتصال وحاول مجددًا.'**
+  String get updateDownloadFailed;
+
+  /// Snack bar when the downloaded update was not installed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تثبيت التحديث. يمكنك تثبيته من رسالة دعوة المختبِرين أو من تطبيق App Tester.'**
+  String get updateInstallFailed;
+
+  /// Snack bar when the tester cancelled the update.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغي التحديث. يمكنك المحاولة مجددًا في أي وقت.'**
+  String get updateCancelled;
 
   /// Snack bar when finishing setup failed.
   ///

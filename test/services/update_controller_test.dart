@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rasikh/app/clock.dart';
@@ -9,6 +10,7 @@ import 'package:rasikh/services/updates/update_source.dart';
 
 import '../data/test_db.dart';
 import '../helpers/fake_update_source.dart';
+import '../helpers/memory_log.dart';
 
 void main() {
   final now = DateTime.utc(2026, 12, 19, 10);
@@ -226,6 +228,113 @@ void main() {
       });
       expect(noNotes.info!.notes, isNull);
       expect(noNotes.info!.id, '0.2.0');
+    });
+  });
+
+  group('update failures', () {
+    test('platform codes map to calm categories', () {
+      UpdateFailureKind kind(String? code) => UpdateFailure.fromCode(code).kind;
+      for (final code in [
+        'DOWNLOAD_FAILURE',
+        'DOWNLOAD_FAILED',
+        'NETWORK_FAILURE',
+        'NEW_RELEASE_CHECK_FAILED',
+      ]) {
+        expect(kind(code), UpdateFailureKind.download, reason: code);
+      }
+      for (final code in ['INSTALLATION_FAILURE', 'INSTALL_FAILED']) {
+        expect(kind(code), UpdateFailureKind.install, reason: code);
+      }
+      for (final code in [
+        'INSTALLATION_CANCELED',
+        'INSTALL_CANCELED',
+        'UPDATE_CANCELED',
+        'AUTHENTICATION_CANCELED',
+        'HOST_ACTIVITY_INTERRUPTED',
+      ]) {
+        expect(kind(code), UpdateFailureKind.cancelled, reason: code);
+      }
+      expect(kind('AUTHENTICATION_FAILURE'), UpdateFailureKind.signIn);
+      expect(kind('UPDATE_NOT_AVAILABLE'), UpdateFailureKind.notAvailable);
+      expect(kind('NEW_RELEASE_NOT_AVAILABLE'), UpdateFailureKind.notAvailable);
+      expect(kind('API_DISABLED'), UpdateFailureKind.other);
+      expect(kind(null), UpdateFailureKind.other);
+    });
+
+    test('parseUpdate reads started and failed answers', () {
+      expect(ChannelUpdateSource.parseUpdate({'status': 'started'}), isNull);
+      final failure = ChannelUpdateSource.parseUpdate({
+        'status': 'failed',
+        'code': 'INSTALLATION_FAILURE',
+        'message': 'Installation failed',
+      })!;
+      expect(failure.kind, UpdateFailureKind.install);
+      expect(
+        '$failure',
+        'UpdateFailure(INSTALLATION_FAILURE): Installation failed',
+      );
+      expect(
+        ChannelUpdateSource.parseUpdate(null)!.kind,
+        UpdateFailureKind.other,
+      );
+    });
+
+    group('through the channel', () {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('rasikh/updates');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      test('a failed install is returned and logged', () async {
+        final log = attachMemoryLog();
+        messenger.setMockMethodCallHandler(channel, (call) async {
+          expect(call.method, 'update');
+          return {
+            'status': 'failed',
+            'code': 'INSTALL_FAILED',
+            'message': null,
+          };
+        });
+        final failure = await const ChannelUpdateSource().startUpdate();
+        expect(failure!.kind, UpdateFailureKind.install);
+        await pumpEventQueue();
+        final entries = await log.entries();
+        expect(entries.single.source, 'updates.install');
+        expect(entries.single.error, 'UpdateFailure(INSTALL_FAILED)');
+      });
+
+      test('a started update logs nothing', () async {
+        final log = attachMemoryLog();
+        messenger.setMockMethodCallHandler(
+          channel,
+          (call) async => {'status': 'started'},
+        );
+        expect(await const ChannelUpdateSource().startUpdate(), isNull);
+        await pumpEventQueue();
+        expect(await log.entries(), isEmpty);
+      });
+
+      test('a failed check logs the reason', () async {
+        final log = attachMemoryLog();
+        messenger.setMockMethodCallHandler(
+          channel,
+          (call) async => {
+            'status': 'failed',
+            'code': 'NETWORK_FAILURE',
+            'message': 'Failed to fetch releases',
+          },
+        );
+        final check = await const ChannelUpdateSource().checkForUpdate();
+        expect(check.status, UpdateCheckStatus.failed);
+        await pumpEventQueue();
+        final entries = await log.entries();
+        expect(entries.single.source, 'updates.check');
+        expect(
+          entries.single.error,
+          'UpdateFailure(NETWORK_FAILURE): Failed to fetch releases',
+        );
+      });
     });
   });
 
