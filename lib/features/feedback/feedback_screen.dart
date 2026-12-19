@@ -85,7 +85,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       message: _message.text.trim(),
       email: _emailText.isEmpty ? null : _emailText,
       createdAt: _createdAt,
-      appVersion: appVersion,
+      appVersion: appRelease,
       locale: AppLocalizations.of(context).localeName,
       os: device.os,
       model: device.model,

@@ -59,7 +59,7 @@ class ErrorLog {
   ErrorLog(
     this._store, {
     this.os = 'unknown',
-    this.appVersion = app_info.appVersion,
+    this.appVersion = app_info.appRelease,
     this.maxEntries = 50,
     this.maxBytes = 100 * 1024,
     DateTime Function()? now,

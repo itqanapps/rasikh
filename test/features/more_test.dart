@@ -186,10 +186,12 @@ void main() {
 
   test('app version matches pubspec', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    final version = RegExp(
-      r'^version: (\S+?)\+',
+    final match = RegExp(
+      r'^version: (\S+?)\+(\d+)',
       multiLine: true,
-    ).firstMatch(pubspec)!.group(1);
-    expect(appVersion, version);
+    ).firstMatch(pubspec)!;
+    expect(appVersion, match.group(1));
+    expect(appBuild, int.parse(match.group(2)!));
+    expect(appRelease, '${match.group(1)}+${match.group(2)}');
   });
 }
