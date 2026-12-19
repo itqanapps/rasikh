@@ -8,6 +8,7 @@ import '../../services/updates/update_controller.dart';
 import '../../services/updates/update_source.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/list_card.dart';
+import '../../shared/widgets/snack.dart';
 import 'update_sheet.dart';
 
 /// The Updates settings section: prompts on or off, a manual check and the
@@ -40,9 +41,7 @@ class _UpdateSettingsState extends ConsumerState<UpdateSettings> {
       UpdateCheckStatus.unavailable => l10n.updatesUnavailable,
       _ => l10n.updatesCheckFailed,
     };
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
+    showSnack(messenger, text);
   }
 
   @override

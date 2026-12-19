@@ -9,6 +9,7 @@ import '../../../shared/format/formatters.dart';
 import '../../../shared/format/plan_text.dart';
 import '../../../shared/widgets/quran_text.dart';
 import '../../../shared/widgets/range_picker_sheet.dart';
+import '../../../shared/widgets/snack.dart';
 import '../today_actions.dart';
 import '../today_controller.dart';
 import '../today_view.dart';
@@ -219,14 +220,11 @@ class _EntryRow extends ConsumerWidget {
       case _EntryAction.delete:
         final messenger = ScaffoldMessenger.of(context);
         await actions.delete(e);
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(l10n.entryDeleted),
-            action: SnackBarAction(
-              label: l10n.undo,
-              onPressed: () => actions.restore(e),
-            ),
-          ),
+        showSnack(
+          messenger,
+          l10n.entryDeleted,
+          actionLabel: l10n.undo,
+          onAction: () => actions.restore(e),
         );
     }
   }

@@ -10,6 +10,7 @@ import '../../services/notifications.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/app_sheet.dart';
 import '../../shared/widgets/list_card.dart';
+import '../../shared/widgets/snack.dart';
 
 /// The daily reminder: on/off, time, a test notification and hints when
 /// something may keep reminders from arriving. Turning it on asks the
@@ -39,7 +40,7 @@ class ReminderSettings extends ConsumerWidget {
     ref.invalidate(reminderDeliveryProvider);
     await settings.set(SettingKeys.notificationsEnabled, answer != false);
     if (answer == false) {
-      messenger.showSnackBar(SnackBar(content: Text(denied)));
+      showSnack(messenger, denied);
     }
   }
 
@@ -140,9 +141,7 @@ Future<void> sendTestNotification(BuildContext context, WidgetRef ref) async {
     ),
   );
   ref.invalidate(reminderDeliveryProvider);
-  messenger.showSnackBar(
-    SnackBar(content: Text(sent ? l10n.notifyTestSent : l10n.notifyTestFailed)),
-  );
+  showSnack(messenger, sent ? l10n.notifyTestSent : l10n.notifyTestFailed);
 }
 
 /// Explains what keeps reminders from arriving on some phones, with links

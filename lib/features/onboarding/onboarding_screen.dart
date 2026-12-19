@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../services/diagnostics/log_error.dart';
 import '../../shared/format/plan_text.dart';
 import '../../shared/widgets/directional_chevron.dart';
+import '../../shared/widgets/snack.dart';
 import 'onboarding_controller.dart';
 import 'steps/memorized_step.dart';
 import 'steps/new_step.dart';
@@ -88,9 +89,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (done) {
       context.go(AppRoutes.today);
     } else {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.onboardingSaveFailed)),
-      );
+      showSnack(messenger, l10n.onboardingSaveFailed);
     }
   }
 

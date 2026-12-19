@@ -13,6 +13,7 @@ import '../../l10n/app_localizations.dart';
 import '../../services/diagnostics/log_error.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/app_sheet.dart';
+import '../../shared/widgets/snack.dart';
 import '../plan/plan_draft.dart';
 import 'backup_files.dart';
 
@@ -139,6 +140,5 @@ class _ConfirmImport extends ConsumerWidget {
   }
 }
 
-void _notify(ScaffoldMessengerState messenger, String message) => messenger
-  ..hideCurrentSnackBar()
-  ..showSnackBar(SnackBar(content: Text(message)));
+void _notify(ScaffoldMessengerState messenger, String message) =>
+    showSnack(messenger, message);

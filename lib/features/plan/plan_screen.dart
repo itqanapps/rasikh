@@ -12,6 +12,7 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/list_card.dart';
 import '../../shared/widgets/section_header.dart';
+import '../../shared/widgets/snack.dart';
 import 'plan_draft.dart';
 import 'plan_wording.dart';
 import 'widgets/plan_sections.dart';
@@ -208,9 +209,7 @@ class _SaveBar extends ConsumerWidget {
                   onPressed: () async {
                     final messenger = ScaffoldMessenger.of(context);
                     await draft.save();
-                    messenger.showSnackBar(
-                      SnackBar(content: Text(l10n.planSaved)),
-                    );
+                    showSnack(messenger, l10n.planSaved);
                   },
                   child: Text(l10n.planSave),
                 ),

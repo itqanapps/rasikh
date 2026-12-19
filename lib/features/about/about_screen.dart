@@ -9,6 +9,7 @@ import '../../app/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/app_mark.dart';
 import '../../shared/widgets/list_card.dart';
+import '../../shared/widgets/snack.dart';
 import '../../services/updates/update_source.dart';
 import '../feedback/feedback_screen.dart';
 
@@ -59,7 +60,7 @@ class AboutScreen extends ConsumerWidget {
     Future<void> copySource() async {
       final messenger = ScaffoldMessenger.of(context);
       await Clipboard.setData(const ClipboardData(text: sourceUrl));
-      messenger.showSnackBar(SnackBar(content: Text(l10n.aboutLinkCopied)));
+      showSnack(messenger, l10n.aboutLinkCopied);
     }
 
     return Scaffold(

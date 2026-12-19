@@ -13,6 +13,7 @@ import '../../services/feedback/feedback_sender.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/list_card.dart';
 import '../../shared/widgets/segmented_control.dart';
+import '../../shared/widgets/snack.dart';
 
 /// Opens the problem report and feedback page.
 void openFeedback(BuildContext context) =>
@@ -106,7 +107,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       SendOutcome.queued => l10n.feedbackQueued,
       SendOutcome.rateLimited => l10n.feedbackRateLimited,
     };
-    messenger.showSnackBar(SnackBar(content: Text(text)));
+    showSnack(messenger, text);
     if (outcome != SendOutcome.rateLimited) navigator.pop();
   }
 

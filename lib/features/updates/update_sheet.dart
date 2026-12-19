@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../services/updates/update_controller.dart';
 import '../../services/updates/update_source.dart';
 import '../../shared/widgets/app_sheet.dart';
+import '../../shared/widgets/snack.dart';
 
 /// The update prompt: version, release notes and four answers (update now,
 /// remind me later, skip this version, don't ask again).
@@ -30,23 +31,20 @@ class UpdateSheet extends ConsumerWidget {
       navigator.pop();
       await action();
       if (note != null) {
-        messenger.showSnackBar(SnackBar(content: Text(note)));
+        showSnack(messenger, note);
       }
     }
 
     Future<void> update() async {
       navigator.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l10n.updateStarting)));
+      showSnack(messenger, l10n.updateStarting);
       final failure = await controller.startUpdate();
       if (failure != null) {
-        messenger
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(updateFailureText(l10n, failure.kind)),
-              duration: const Duration(seconds: 8),
-            ),
-          );
+        showSnack(
+          messenger,
+          updateFailureText(l10n, failure.kind),
+          duration: const Duration(seconds: 8),
+        );
       }
     }
 

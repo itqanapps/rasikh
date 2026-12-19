@@ -10,6 +10,7 @@ import '../../../shared/format/formatters.dart';
 import '../../../shared/format/ranges.dart';
 import '../../../shared/widgets/app_sheet.dart';
 import '../../../shared/widgets/quran_text.dart';
+import '../../../shared/widgets/snack.dart';
 import '../progress_actions.dart';
 import '../progress_view.dart';
 import 'map_style.dart';
@@ -80,17 +81,12 @@ class _UnitSheet extends ConsumerWidget {
     ) async {
       Navigator.pop(context);
       final added = await action();
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            action: SnackBarAction(
-              label: l10n.undo,
-              onPressed: () => actions.undo(added),
-            ),
-          ),
-        );
+      showSnack(
+        messenger,
+        message,
+        actionLabel: l10n.undo,
+        onAction: () => actions.undo(added),
+      );
     }
 
     final title = division == QuranDivision.surah
