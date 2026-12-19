@@ -1281,6 +1281,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get planSummaryTitle => 'خطتك باختصار';
+
+  @override
   String get planPresets => 'القوالب';
 
   @override

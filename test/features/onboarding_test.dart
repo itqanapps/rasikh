@@ -57,6 +57,8 @@ void main() {
     expect(find.text('خطة مقترحة لك'), findsOneWidget);
     expect(find.text('للمبتدئ'), findsOneWidget);
     expect(find.text('يوم نموذجي'), findsOneWidget);
+    // The card is titled by the plan name; no Plan-page summary title.
+    expect(find.text('خطتك باختصار'), findsNothing);
     await tapText(tester, 'اعتماد هذه الخطة');
 
     // Step 5: Friday off.

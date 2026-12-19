@@ -1257,6 +1257,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get planSummaryTitle => 'Your plan at a glance';
+
+  @override
   String get planPresets => 'Presets';
 
   @override

@@ -265,15 +265,23 @@ class RestDaysCard extends ConsumerWidget {
 
 /// Section spacing helper: a header, then its content.
 class PlanSection extends StatelessWidget {
-  const PlanSection({super.key, required this.header, required this.child});
+  const PlanSection({
+    super.key,
+    required this.header,
+    required this.child,
+    this.top = AppSpacing.xl,
+  });
 
   final Widget header;
   final Widget child;
 
+  /// Space above the header.
+  final double top;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xl),
+      padding: EdgeInsets.only(top: top),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

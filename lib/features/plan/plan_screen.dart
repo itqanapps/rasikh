@@ -105,7 +105,11 @@ class _Editor extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
       children: [
-        PlanSummaryCard(plan: plan),
+        PlanSection(
+          top: AppSpacing.sm,
+          header: SectionHeader(title: l10n.planSummaryTitle),
+          child: PlanSummaryCard(plan: plan),
+        ),
         PlanSection(
           header: SectionHeader(
             title: l10n.planNewTitle,

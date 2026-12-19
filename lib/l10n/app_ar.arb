@@ -1739,6 +1739,10 @@
       }
     }
   },
+  "planSummaryTitle": "خطتك باختصار",
+  "@planSummaryTitle": {
+    "description": "Plan section title above the plain-language summary of the plan."
+  },
   "planPresets": "القوالب",
   "@planPresets": {
     "description": "Opens the preset picker."

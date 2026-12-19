@@ -320,6 +320,7 @@
   "planRestDateScope": "What pauses on this day",
   "planRestDateAdd": "Add",
   "planBasedOn": "Based on \"{name}\"",
+  "planSummaryTitle": "Your plan at a glance",
   "planPresets": "Presets",
   "planRulesTitle": "Revision rules",
   "planRulesSubtitle": "Each rule sets what to revise, when, and how much.",

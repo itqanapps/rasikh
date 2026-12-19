@@ -32,6 +32,12 @@ void main() {
     await openPlan(tester);
 
     expect(find.text('مبنية على «للمبتدئ»'), findsOneWidget);
+    // The summary box has its own section title, above it.
+    expect(find.text('خطتك باختصار'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('خطتك باختصار')).dy,
+      lessThan(tester.getTopLeft(rich('كل اثنين: راحة.')).dy),
+    );
     expect(
       rich('كل يوم: احفظ نحو ٥ آيات، وراجع ما حفظته في آخر ٣ أيام حفظ.'),
       findsOneWidget,
@@ -53,6 +59,7 @@ void main() {
     await SettingsRepository(db).set(SettingKeys.language, AppLanguage.en);
     await pumpApp(tester, db);
     await tap(tester, find.text('Plan'));
+    expect(find.text('Your plan at a glance'), findsOneWidget);
     expect(
       rich(
         'Every day: memorize about ٥ ayahs, and revise what you memorized '

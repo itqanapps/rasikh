@@ -2015,6 +2015,12 @@ abstract class AppLocalizations {
   /// **'مبنية على «{name}»'**
   String planBasedOn(String name);
 
+  /// Plan section title above the plain-language summary of the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطتك باختصار'**
+  String get planSummaryTitle;
+
   /// Opens the preset picker.
   ///
   /// In ar, this message translates to:
