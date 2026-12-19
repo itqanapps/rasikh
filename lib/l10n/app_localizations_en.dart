@@ -620,9 +620,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presetCustomDesc => 'Start from scratch and build your own rules.';
 
   @override
-  String get presetCustomize => 'Customize';
-
-  @override
   String get presetTypicalDay => 'A typical day';
 
   @override

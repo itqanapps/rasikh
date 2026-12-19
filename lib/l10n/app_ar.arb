@@ -844,10 +844,6 @@
   "@presetCustomDesc": {
     "description": "Custom preset description."
   },
-  "presetCustomize": "تخصيص",
-  "@presetCustomize": {
-    "description": "Setup: customize the plan."
-  },
   "presetTypicalDay": "يوم نموذجي",
   "@presetTypicalDay": {
     "description": "Preset preview header."

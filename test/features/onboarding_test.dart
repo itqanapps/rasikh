@@ -179,8 +179,12 @@ void main() {
     await tapText(tester, 'تخطَّ');
     await tapText(tester, 'تخصيص');
 
-    // The recommended preset is preselected; pick another one.
+    // The recommended preset is preselected; pick another one. Custom is
+    // one of the cards, with no separate button for it.
     expect(find.text('كيف تحب أن تراجع؟'), findsOneWidget);
+    expect(find.text('تخصيص'), findsNothing);
+    await tapText(tester, 'مخصّص');
+    expect(find.text('تخصيص'), findsNothing);
     await tapText(tester, 'ختمة شهرية');
     await tapText(tester, 'التالي');
     await tapText(tester, 'تخطَّ');

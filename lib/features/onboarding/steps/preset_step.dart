@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../../../app/clock.dart';
-import '../../../app/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
 import '../../../shared/format/plan_text.dart';
@@ -49,26 +48,7 @@ class PresetStep extends ConsumerWidget {
                 : null,
           ),
       ],
-      footer: [
-        Row(
-          children: [
-            Expanded(
-              child: OnboardingButton(
-                label: l10n.onboardingNext,
-                onPressed: onNext,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            OutlinedButton(
-              // The full rule editor lives in Plan; for now this starts
-              // from an empty custom plan.
-              onPressed: () => controller.setPreset(PlanPreset.custom),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(64, 50)),
-              child: Text(l10n.presetCustomize),
-            ),
-          ],
-        ),
-      ],
+      footer: [OnboardingButton(label: l10n.onboardingNext, onPressed: onNext)],
     );
   }
 }

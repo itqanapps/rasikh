@@ -1025,12 +1025,6 @@ abstract class AppLocalizations {
   /// **'ابدأ من الصفر وابنِ قواعدك بنفسك.'**
   String get presetCustomDesc;
 
-  /// Setup: customize the plan.
-  ///
-  /// In ar, this message translates to:
-  /// **'تخصيص'**
-  String get presetCustomize;
-
   /// Preset preview header.
   ///
   /// In ar, this message translates to:

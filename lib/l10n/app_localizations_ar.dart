@@ -642,9 +642,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get presetCustomDesc => 'ابدأ من الصفر وابنِ قواعدك بنفسك.';
 
   @override
-  String get presetCustomize => 'تخصيص';
-
-  @override
   String get presetTypicalDay => 'يوم نموذجي';
 
   @override

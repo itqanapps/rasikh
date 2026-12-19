@@ -155,7 +155,6 @@
   "presetMonthlyDesc": "For those who know it: revise everything memorized in {days} days, about a juz a day.",
   "presetCustom": "Custom",
   "presetCustomDesc": "Start from scratch and build your own rules.",
-  "presetCustomize": "Customize",
   "presetTypicalDay": "A typical day",
   "presetPreviewCustom": "Per your rules",
   "presetPreviewEmpty": "No tasks yet. Mark what you know or turn on new memorization.",
