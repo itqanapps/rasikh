@@ -30,11 +30,11 @@ void main() {
 
     await tester.tap(find.text('الخطة'));
     await tester.pumpAndSettle();
-    expect(find.text('ملخّص الخطة ومحرّرها سيظهران هنا.'), findsOneWidget);
+    expect(find.text('اختر قالبًا'), findsOneWidget);
 
     await tester.tap(find.text('المزيد'));
     await tester.pumpAndSettle();
-    expect(find.text('السجلّ والإعدادات والتصدير ستظهر هنا.'), findsOneWidget);
+    expect(find.text('السجل'), findsOneWidget);
   });
 
   testWidgets('English locale is LTR', (tester) async {

@@ -125,24 +125,6 @@ abstract class AppLocalizations {
   /// **'المزيد'**
   String get tabMore;
 
-  /// Temporary text on the Progress tab until it is built.
-  ///
-  /// In ar, this message translates to:
-  /// **'خريطة الحفظ والإحصاءات ستظهر هنا.'**
-  String get placeholderProgress;
-
-  /// Temporary text on the Plan tab until it is built.
-  ///
-  /// In ar, this message translates to:
-  /// **'ملخّص الخطة ومحرّرها سيظهران هنا.'**
-  String get placeholderPlan;
-
-  /// Temporary text on the More tab until it is built.
-  ///
-  /// In ar, this message translates to:
-  /// **'السجلّ والإعدادات والتصدير ستظهر هنا.'**
-  String get placeholderMore;
-
   /// Tooltip of the (i) button that shows or hides a section explanation.
   ///
   /// In ar, this message translates to:

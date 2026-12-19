@@ -20,18 +20,6 @@
   "@tabMore": {
     "description": "Bottom navigation tab: history, settings, export, about."
   },
-  "placeholderProgress": "خريطة الحفظ والإحصاءات ستظهر هنا.",
-  "@placeholderProgress": {
-    "description": "Temporary text on the Progress tab until it is built."
-  },
-  "placeholderPlan": "ملخّص الخطة ومحرّرها سيظهران هنا.",
-  "@placeholderPlan": {
-    "description": "Temporary text on the Plan tab until it is built."
-  },
-  "placeholderMore": "السجلّ والإعدادات والتصدير ستظهر هنا.",
-  "@placeholderMore": {
-    "description": "Temporary text on the More tab until it is built."
-  },
   "infoButtonTooltip": "شرح",
   "@infoButtonTooltip": {
     "description": "Tooltip of the (i) button that shows or hides a section explanation."

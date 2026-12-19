@@ -25,17 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMore => 'More';
 
   @override
-  String get placeholderProgress =>
-      'The memorization map and stats will appear here.';
-
-  @override
-  String get placeholderPlan => 'The plan summary and editor will appear here.';
-
-  @override
-  String get placeholderMore =>
-      'History, settings and export will appear here.';
-
-  @override
   String get infoButtonTooltip => 'Explain';
 
   @override

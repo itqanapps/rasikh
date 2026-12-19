@@ -25,15 +25,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tabMore => 'المزيد';
 
   @override
-  String get placeholderProgress => 'خريطة الحفظ والإحصاءات ستظهر هنا.';
-
-  @override
-  String get placeholderPlan => 'ملخّص الخطة ومحرّرها سيظهران هنا.';
-
-  @override
-  String get placeholderMore => 'السجلّ والإعدادات والتصدير ستظهر هنا.';
-
-  @override
   String get infoButtonTooltip => 'شرح';
 
   @override
