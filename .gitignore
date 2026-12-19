@@ -50,3 +50,6 @@ app.*.map.json
 
 # Local release builds
 /release/
+
+# Firebase project config for beta builds (kept out of the public repository)
+google-services.json

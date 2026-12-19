@@ -51,6 +51,21 @@ android {
         }
     }
 
+    // Two builds from the same code:
+    // - fdroid: store builds (F-Droid and similar). No update source: the
+    //   store's own client handles updates. Only free dependencies.
+    // - firebase: beta builds shared with testers through Firebase App
+    //   Distribution, which also tells the app about new versions.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("fdroid") {
+            dimension = "distribution"
+        }
+        create("firebase") {
+            dimension = "distribution"
+        }
+    }
+
     buildTypes {
         release {
             signingConfig =
@@ -77,6 +92,12 @@ kotlin {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+// The firebase flavor's dependencies and setup live in a separate file so
+// store builds can drop it entirely.
+if (file("firebase.gradle").exists()) {
+    apply(from = "firebase.gradle")
 }
 
 flutter {

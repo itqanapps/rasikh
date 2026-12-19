@@ -35,6 +35,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  # Android build flavor used when none is given (see android/app/build.gradle.kts).
+  default-flavor: fdroid
 
   # Font licenses, shown on the license page.
   assets:

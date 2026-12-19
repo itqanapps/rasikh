@@ -25,9 +25,27 @@ flutter pub get
 flutter analyze
 flutter test
 (cd packages/rasikh_core && dart test)
-flutter run                  # on a connected device or emulator
-flutter build apk --release
+flutter run                  # on a connected device or emulator (fdroid flavor)
 ```
+
+Android has two build flavors:
+
+- `fdroid`: the store build (F-Droid and similar), and the default. No update checks (the
+  store's client handles updates) and only free dependencies.
+- `firebase`: beta builds shared with testers through Firebase App Distribution. It adds the
+  App Distribution SDK, and the app offers new beta versions as they are uploaded.
+
+```sh
+flutter build apk --release --flavor fdroid
+flutter build apk --release --flavor firebase --target-platform android-arm64
+```
+
+Outputs: `build/app/outputs/flutter-apk/app-<flavor>-release.apk`.
+
+**Firebase beta:** put the Firebase project's `google-services.json` (Android app
+`io.github.yamen_malik.rasikh`) in `android/app/src/firebase/`. The file is gitignored. Without
+it the firebase flavor still builds, but update checks report that updates are unavailable.
+The Firebase setup lives in `android/app/firebase.gradle` and `android/app/src/firebase/`.
 
 SQLite is not downloaded: the `sqlite3` package's build hook compiles the vendored
 amalgamation in `third_party/sqlite/` (see `hooks:` in `pubspec.yaml`) with the NDK's clang

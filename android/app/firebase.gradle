@@ -1,0 +1,23 @@
+// Firebase App Distribution for beta builds: the "firebase" flavor only.
+// Store builds (the "fdroid" flavor) contain none of this, and the F-Droid
+// recipe removes this file and src/firebase/ before building.
+//
+// The Firebase project config, src/firebase/google-services.json, is not in
+// the repository. Without it the firebase flavor still builds, and the app
+// reports updates as unavailable.
+
+dependencies {
+    firebaseImplementation platform('com.google.firebase:firebase-bom:35.3.0')
+    // The full SDK (not only the API): checks for new releases, signs in
+    // testers and installs updates. Not part of the BoM while in beta.
+    firebaseImplementation 'com.google.firebase:firebase-appdistribution:16.0.0-beta21'
+}
+
+if (file('src/firebase/google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+    // Only the firebase flavor has a config file; the fdroid flavor needs
+    // none.
+    googleServices {
+        missingGoogleServicesStrategy = 'IGNORE'
+    }
+}

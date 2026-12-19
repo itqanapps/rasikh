@@ -23,5 +23,7 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
+        // Channels that exist only in some build flavors (e.g. updates).
+        FlavorChannels.register(this, messenger)
     }
 }
