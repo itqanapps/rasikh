@@ -1796,12 +1796,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackIncludeLog => 'إرفاق سجل الأخطاء';
 
   @override
-  String feedbackLogCount(String countText) {
-    return 'الأخطاء المسجّلة: $countText';
-  }
-
-  @override
-  String get feedbackLogEmpty => 'لا أخطاء مسجّلة';
+  String get feedbackIncludeLogHint => 'يساعدنا على معرفة سبب المشكلة';
 
   @override
   String get feedbackLogHint =>

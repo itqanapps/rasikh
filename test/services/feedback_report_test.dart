@@ -51,7 +51,6 @@ void main() {
       'locale': 'ar',
       'os': 'Android 14 (API 34)',
       'device': 'Google Pixel 7',
-      'error_log': 'no',
     });
     expect(event.containsKey('user'), isFalse);
     expect(event.containsKey('extra'), isFalse);

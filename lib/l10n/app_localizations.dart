@@ -2855,17 +2855,11 @@ abstract class AppLocalizations {
   /// **'إرفاق سجل الأخطاء'**
   String get feedbackIncludeLog;
 
-  /// Number of entries in the error log.
+  /// Subtitle of the include-log switch.
   ///
   /// In ar, this message translates to:
-  /// **'الأخطاء المسجّلة: {countText}'**
-  String feedbackLogCount(String countText);
-
-  /// The error log is empty.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا أخطاء مسجّلة'**
-  String get feedbackLogEmpty;
+  /// **'يساعدنا على معرفة سبب المشكلة'**
+  String get feedbackIncludeLogHint;
 
   /// Note below the include-log switch.
   ///

@@ -91,7 +91,7 @@ Map<String, Object?> feedbackEvent(FeedbackReport r) => {
     'locale': r.locale,
     'os': r.os,
     if (r.model != null) 'device': r.model,
-    'error_log': r.log == null ? 'no' : 'yes',
+    if (r.log != null) 'error_log': 'yes',
   },
   if (r.email != null) 'user': {'email': r.email},
   if (r.log != null)

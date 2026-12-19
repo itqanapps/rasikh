@@ -23,15 +23,16 @@ void main() {
     tester,
   ) async {
     final requests = <http.Request>[];
+    final log = ErrorLog(MemoryTextStore(), os: 'Android 14 (API 34)');
+    await log.record(StateError('boom'), null);
     final sender = FeedbackSender(
       store: MemoryTextStore(),
+      errorLog: log,
       client: MockClient((request) async {
         requests.add(request);
         return http.Response('{}', 200);
       }),
     );
-    final log = ErrorLog(MemoryTextStore(), os: 'Android 14 (API 34)');
-    await log.record(StateError('boom'), null);
 
     final db = memoryDatabase();
     await seedStarter(db);
@@ -71,7 +72,8 @@ void main() {
     await tester.pump();
 
     // The log is off by default; the preview shows exactly what is sent.
-    expect(find.text('الأخطاء المسجّلة: ١'), findsOneWidget);
+    expect(find.text('يساعدنا على معرفة سبب المشكلة'), findsOneWidget);
+    expect(find.textContaining('الأخطاء المسجّلة'), findsNothing);
     await tap(tester, find.text('عرض ما سيُرسل'));
     expect(find.textContaining('Bug: الخطة لا تظهر'), findsOneWidget);
     expect(find.textContaining('Bad state: boom'), findsNothing);
@@ -88,6 +90,52 @@ void main() {
     expect(body, contains('Bad state: boom'));
     expect(find.text('وصلت رسالتك، شكرًا لك.'), findsOneWidget);
     expect(find.text('عرض ما سيُرسل'), findsNothing);
+    // Delivered entries leave the device's log.
+    expect(await log.entries(), isEmpty);
+  });
+
+  testWidgets('the log switch works with an empty log', (tester) async {
+    final requests = <http.Request>[];
+    final sender = FeedbackSender(
+      store: MemoryTextStore(),
+      client: MockClient((request) async {
+        requests.add(request);
+        return http.Response('{}', 200);
+      }),
+    );
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(
+      tester,
+      db,
+      overrides: [
+        feedbackSenderProvider.overrideWithValue(sender),
+        errorLogProvider.overrideWithValue(ErrorLog(MemoryTextStore())),
+      ],
+    );
+    await tap(tester, find.text('المزيد').last);
+    await tester.scrollUntilVisible(
+      find.text('الإبلاغ عن مشكلة أو اقتراح'),
+      200,
+    );
+    await tap(tester, find.text('الإبلاغ عن مشكلة أو اقتراح'));
+    expect(find.textContaining('لا أخطاء'), findsNothing);
+    expect(find.textContaining('الأخطاء المسجّلة'), findsNothing);
+
+    final toggle = find.byType(Switch);
+    expect(tester.widget<Switch>(toggle).onChanged, isNotNull);
+    expect(tester.widget<Switch>(toggle).value, isFalse);
+    await tap(tester, toggle);
+    expect(tester.widget<Switch>(toggle).value, isTrue);
+
+    await tester.enterText(find.byType(TextField).first, 'ملاحظة');
+    await tap(tester, find.text('عرض ما سيُرسل'));
+    expect(find.textContaining('error_log'), findsNothing);
+    await tap(tester, find.text('عرض ما سيُرسل'));
+    await tap(tester, find.widgetWithText(FilledButton, 'إرسال'));
+    expect(requests, hasLength(1));
+    expect(requests.single.body, isNot(contains('error_log')));
+    expect(find.text('وصلت رسالتك، شكرًا لك.'), findsOneWidget);
   });
 
   testWidgets('offline reports are saved for later', (tester) async {
@@ -110,7 +158,6 @@ void main() {
       200,
     );
     await tap(tester, find.text('الإبلاغ عن مشكلة أو اقتراح'));
-    expect(find.text('لا أخطاء مسجّلة'), findsOneWidget);
     await tap(tester, find.text('اقتراح'));
     await tester.enterText(find.byType(TextField).first, 'فكرة');
     await tap(tester, find.widgetWithText(FilledButton, 'إرسال'));

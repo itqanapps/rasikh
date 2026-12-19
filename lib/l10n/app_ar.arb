@@ -2402,18 +2402,9 @@
   "@feedbackIncludeLog": {
     "description": "Switch: attach the local error log to the report."
   },
-  "feedbackLogCount": "الأخطاء المسجّلة: {countText}",
-  "@feedbackLogCount": {
-    "description": "Number of entries in the error log.",
-    "placeholders": {
-      "countText": {
-        "type": "String"
-      }
-    }
-  },
-  "feedbackLogEmpty": "لا أخطاء مسجّلة",
-  "@feedbackLogEmpty": {
-    "description": "The error log is empty."
+  "feedbackIncludeLogHint": "يساعدنا على معرفة سبب المشكلة",
+  "@feedbackIncludeLogHint": {
+    "description": "Subtitle of the include-log switch."
   },
   "feedbackLogHint": "السجل تفاصيل تقنية فقط: نص الخطأ وموضعه وإصدار التطبيق والنظام. لا يحتوي خطتك ولا سجل وردك.",
   "@feedbackLogHint": {

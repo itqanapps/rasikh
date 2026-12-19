@@ -1767,12 +1767,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackIncludeLog => 'Include the error log';
 
   @override
-  String feedbackLogCount(String countText) {
-    return 'Recorded errors: $countText';
-  }
-
-  @override
-  String get feedbackLogEmpty => 'No errors recorded';
+  String get feedbackIncludeLogHint => 'Helps us find the cause';
 
   @override
   String get feedbackLogHint =>

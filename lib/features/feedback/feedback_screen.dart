@@ -118,7 +118,6 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     final c = context.colors;
     final theme = Theme.of(context);
     final muted = TextStyle(fontSize: 13, color: c.muted, height: 1.6);
-    final hasLog = _log.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.feedbackTitle)),
@@ -171,18 +170,12 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             children: [
               ListRow(
                 title: l10n.feedbackIncludeLog,
-                subtitle: hasLog
-                    ? l10n.feedbackLogCount(ref.number(_log.length))
-                    : l10n.feedbackLogEmpty,
+                subtitle: l10n.feedbackIncludeLogHint,
                 chevron: false,
-                onTap: hasLog
-                    ? () => setState(() => _includeLog = !_includeLog)
-                    : null,
+                onTap: () => setState(() => _includeLog = !_includeLog),
                 trailing: Switch(
-                  value: _includeLog && hasLog,
-                  onChanged: hasLog
-                      ? (v) => setState(() => _includeLog = v)
-                      : null,
+                  value: _includeLog,
+                  onChanged: (v) => setState(() => _includeLog = v),
                 ),
               ),
             ],
