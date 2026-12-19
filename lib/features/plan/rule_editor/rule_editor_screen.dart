@@ -101,13 +101,16 @@ class _RuleEditorScreenState extends ConsumerState<RuleEditorScreen> {
             ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 12),
-          decoration: BoxDecoration(
-            color: c.surface,
-            border: Border(top: BorderSide(color: c.line)),
-          ),
+      // The bar's background reaches the bottom edge; its content stays
+      // above the system navigation bar.
+      bottomNavigationBar: Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 12),
+        decoration: BoxDecoration(
+          color: c.surface,
+          border: Border(top: BorderSide(color: c.line)),
+        ),
+        child: SafeArea(
+          top: false,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -9,6 +9,7 @@ import '../../data/settings.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/format/digits.dart';
 import '../../shared/format/formatters.dart';
+import '../../shared/widgets/bottom_inset.dart';
 import '../../shared/widgets/section_header.dart';
 import 'progress_view.dart';
 import 'widgets/activity_bars.dart';
@@ -38,7 +39,10 @@ class StatsScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('$error')),
         data: (view) => ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+          padding: withBottomInset(
+            context,
+            const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+          ),
           children: [
             SectionHeader(
               title: l10n.statsTotalTitle,

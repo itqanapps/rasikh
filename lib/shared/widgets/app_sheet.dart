@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
+import 'bottom_inset.dart';
 
 /// Shows a modal bottom sheet in the app style; [builder] usually returns a
 /// [SheetScaffold].
@@ -17,7 +18,9 @@ Future<T?> showAppSheet<T>(
 );
 
 /// Layout of a bottom sheet: drag handle, title, optional subtitle, body and
-/// a row of actions. Scrolls when the content is taller than the screen.
+/// a row of actions. Scrolls when the content is taller than the screen. The
+/// sheet's background reaches the bottom edge, while its content stays above
+/// the system navigation bar and the keyboard.
 class SheetScaffold extends StatelessWidget {
   const SheetScaffold({
     super.key,
@@ -46,7 +49,10 @@ class SheetScaffold extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 10, 20, 24),
+        padding: withBottomInset(
+          context,
+          const EdgeInsetsDirectional.fromSTEB(20, 10, 20, 24),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

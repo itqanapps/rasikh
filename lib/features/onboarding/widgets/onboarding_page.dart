@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/tokens.dart';
 
 /// Layout of a setup step: title, explanation, scrolling content and a
-/// footer with the step's buttons.
+/// footer with the step's buttons, kept above the system navigation bar.
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({
     super.key,
@@ -55,13 +55,16 @@ class OnboardingPage extends StatelessWidget {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            spacing: AppSpacing.sm,
-            children: footer,
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.sm,
+              children: footer,
+            ),
           ),
         ),
       ],

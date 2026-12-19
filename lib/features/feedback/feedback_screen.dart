@@ -11,6 +11,7 @@ import '../../services/diagnostics/error_log.dart';
 import '../../services/feedback/feedback_report.dart';
 import '../../services/feedback/feedback_sender.dart';
 import '../../shared/format/formatters.dart';
+import '../../shared/widgets/bottom_inset.dart';
 import '../../shared/widgets/list_card.dart';
 import '../../shared/widgets/segmented_control.dart';
 import '../../shared/widgets/snack.dart';
@@ -122,7 +123,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.feedbackTitle)),
       body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 32),
+        padding: withBottomInset(
+          context,
+          const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 32),
+        ),
         children: [
           Text(l10n.feedbackIntro, style: muted),
           const SizedBox(height: AppSpacing.lg),

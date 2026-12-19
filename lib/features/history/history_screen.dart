@@ -9,6 +9,7 @@ import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/format/plan_text.dart';
+import '../../shared/widgets/bottom_inset.dart';
 import '../../shared/widgets/quran_text.dart';
 import '../../shared/widgets/range_picker_sheet.dart';
 import '../../shared/widgets/snack.dart';
@@ -85,7 +86,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   );
                 }
                 return ListView.builder(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 24),
+                  padding: withBottomInset(
+                    context,
+                    const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 24),
+                  ),
                   itemCount: days.length,
                   itemBuilder: (context, i) {
                     final (date, list) = days[i];

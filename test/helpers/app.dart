@@ -15,17 +15,21 @@ final testToday = LocalDate(2026, 12, 19);
 
 /// Pumps the whole app on [db] with today fixed to [today], on a tall phone
 /// screen so most content is built without scrolling. The app tour is
-/// marked as seen unless [tour] is set.
+/// marked as seen unless [tour] is set. [bottomInset] simulates a system
+/// navigation bar of that height (logical pixels) drawn over the app.
 Future<ProviderContainer> pumpApp(
   WidgetTester tester,
   AppDatabase db, {
   LocalDate? today,
   List<Override> overrides = const [],
   bool tour = false,
+  double bottomInset = 0,
 }) async {
   tester.view
     ..devicePixelRatio = 2
-    ..physicalSize = const Size(400 * 2, 1400 * 2);
+    ..physicalSize = const Size(400 * 2, 1400 * 2)
+    ..padding = FakeViewPadding(bottom: bottomInset * 2)
+    ..viewPadding = FakeViewPadding(bottom: bottomInset * 2);
   addTearDown(tester.view.reset);
   // The app tour would cover the screen; only its own tests show it.
   if (!tour) await SettingsRepository(db).set(SettingKeys.tourSeen, true);

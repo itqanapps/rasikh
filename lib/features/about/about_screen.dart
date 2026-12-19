@@ -7,10 +7,11 @@ import '../../app/app_info.dart';
 import '../../app/theme/theme.dart';
 import '../../app/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/updates/update_source.dart';
 import '../../shared/widgets/app_mark.dart';
+import '../../shared/widgets/bottom_inset.dart';
 import '../../shared/widgets/list_card.dart';
 import '../../shared/widgets/snack.dart';
-import '../../services/updates/update_source.dart';
 import '../feedback/feedback_screen.dart';
 
 /// Opens the about page.
@@ -66,7 +67,10 @@ class AboutScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.aboutTitle)),
       body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+        padding: withBottomInset(
+          context,
+          const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+        ),
         children: [
           const Center(child: AppMark(size: 72)),
           const SizedBox(height: AppSpacing.md),

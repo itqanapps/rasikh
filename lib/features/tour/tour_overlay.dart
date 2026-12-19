@@ -189,8 +189,13 @@ class _TourLayerState extends ConsumerState<_TourLayer> {
             .intersect((Offset.zero & size).deflate(2));
         final Widget placed;
         if (hole == null) {
-          placed = Center(
-            child: Padding(padding: const EdgeInsets.all(margin), child: card),
+          placed = SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(margin),
+                child: card,
+              ),
+            ),
           );
         } else if (hole.center.dy > size.height / 2) {
           placed = Positioned(
