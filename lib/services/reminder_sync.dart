@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart' show Locale;
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../app/clock.dart';
+import '../app/lifecycle.dart';
 import '../data/providers.dart';
 import '../features/today/today_controller.dart';
 import '../l10n/app_localizations.dart';
@@ -10,9 +11,11 @@ import 'notifications.dart';
 import 'reminder_schedule.dart';
 
 /// Keeps the scheduled reminders in step with the plan, the event log and
-/// the reminder settings. Watched by the app root, so it runs on start and
-/// after every change.
+/// the reminder settings. Watched by the app root, so it runs on start, on
+/// every resume (the system may have dropped them, e.g. after a force stop)
+/// and after every change.
 final reminderSyncProvider = Provider<void>((ref) {
+  ref.watch(appResumeProvider);
   final view = ref.watch(todayViewProvider).value;
   final enabled = ref.watch(
     settingsProvider.select((s) => s.notificationsEnabled),
@@ -46,5 +49,8 @@ final reminderSyncProvider = Provider<void>((ref) {
     time: time,
     text: text,
   );
-  ref.read(reminderServiceProvider).apply(schedule);
+  final failed = ref.read(reminderFailedProvider.notifier);
+  ref.read(reminderServiceProvider).apply(schedule).then((ok) {
+    failed.set(!ok);
+  });
 });

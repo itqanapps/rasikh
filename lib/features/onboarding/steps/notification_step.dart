@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../services/diagnostics/log_error.dart';
 import '../../../services/notifications.dart';
 import '../../../shared/format/formatters.dart';
 import '../../../shared/widgets/list_card.dart';
@@ -36,10 +37,16 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
       controller.setNotifications(false);
       return;
     }
-    final allowed = await ref.read(reminderServiceProvider).requestPermission();
+    // Without a clear answer the switch turns on; Finish asks again.
+    final answer = await guarded<bool?>(
+      'setup.permission',
+      ref.read(reminderServiceProvider).requestPermission(),
+      timeout: OnboardingController.permissionTimeout,
+      fallback: null,
+    );
     if (!mounted) return;
-    controller.setNotifications(allowed);
-    setState(() => _denied = !allowed);
+    controller.setNotifications(answer != false);
+    setState(() => _denied = answer == false);
   }
 
   @override

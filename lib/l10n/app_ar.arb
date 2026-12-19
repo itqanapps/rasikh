@@ -2256,10 +2256,6 @@
   "@notifyBlocked": {
     "description": "Settings note: reminders are on but the system blocks notifications."
   },
-  "notifyAllow": "السماح",
-  "@notifyAllow": {
-    "description": "Button: ask the system to allow notifications."
-  },
   "feedbackTitle": "الإبلاغ عن مشكلة أو اقتراح",
   "@feedbackTitle": {
     "description": "Title of the problem report page and its row in More and About."
@@ -2455,5 +2451,61 @@
   "updateStartFailed": "تعذّر بدء التحديث. حاول لاحقًا.",
   "@updateStartFailed": {
     "description": "Snack bar when the update could not start."
+  },
+  "onboardingSaveFailed": "تعذّر حفظ الإعداد. حاول مرة أخرى.",
+  "@onboardingSaveFailed": {
+    "description": "Snack bar when finishing setup failed."
+  },
+  "notifyScheduleFailed": "تعذّر ضبط التذكير على هذا الجهاز. جرّب إرسال إشعار تجريبي، أو افتح إعدادات الإشعارات.",
+  "@notifyScheduleFailed": {
+    "description": "Settings note when scheduling the reminders failed."
+  },
+  "notifyTest": "إرسال إشعار تجريبي",
+  "@notifyTest": {
+    "description": "Settings row: show a test notification."
+  },
+  "notifyTestHint": "يظهر إشعار الآن، وآخر بعد دقيقة تقريبًا",
+  "@notifyTestHint": {
+    "description": "Subtitle of the test notification row."
+  },
+  "notifyTestTitle": "راسخ: إشعار تجريبي",
+  "@notifyTestTitle": {
+    "description": "Title of the test notification."
+  },
+  "notifyTestBody": "هكذا يصلك التذكير اليومي.",
+  "@notifyTestBody": {
+    "description": "Body of the test notification shown at once."
+  },
+  "notifyTestLaterBody": "وصل الإشعار المجدول أيضًا، فالتذكير يعمل على جهازك.",
+  "@notifyTestLaterBody": {
+    "description": "Body of the test notification scheduled a minute later."
+  },
+  "notifyTestSent": "أُرسل إشعار تجريبي. إن لم يصل الثاني خلال دقائق، فانظر «لا يصل التذكير؟».",
+  "@notifyTestSent": {
+    "description": "Snack bar after sending the test notification."
+  },
+  "notifyTestFailed": "تعذّر إرسال الإشعار التجريبي.",
+  "@notifyTestFailed": {
+    "description": "Snack bar when the test notification failed."
+  },
+  "notifyOpenSettings": "إعدادات الإشعارات",
+  "@notifyOpenSettings": {
+    "description": "Button: open the system notification settings for the app."
+  },
+  "notifyOpenAppSettings": "إعدادات التطبيق",
+  "@notifyOpenAppSettings": {
+    "description": "Button: open the app's page in the system settings."
+  },
+  "notifyBackgroundRestricted": "النظام يقيّد عمل راسخ في الخلفية، فقد لا يصل التذكير.",
+  "@notifyBackgroundRestricted": {
+    "description": "Settings note when the app is background-restricted."
+  },
+  "notifyHelpTitle": "لا يصل التذكير؟",
+  "@notifyHelpTitle": {
+    "description": "Settings row and sheet title: help when reminders do not arrive."
+  },
+  "notifyHelpBody": "بعض الأجهزة توقف التطبيقات لتوفير البطارية، فيتأخر التذكير أو لا يصل. افتح إعدادات التطبيق، ثم البطارية، واسمح لراسخ بالعمل في الخلفية (في بعض الأجهزة: «تشغيل التطبيق» ثم «إدارة يدوية»). وتأكد في إعدادات الإشعارات أن إشعارات راسخ مفعّلة. فتح راسخ يعيد ضبط التذكيرات دائمًا.",
+  "@notifyHelpBody": {
+    "description": "Help text about battery settings that block reminders."
   }
 }

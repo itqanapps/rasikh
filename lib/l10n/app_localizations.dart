@@ -2663,12 +2663,6 @@ abstract class AppLocalizations {
   /// **'الإشعارات متوقفة لراسخ في إعدادات الجهاز، فلن يصل التذكير.'**
   String get notifyBlocked;
 
-  /// Button: ask the system to allow notifications.
-  ///
-  /// In ar, this message translates to:
-  /// **'السماح'**
-  String get notifyAllow;
-
   /// Title of the problem report page and its row in More and About.
   ///
   /// In ar, this message translates to:
@@ -2932,6 +2926,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر بدء التحديث. حاول لاحقًا.'**
   String get updateStartFailed;
+
+  /// Snack bar when finishing setup failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الإعداد. حاول مرة أخرى.'**
+  String get onboardingSaveFailed;
+
+  /// Settings note when scheduling the reminders failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر ضبط التذكير على هذا الجهاز. جرّب إرسال إشعار تجريبي، أو افتح إعدادات الإشعارات.'**
+  String get notifyScheduleFailed;
+
+  /// Settings row: show a test notification.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إشعار تجريبي'**
+  String get notifyTest;
+
+  /// Subtitle of the test notification row.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر إشعار الآن، وآخر بعد دقيقة تقريبًا'**
+  String get notifyTestHint;
+
+  /// Title of the test notification.
+  ///
+  /// In ar, this message translates to:
+  /// **'راسخ: إشعار تجريبي'**
+  String get notifyTestTitle;
+
+  /// Body of the test notification shown at once.
+  ///
+  /// In ar, this message translates to:
+  /// **'هكذا يصلك التذكير اليومي.'**
+  String get notifyTestBody;
+
+  /// Body of the test notification scheduled a minute later.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل الإشعار المجدول أيضًا، فالتذكير يعمل على جهازك.'**
+  String get notifyTestLaterBody;
+
+  /// Snack bar after sending the test notification.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل إشعار تجريبي. إن لم يصل الثاني خلال دقائق، فانظر «لا يصل التذكير؟».'**
+  String get notifyTestSent;
+
+  /// Snack bar when the test notification failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إرسال الإشعار التجريبي.'**
+  String get notifyTestFailed;
+
+  /// Button: open the system notification settings for the app.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الإشعارات'**
+  String get notifyOpenSettings;
+
+  /// Button: open the app's page in the system settings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات التطبيق'**
+  String get notifyOpenAppSettings;
+
+  /// Settings note when the app is background-restricted.
+  ///
+  /// In ar, this message translates to:
+  /// **'النظام يقيّد عمل راسخ في الخلفية، فقد لا يصل التذكير.'**
+  String get notifyBackgroundRestricted;
+
+  /// Settings row and sheet title: help when reminders do not arrive.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يصل التذكير؟'**
+  String get notifyHelpTitle;
+
+  /// Help text about battery settings that block reminders.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعض الأجهزة توقف التطبيقات لتوفير البطارية، فيتأخر التذكير أو لا يصل. افتح إعدادات التطبيق، ثم البطارية، واسمح لراسخ بالعمل في الخلفية (في بعض الأجهزة: «تشغيل التطبيق» ثم «إدارة يدوية»). وتأكد في إعدادات الإشعارات أن إشعارات راسخ مفعّلة. فتح راسخ يعيد ضبط التذكيرات دائمًا.'**
+  String get notifyHelpBody;
 }
 
 class _AppLocalizationsDelegate

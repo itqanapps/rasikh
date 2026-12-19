@@ -428,7 +428,6 @@
   "notifyPermissionWhy": "Your device will ask to allow notifications. They are used only for this reminder.",
   "notifyPermissionDenied": "Notifications were not allowed, so the reminder stays off. You can allow them later in the device settings.",
   "notifyBlocked": "Notifications for Rasikh are off in the device settings, so reminders will not arrive.",
-  "notifyAllow": "Allow",
   "feedbackTitle": "Report a problem or send feedback",
   "feedbackIntro": "Your message goes to the developer through GlitchTip. Nothing is sent until you tap Send.",
   "feedbackKind": "Type",
@@ -472,5 +471,19 @@
   "updateNever": "Don't ask again",
   "updateNeverDone": "Update prompts are off. You can turn them on again in Settings.",
   "updateStarting": "Downloading the update…",
-  "updateStartFailed": "Could not start the update. Try again later."
+  "updateStartFailed": "Could not start the update. Try again later.",
+  "onboardingSaveFailed": "Setup could not be saved. Please try again.",
+  "notifyScheduleFailed": "Reminders could not be set on this device. Try sending a test notification, or open the notification settings.",
+  "notifyTest": "Send a test notification",
+  "notifyTestHint": "One now, and another in about a minute",
+  "notifyTestTitle": "Rasikh: test notification",
+  "notifyTestBody": "This is how your daily reminder arrives.",
+  "notifyTestLaterBody": "The scheduled one arrived too, so reminders work on your phone.",
+  "notifyTestSent": "Test sent. If the second one doesn't arrive within a few minutes, see “Reminder not arriving?”.",
+  "notifyTestFailed": "The test notification could not be sent.",
+  "notifyOpenSettings": "Notification settings",
+  "notifyOpenAppSettings": "App settings",
+  "notifyBackgroundRestricted": "The system restricts Rasikh in the background, so reminders may not arrive.",
+  "notifyHelpTitle": "Reminder not arriving?",
+  "notifyHelpBody": "Some phones stop apps to save battery, so reminders arrive late or not at all. Open the app settings, then Battery, and allow Rasikh to run in the background (on some phones: “App launch”, then “Manage manually”). Also check that Rasikh's notifications are on in the notification settings. Opening Rasikh always sets the reminders again."
 }

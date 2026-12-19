@@ -15,8 +15,10 @@ import 'features/about/about_screen.dart';
 import 'services/diagnostics/device_info.dart';
 import 'services/diagnostics/error_capture.dart';
 import 'services/diagnostics/error_log.dart';
+import 'services/diagnostics/log_error.dart';
 import 'services/diagnostics/text_store.dart';
 import 'services/feedback/feedback_sender.dart';
+import 'services/local_notifications.dart';
 import 'services/notifications.dart';
 import 'services/updates/update_source.dart';
 
@@ -29,6 +31,7 @@ Future<void> main() async {
     os: device.os,
   );
   captureErrors(errorLog);
+  attachErrorLog(errorLog);
   registerAssetLicenses();
   // Open the database and read settings before the first frame so the app
   // starts in the stored locale and theme.

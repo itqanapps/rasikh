@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/router.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/diagnostics/log_error.dart';
 import '../../shared/format/plan_text.dart';
 import '../../shared/widgets/directional_chevron.dart';
 import 'onboarding_controller.dart';
@@ -44,13 +45,30 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _finish() async {
+    if (_busy) return;
     setState(() => _busy = true);
     final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(onboardingProvider.notifier);
-    await controller.finish(
-      planName: l10n.presetName(ref.read(onboardingProvider).preset),
-    );
-    if (mounted) context.go(AppRoutes.today);
+    var done = false;
+    try {
+      await controller.finish(
+        planName: l10n.presetName(ref.read(onboardingProvider).preset),
+      );
+      done = true;
+    } on Object catch (e, s) {
+      logError('setup.finish', e, s);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (!mounted) return;
+    if (done) {
+      context.go(AppRoutes.today);
+    } else {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.onboardingSaveFailed)),
+      );
+    }
   }
 
   Future<void> _skipAll() async {

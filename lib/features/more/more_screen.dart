@@ -10,6 +10,7 @@ import '../backup/backup_actions.dart';
 import '../feedback/feedback_screen.dart';
 import '../history/history_screen.dart';
 import '../progress/stats_screen.dart';
+import '../settings/reminder_settings.dart';
 import '../settings/settings_sections.dart';
 import '../updates/update_settings.dart';
 import '../../services/updates/update_source.dart';

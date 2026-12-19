@@ -1693,9 +1693,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'الإشعارات متوقفة لراسخ في إعدادات الجهاز، فلن يصل التذكير.';
 
   @override
-  String get notifyAllow => 'السماح';
-
-  @override
   String get feedbackTitle => 'الإبلاغ عن مشكلة أو اقتراح';
 
   @override
@@ -1842,4 +1839,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateStartFailed => 'تعذّر بدء التحديث. حاول لاحقًا.';
+
+  @override
+  String get onboardingSaveFailed => 'تعذّر حفظ الإعداد. حاول مرة أخرى.';
+
+  @override
+  String get notifyScheduleFailed =>
+      'تعذّر ضبط التذكير على هذا الجهاز. جرّب إرسال إشعار تجريبي، أو افتح إعدادات الإشعارات.';
+
+  @override
+  String get notifyTest => 'إرسال إشعار تجريبي';
+
+  @override
+  String get notifyTestHint => 'يظهر إشعار الآن، وآخر بعد دقيقة تقريبًا';
+
+  @override
+  String get notifyTestTitle => 'راسخ: إشعار تجريبي';
+
+  @override
+  String get notifyTestBody => 'هكذا يصلك التذكير اليومي.';
+
+  @override
+  String get notifyTestLaterBody =>
+      'وصل الإشعار المجدول أيضًا، فالتذكير يعمل على جهازك.';
+
+  @override
+  String get notifyTestSent =>
+      'أُرسل إشعار تجريبي. إن لم يصل الثاني خلال دقائق، فانظر «لا يصل التذكير؟».';
+
+  @override
+  String get notifyTestFailed => 'تعذّر إرسال الإشعار التجريبي.';
+
+  @override
+  String get notifyOpenSettings => 'إعدادات الإشعارات';
+
+  @override
+  String get notifyOpenAppSettings => 'إعدادات التطبيق';
+
+  @override
+  String get notifyBackgroundRestricted =>
+      'النظام يقيّد عمل راسخ في الخلفية، فقد لا يصل التذكير.';
+
+  @override
+  String get notifyHelpTitle => 'لا يصل التذكير؟';
+
+  @override
+  String get notifyHelpBody =>
+      'بعض الأجهزة توقف التطبيقات لتوفير البطارية، فيتأخر التذكير أو لا يصل. افتح إعدادات التطبيق، ثم البطارية، واسمح لراسخ بالعمل في الخلفية (في بعض الأجهزة: «تشغيل التطبيق» ثم «إدارة يدوية»). وتأكد في إعدادات الإشعارات أن إشعارات راسخ مفعّلة. فتح راسخ يعيد ضبط التذكيرات دائمًا.';
 }

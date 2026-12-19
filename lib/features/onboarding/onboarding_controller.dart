@@ -6,6 +6,7 @@ import '../../app/clock.dart';
 import '../../data/ids.dart';
 import '../../data/providers.dart';
 import '../../data/settings.dart';
+import '../../services/diagnostics/log_error.dart';
 import '../../services/notifications.dart';
 import 'onboarding_draft.dart';
 
@@ -106,21 +107,40 @@ class OnboardingController extends Notifier<OnboardingDraft> {
     };
   }
 
+  /// Longest wait for the system's answer to the notification prompt.
+  static const permissionTimeout = Duration(seconds: 45);
+
+  /// Set once the plan and the imported material are stored, so finishing
+  /// again after a failure does not store them twice.
+  bool _saved = false;
+
   /// Saves the plan, the imported material and the notification setting,
   /// and marks setup as done. A reminder that is on asks the system for
-  /// permission first and stays off if it is denied.
+  /// permission first; only a clear "no" turns it off. When the system does
+  /// not answer in time the reminder stays on and Settings shows whether
+  /// notifications are allowed.
   Future<void> finish({required String planName}) async {
-    final today = ref.read(todayProvider);
     final draft = state;
-    final plan = draft.buildPlan(id: newId(), name: planName, today: today);
-    await ref.read(planRepositoryProvider).save(plan);
-    final events = draft.importEvents(today, newId: newId);
-    if (events.isNotEmpty) {
-      await ref.read(eventsRepositoryProvider).addAll(events);
+    if (!_saved) {
+      final today = ref.read(todayProvider);
+      final plan = draft.buildPlan(id: newId(), name: planName, today: today);
+      await ref.read(planRepositoryProvider).save(plan);
+      final events = draft.importEvents(today, newId: newId);
+      if (events.isNotEmpty) {
+        await ref.read(eventsRepositoryProvider).addAll(events);
+      }
+      _saved = true;
     }
-    final remind =
-        draft.notificationsEnabled &&
-        await ref.read(reminderServiceProvider).requestPermission();
+    var remind = draft.notificationsEnabled;
+    if (remind) {
+      final answer = await guarded<bool?>(
+        'setup.permission',
+        ref.read(reminderServiceProvider).requestPermission(),
+        timeout: permissionTimeout,
+        fallback: null,
+      );
+      remind = answer != false;
+    }
     final settings = ref.read(settingsProvider.notifier);
     await settings.set(SettingKeys.notificationsEnabled, remind);
     await settings.set(SettingKeys.notificationTime, draft.notificationTime);

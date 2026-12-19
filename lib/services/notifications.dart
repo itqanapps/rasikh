@@ -1,9 +1,48 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:timezone/timezone.dart' as tz;
 
 import 'reminder_schedule.dart';
+
+/// How likely reminders are to reach the user, as far as the app can tell.
+final class ReminderDelivery {
+  const ReminderDelivery({
+    this.allowed = true,
+    this.backgroundRestricted = false,
+    this.batteryOptimized = false,
+  });
+
+  /// The system allows the app's notifications.
+  final bool allowed;
+
+  /// The user (or the system) restricted the app's background work, which
+  /// can drop scheduled reminders.
+  final bool backgroundRestricted;
+
+  /// Battery optimization applies to the app (the default on Android); some
+  /// phones then delay or drop reminders.
+  final bool batteryOptimized;
+}
+
+/// A notification shown on request to check that reminders arrive.
+final class TestNotification {
+  const TestNotification({
+    required this.title,
+    required this.body,
+    required this.laterBody,
+    required this.channelName,
+    required this.channelDescription,
+  });
+
+  final String title;
+
+  /// Text of the one shown at once.
+  final String body;
+
+  /// Text of the one scheduled a minute later.
+  final String laterBody;
+
+  final String channelName;
+  final String channelDescription;
+}
 
 /// Shows the daily reminders through the system.
 abstract interface class ReminderService {
@@ -15,12 +54,30 @@ abstract interface class ReminderService {
   Future<bool> allowed();
 
   /// Replaces every scheduled reminder with [schedule]. Also dismisses
-  /// today's shown reminder when today has nothing left to do.
-  Future<void> apply(ReminderSchedule schedule);
+  /// today's shown reminder when today has nothing left to do. Returns
+  /// whether it worked; failures are logged.
+  Future<bool> apply(ReminderSchedule schedule);
+
+  /// Shows [test] now and schedules it again about [delay] later, the same
+  /// way as the daily reminders. Returns whether both were handed to the
+  /// system.
+  Future<bool> sendTest(
+    TestNotification test, {
+    Duration delay = const Duration(minutes: 1),
+  });
+
+  /// What might keep reminders from arriving.
+  Future<ReminderDelivery> delivery();
+
+  /// Opens the system's notification settings for the app.
+  Future<void> openNotificationSettings();
+
+  /// Opens the app's page in the system settings (battery, background).
+  Future<void> openAppSettings();
 }
 
-/// The reminder service. Overridden in `main` with
-/// [LocalNotificationsReminders]; tests keep this no-op default.
+/// The reminder service. Overridden in `main` with the Android one; tests
+/// keep this no-op default.
 final reminderServiceProvider = Provider<ReminderService>(
   (ref) => const NoReminders(),
 );
@@ -30,6 +87,24 @@ final reminderServiceProvider = Provider<ReminderService>(
 final notificationsAllowedProvider = FutureProvider.autoDispose<bool>(
   (ref) => ref.watch(reminderServiceProvider).allowed(),
 );
+
+/// What might keep reminders from arriving. Re-read when a screen showing
+/// it is opened again.
+final reminderDeliveryProvider = FutureProvider.autoDispose<ReminderDelivery>(
+  (ref) => ref.watch(reminderServiceProvider).delivery(),
+);
+
+/// Whether the last attempt to schedule the reminders failed.
+final reminderFailedProvider = NotifierProvider<ReminderFailed, bool>(
+  ReminderFailed.new,
+);
+
+class ReminderFailed extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool failed) => state = failed;
+}
 
 /// A service that does nothing (tests, unsupported platforms).
 class NoReminders implements ReminderService {
@@ -42,92 +117,20 @@ class NoReminders implements ReminderService {
   Future<bool> allowed() async => true;
 
   @override
-  Future<void> apply(ReminderSchedule schedule) async {}
-}
-
-/// Reminders through `flutter_local_notifications` (Android).
-///
-/// Uses inexact alarms, so no exact-alarm permission is needed; a reminder
-/// may arrive a few minutes late. The plugin reschedules after a reboot.
-class LocalNotificationsReminders implements ReminderService {
-  final _plugin = FlutterLocalNotificationsPlugin();
-  Future<void>? _ready;
-
-  ReminderSchedule? _next;
-  bool _applying = false;
-
-  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >();
-
-  Future<void> _init() => _ready ??= _plugin.initialize(
-    settings: const InitializationSettings(
-      android: AndroidInitializationSettings('ic_notification'),
-    ),
-  );
+  Future<bool> apply(ReminderSchedule schedule) async => true;
 
   @override
-  Future<bool> requestPermission() async {
-    await _init();
-    return await _android?.requestNotificationsPermission() ?? false;
-  }
+  Future<bool> sendTest(
+    TestNotification test, {
+    Duration delay = const Duration(minutes: 1),
+  }) async => true;
 
   @override
-  Future<bool> allowed() async {
-    await _init();
-    return await _android?.areNotificationsEnabled() ?? false;
-  }
+  Future<ReminderDelivery> delivery() async => const ReminderDelivery();
 
-  /// Applies [schedule]. Calls that arrive while one is being applied are
-  /// coalesced: only the latest schedule is applied next.
   @override
-  Future<void> apply(ReminderSchedule schedule) async {
-    _next = schedule;
-    if (_applying) return;
-    _applying = true;
-    try {
-      await _init();
-      while (_next != null) {
-        final next = _next!;
-        _next = null;
-        await _replace(next);
-      }
-    } on Object catch (e) {
-      debugPrint('Scheduling reminders failed: $e');
-    } finally {
-      _applying = false;
-    }
-  }
+  Future<void> openNotificationSettings() async {}
 
-  Future<void> _replace(ReminderSchedule schedule) async {
-    await _plugin.cancelAllPendingNotifications();
-    if (schedule.todayClear) {
-      await _plugin.cancel(id: reminderId(schedule.today));
-    }
-    final details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        'daily_reminder',
-        schedule.channelName,
-        channelDescription: schedule.channelDescription,
-        importance: Importance.defaultImportance,
-        priority: Priority.defaultPriority,
-        category: AndroidNotificationCategory.reminder,
-      ),
-    );
-    final now = DateTime.now();
-    for (final r in schedule.reminders) {
-      if (!r.at.isAfter(now)) continue;
-      await _plugin.zonedSchedule(
-        id: r.id,
-        title: r.title,
-        body: r.body,
-        // The local wall-clock time as an absolute instant; schedules are
-        // rebuilt on every app start, so time zone changes are picked up.
-        scheduledDate: tz.TZDateTime.from(r.at, tz.UTC),
-        notificationDetails: details,
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      );
-    }
-  }
+  @override
+  Future<void> openAppSettings() async {}
 }
