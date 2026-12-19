@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rasikh/shared/widgets/directional_chevron.dart';
 import 'package:rasikh/shared/widgets/range_picker.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
@@ -49,5 +51,21 @@ void main() {
     expect(find.text('ص ٥٦٠–٥٦٢'), findsOneWidget);
     expect(find.text('٣ صفحات'), findsOneWidget);
     expect(find.text('نصفه'), findsNothing);
+  });
+
+  testWidgets('surah field chevron points forward (left in RTL)', (
+    tester,
+  ) async {
+    await pumpWrapped(
+      tester,
+      RangePicker(initial: mulk13to22, onChanged: (_) {}),
+    );
+    final paint = tester.widget<CustomPaint>(
+      find.descendant(
+        of: find.byType(DirectionalChevron),
+        matching: find.byType(CustomPaint),
+      ),
+    );
+    expect((paint.painter! as ChevronPainter).pointsLeft, isTrue);
   });
 }
