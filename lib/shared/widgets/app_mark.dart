@@ -16,7 +16,9 @@ class AppMark extends StatelessWidget {
       image: semanticLabel != null,
       excludeSemantics: true,
       child: Image.asset(
-        dark ? 'assets/brand/app_mark_dark.png' : 'assets/brand/app_mark_light.png',
+        dark
+            ? 'assets/brand/app_mark_dark.png'
+            : 'assets/brand/app_mark_light.png',
         width: size,
         height: size,
         filterQuality: FilterQuality.medium,

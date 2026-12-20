@@ -59,9 +59,8 @@ void main() {
 
   Future<void> pumpSettings(WidgetTester tester, Locale locale) async {
     final db = memoryDatabase();
-    await SettingsRepository(
-      db,
-    ).set(SettingKeys.calendarDisplay, CalendarDisplay.both);
+    await SettingsRepository(db)
+        .set(SettingKeys.calendarDisplay, CalendarDisplay.both);
     final container = testContainer(
       db: db,
       initial: const AppSettings().copyWith(
@@ -76,9 +75,7 @@ void main() {
 
   /// Whether the segments of [row] share the title's line.
   bool inline(WidgetTester tester, Finder row) {
-    final title = find
-        .descendant(of: row, matching: find.byType(Text))
-        .first;
+    final title = find.descendant(of: row, matching: find.byType(Text)).first;
     final control = find.descendant(
       of: row,
       matching: find.byWidgetPredicate((w) => w is SegmentedControl),
@@ -119,15 +116,12 @@ void main() {
   for (final locale in const [Locale('ar'), Locale('en')]) {
     for (final width in [320.0, 360.0]) {
       for (final scale in [1.0, 1.3]) {
-        testWidgets(
-          'settings segments at $width dp, ${locale.languageCode}, '
-          'text scale $scale',
-          (tester) async {
-            phone(tester, width, scale);
-            await pumpSettings(tester, locale);
-            expectTidy(tester);
-          },
-        );
+        testWidgets('settings segments at $width dp, ${locale.languageCode}, '
+            'text scale $scale', (tester) async {
+          phone(tester, width, scale);
+          await pumpSettings(tester, locale);
+          expectTidy(tester);
+        });
       }
     }
   }
@@ -135,10 +129,7 @@ void main() {
   testWidgets('the English Calendar row stacks at 320 dp', (tester) async {
     phone(tester, 320, 1);
     await pumpSettings(tester, const Locale('en'));
-    final calendar = find.ancestor(
-      of: find.text('Calendar'),
-      matching: rows(),
-    );
+    final calendar = find.ancestor(of: find.text('Calendar'), matching: rows());
     expect(inline(tester, calendar), isFalse);
     // Full width below the title.
     final control = find.descendant(
@@ -150,18 +141,15 @@ void main() {
 
   for (final locale in const [Locale('ar'), Locale('en')]) {
     for (final scale in [1.0, 1.3]) {
-      testWidgets(
-        'settings rows stay on one line at 480 dp, '
-        '${locale.languageCode}, text scale $scale',
-        (tester) async {
-          phone(tester, 480, scale);
-          await pumpSettings(tester, locale);
-          expectTidy(tester);
-          for (var i = 0; i < 4; i++) {
-            expect(inline(tester, rows().at(i)), isTrue);
-          }
-        },
-      );
+      testWidgets('settings rows stay on one line at 480 dp, '
+          '${locale.languageCode}, text scale $scale', (tester) async {
+        phone(tester, 480, scale);
+        await pumpSettings(tester, locale);
+        expectTidy(tester);
+        for (var i = 0; i < 4; i++) {
+          expect(inline(tester, rows().at(i)), isTrue);
+        }
+      });
     }
   }
 
