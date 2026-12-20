@@ -63,6 +63,14 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> set<T>(Setting<T> setting, T value) =>
       ref.read(settingsRepositoryProvider).set(setting, value);
 
+  /// Switches the UI language and sets that language's default digit
+  /// style. Choosing the current language changes nothing, so a digit style
+  /// picked by the user is kept.
+  Future<void> setLanguage(AppLanguage language) async {
+    if (language == state.language) return;
+    await ref.read(settingsRepositoryProvider).setLanguage(language);
+  }
+
   /// Removes the stored value of [setting], restoring its default.
   Future<void> reset(Setting<Object?> setting) =>
       ref.read(settingsRepositoryProvider).reset(setting);

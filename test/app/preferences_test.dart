@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/app/preferences.dart';
@@ -55,5 +56,79 @@ void main() {
     await SettingsRepository(db).set(SettingKeys.themeMode, ThemeMode.light);
     await pumpEventQueue();
     expect(container.read(themeModeProvider), ThemeMode.light);
+  });
+
+  group('language switch sets the digits', () {
+    late SettingsNotifier settings;
+    late ProviderContainer container;
+    late SettingsRepository repo;
+
+    setUp(() {
+      final db = memoryDatabase();
+      repo = SettingsRepository(db);
+      container = testContainer(db: db);
+      final sub = container.listen(settingsProvider, (_, _) {});
+      addTearDown(sub.close);
+      settings = container.read(settingsProvider.notifier);
+    });
+
+    Future<AppSettings> current() async {
+      await pumpEventQueue();
+      final state = container.read(settingsProvider);
+      final stored = await repo.load();
+      expect(state.language, stored.language);
+      expect(state.digits, stored.digits);
+      return stored;
+    }
+
+    test('English sets Western digits, Arabic sets Arabic-Indic', () async {
+      await settings.setLanguage(AppLanguage.en);
+      var s = await current();
+      expect(s.language, AppLanguage.en);
+      expect(s.digits, DigitStyle.western);
+
+      await settings.setLanguage(AppLanguage.ar);
+      s = await current();
+      expect(s.language, AppLanguage.ar);
+      expect(s.digits, DigitStyle.arabicIndic);
+    });
+
+    test('digits stay changeable after a switch', () async {
+      await settings.setLanguage(AppLanguage.en);
+      await current();
+      await settings.set(SettingKeys.digits, DigitStyle.arabicIndic);
+      final s = await current();
+      expect(s.language, AppLanguage.en);
+      expect(s.digits, DigitStyle.arabicIndic);
+    });
+
+    test('choosing the current language keeps the digits', () async {
+      await settings.setLanguage(AppLanguage.en);
+      await current();
+      await settings.set(SettingKeys.digits, DigitStyle.arabicIndic);
+      await current();
+      await settings.setLanguage(AppLanguage.en);
+      final s = await current();
+      expect(s.digits, DigitStyle.arabicIndic);
+    });
+
+    test('changing digits leaves the language alone', () async {
+      await settings.set(SettingKeys.digits, DigitStyle.western);
+      final s = await current();
+      expect(s.language, AppLanguage.ar);
+      expect(s.digits, DigitStyle.western);
+    });
+
+    test('both settings change in one update', () async {
+      final seen = <(AppLanguage, DigitStyle)>[];
+      final sub = container.listen(
+        settingsProvider,
+        (_, s) => seen.add((s.language, s.digits)),
+      );
+      addTearDown(sub.close);
+      await settings.setLanguage(AppLanguage.en);
+      await pumpEventQueue();
+      expect(seen, [(AppLanguage.en, DigitStyle.western)]);
+    });
   });
 }

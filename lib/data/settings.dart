@@ -5,8 +5,16 @@ import '../shared/format/digits.dart';
 
 export 'package:rasikh_core/rasikh_core.dart' show CalendarSystem;
 
-/// UI language.
-enum AppLanguage { ar, en }
+/// UI language, with the digit style chosen when switching to it.
+enum AppLanguage {
+  ar(DigitStyle.arabicIndic),
+  en(DigitStyle.western);
+
+  const AppLanguage(this.defaultDigits);
+
+  /// Digit style set when the user switches to this language.
+  final DigitStyle defaultDigits;
+}
 
 /// Which calendars dates are shown in.
 enum CalendarDisplay { hijri, gregorian, both }

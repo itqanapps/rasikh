@@ -90,6 +90,35 @@ void main() {
     expect(find.text('Display'), findsOneWidget);
   });
 
+  testWidgets('language switch sets the digits, which stay changeable', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openMore(tester);
+    Future<AppSettings> stored() => SettingsRepository(db).load();
+
+    await tap(tester, find.text('اللغة'));
+    await tap(tester, find.text('English'));
+    expect((await stored()).digits, DigitStyle.western);
+
+    // Arabic-Indic chosen by hand in English sticks, also when English is
+    // picked again.
+    await tap(tester, find.text('١٢٣'));
+    expect((await stored()).digits, DigitStyle.arabicIndic);
+    expect((await stored()).language, AppLanguage.en);
+    await tap(tester, find.text('Language'));
+    await tap(tester, find.text('English').last);
+    expect((await stored()).digits, DigitStyle.arabicIndic);
+
+    await tap(tester, find.text('Language'));
+    await tap(tester, find.text('العربية').last);
+    final s = await stored();
+    expect(s.language, AppLanguage.ar);
+    expect(s.digits, DigitStyle.arabicIndic);
+  });
+
   testWidgets('history edits and deletes entries, with undo', (tester) async {
     final db = memoryDatabase();
     await seedStarter(db);

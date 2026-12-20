@@ -53,9 +53,8 @@ class WelcomeStep extends ConsumerWidget {
               Segment(AppLanguage.en, l10n.languageEnglish),
             ],
             selected: language,
-            onChanged: (lang) => ref
-                .read(settingsProvider.notifier)
-                .set(SettingKeys.language, lang),
+            onChanged: (lang) =>
+                ref.read(settingsProvider.notifier).setLanguage(lang),
           ),
         ),
         Text(l10n.welcomeHint, style: muted),

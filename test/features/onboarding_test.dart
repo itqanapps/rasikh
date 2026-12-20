@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/plan_repository.dart';
+import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
+import 'package:rasikh/shared/format/digits.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../data/test_db.dart';
@@ -122,10 +124,29 @@ void main() {
     expect(find.text('ابدأ الإعداد'), findsOneWidget);
   });
 
-  testWidgets('language choice switches the UI to English', (tester) async {
-    await pumpApp(tester, memoryDatabase());
+  testWidgets('language choice switches the UI and digits', (tester) async {
+    final db = memoryDatabase();
+    await pumpApp(tester, db);
     await tapText(tester, 'English');
     expect(find.text('Get started'), findsOneWidget);
+    var s = await SettingsRepository(db).load();
+    expect(s.language, AppLanguage.en);
+    expect(s.digits, DigitStyle.western);
+
+    // A digit style chosen by hand is kept when the same language is
+    // picked again.
+    await SettingsRepository(db)
+        .set(SettingKeys.digits, DigitStyle.arabicIndic);
+    await tapText(tester, 'English');
+    expect(
+      (await SettingsRepository(db).load()).digits,
+      DigitStyle.arabicIndic,
+    );
+
+    await tapText(tester, 'العربية');
+    s = await SettingsRepository(db).load();
+    expect(s.language, AppLanguage.ar);
+    expect(s.digits, DigitStyle.arabicIndic);
   });
 
   testWidgets('language options keep their sides when the direction changes', (

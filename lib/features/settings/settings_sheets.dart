@@ -34,9 +34,7 @@ Future<void> showLanguageSheet(BuildContext context) => showAppSheet<void>(
                   title: name,
                   selected: lang == current,
                   onTap: () {
-                    ref
-                        .read(settingsProvider.notifier)
-                        .set(SettingKeys.language, lang);
+                    ref.read(settingsProvider.notifier).setLanguage(lang);
                     Navigator.pop(context);
                   },
                 ),

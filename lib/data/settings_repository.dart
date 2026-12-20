@@ -26,6 +26,13 @@ class SettingsRepository {
         ),
       );
 
+  /// Stores [language] with its default digit style in one transaction, so
+  /// watchers see both change together.
+  Future<void> setLanguage(AppLanguage language) => _db.transaction(() async {
+    await set(SettingKeys.language, language);
+    await set(SettingKeys.digits, language.defaultDigits);
+  });
+
   /// Removes the stored value of [setting], restoring its default.
   Future<void> reset(Setting<Object?> setting) =>
       (_db.delete(_db.settings)..where((t) => t.key.equals(setting.key))).go();
