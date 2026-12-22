@@ -1,7 +1,7 @@
 /// The app version and build number, kept in sync with `version` in
 /// `pubspec.yaml` (a test checks this).
 const appVersion = '0.1.0';
-const appBuild = 11;
+const appBuild = 12;
 
 /// Version and build, e.g. «0.1.0+4»; tells beta builds apart in error logs
 /// and problem reports.
