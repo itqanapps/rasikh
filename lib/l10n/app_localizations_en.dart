@@ -688,7 +688,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stateConsolidating => 'Consolidating';
 
   @override
-  String get stateEstablished => 'Established';
+  String get stateEstablished => 'Rasikh';
 
   @override
   String get stateDue => 'Needs revision';
@@ -897,7 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsStatesInfo =>
-      '\"Consolidating\": memorized recently, still in near revision. \"Established\": settled and revised on time. \"Needs revision\": longer than its cycle since it was last revised.';
+      '\"Consolidating\": memorized recently, still in near revision. \"Rasikh\": firmly rooted, solid in memory and revised on time. \"Needs revision\": longer than its cycle since it was last revised.';
 
   @override
   String get statsEstimateTitle => 'Estimated completion';
@@ -985,13 +985,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarGregorian => 'Gregorian';
 
   @override
-  String get poolEstablished => 'All established material';
+  String get poolEstablished => 'All Rasikh material';
 
   @override
   String get poolAllMemorized => 'Everything you memorized';
 
   @override
-  String get poolEstablishedObject => 'established material';
+  String get poolEstablishedObject => 'Rasikh material';
 
   @override
   String get poolAllObject => 'everything you memorized';

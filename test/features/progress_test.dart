@@ -6,6 +6,7 @@ import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/plan_repository.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
+import 'package:rasikh/shared/format/digits.dart';
 import 'package:rasikh/features/progress/widgets/map_style.dart';
 import 'package:rasikh/features/progress/widgets/unit_state_shape.dart';
 import 'package:rasikh_core/rasikh_core.dart';
@@ -262,6 +263,44 @@ void main() {
     ).all()).whereType<Unmarked>().single;
     expect(unmarked.range, Quran.surah(114).range);
     expect(find.bySemanticsLabel('سورة الناس، لم يبدأ'), findsOneWidget);
+  });
+
+  Future<void> useEnglish(AppDatabase db) async {
+    final settings = SettingsRepository(db);
+    await settings.set(SettingKeys.language, AppLanguage.en);
+    await settings.set(SettingKeys.digits, DigitStyle.western);
+  }
+
+  testWidgets('English map: transliterated names and the Rasikh state', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await useEnglish(db);
+    await pumpApp(tester, db);
+    await tap(tester, find.text('Progress').last);
+
+    expect(find.bySemanticsLabel('Surah An-Nās, Rasikh'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Surah Al-Fātihah, Consolidating'),
+      findsOneWidget,
+    );
+    expect(find.text('Rasikh'), findsOneWidget);
+    expect(find.text('Established'), findsNothing);
+
+    await tap(tester, find.bySemanticsLabel('Surah An-Nās, Rasikh'));
+    expect(find.text('Surah An-Nās'), findsOneWidget);
+    expect(find.text('Rasikh'), findsNWidgets(2));
+
+    // The state info explains the name.
+    Navigator.of(tester.element(find.text('Surah An-Nās'))).pop();
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Detailed stats'));
+    await tap(tester, find.byIcon(Icons.info_outline).first);
+    expect(
+      find.textContaining('"Rasikh": firmly rooted, solid in memory'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('stats show totals, distribution and the estimate', (
