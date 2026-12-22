@@ -21,7 +21,7 @@ class TodayWidgetViews(
     private val size: WidgetSize,
 ) {
     private val pkg = context.packageName
-    private val palette = WidgetPalette(context, snapshot?.dynamicColors == true)
+    private val palette = WidgetPalette(snapshot?.dynamicColors == true)
     private val root = RemoteViews(pkg, R.layout.widget_today)
 
     fun build(day: WidgetDay?): RemoteViews {
@@ -30,7 +30,7 @@ class TodayWidgetViews(
             "setLayoutDirection",
             if (snapshot?.rtl != false) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
         )
-        palette.background(root, android.R.id.background, Role.SURFACE)
+        palette.background(root, android.R.id.background, R.drawable.widget_bg_dynamic)
         palette.text(root, R.id.widget_title, Role.INK)
         palette.text(root, R.id.widget_header_text, Role.MUTED)
         root.removeAllViews(R.id.widget_content)
@@ -137,6 +137,7 @@ class TodayWidgetViews(
         }
         if (icon != null) {
             root.setImageViewResource(R.id.widget_header_icon, icon)
+            if (icon == R.drawable.widget_ic_leaf) palette.image(root, R.id.widget_header_icon, Role.PRIMARY)
             root.setViewVisibility(R.id.widget_header_icon, View.VISIBLE)
         }
     }
@@ -162,7 +163,8 @@ class TodayWidgetViews(
         v.setTextViewText(R.id.footer_range, next.task.range)
         palette.text(v, R.id.footer_day, Role.MUTED)
         palette.text(v, R.id.footer_range, Role.INK)
-        palette.background(v, R.id.footer_sep, Role.SEPARATOR)
+        palette.fill(v, R.id.footer_sep, Role.SEPARATOR)
+        palette.fill(v, R.id.footer_line, Role.LINE)
         open(v, R.id.footer, next.date)
         add(v)
     }
@@ -174,7 +176,7 @@ class TodayWidgetViews(
         v.setTextViewText(R.id.task_range, if (task.done) struck(task.range) else task.range)
         palette.text(v, R.id.task_label, Role.MUTED)
         palette.text(v, R.id.task_range, Role.INK)
-        palette.background(v, R.id.task_sep, Role.SEPARATOR)
+        palette.fill(v, R.id.task_sep, Role.SEPARATOR)
         // Done rows stay, dimmed, so the list does not jump.
         if (task.done) v.setFloat(R.id.task_row, "setAlpha", 0.55f)
         v.setOnClickPendingIntent(R.id.task_row, WidgetLaunch.today(context))
@@ -201,17 +203,30 @@ class TodayWidgetViews(
             val cell = RemoteViews(pkg, R.layout.widget_week_day)
             cell.setTextViewText(R.id.day_weekday, d.weekday)
             cell.setTextViewText(R.id.day_number, d.day)
-            palette.text(cell, R.id.day_weekday, Role.MUTED)
-            palette.text(cell, R.id.day_number, Role.INK)
+            // With wallpaper colors today is a filled pill: its texts and
+            // dots take the color on it, as track colors would not show.
+            val pill = d.current && palette.dynamic
+            palette.text(cell, R.id.day_weekday, if (pill) Role.ON_PRIMARY else Role.MUTED)
+            palette.text(cell, R.id.day_number, if (pill) Role.ON_PRIMARY else Role.INK)
             if (d.current) {
                 cell.setInt(R.id.day_cell, "setBackgroundResource", R.drawable.widget_day_current)
-                palette.background(cell, R.id.day_cell, Role.PRIMARY)
+                palette.background(cell, R.id.day_cell, R.drawable.widget_day_current_dynamic)
             }
-            if (d.after || d.rest) cell.setFloat(R.id.day_cell, "setAlpha", 0.7f)
-            if (d.rest) cell.addView(R.id.day_dots, RemoteViews(pkg, R.layout.widget_leaf_small))
+            // Dimming would cost the pill its contrast; it stands out anyway.
+            if ((d.after || d.rest) && !pill) cell.setFloat(R.id.day_cell, "setAlpha", 0.7f)
+            if (d.rest) {
+                val leaf = RemoteViews(pkg, R.layout.widget_leaf_small)
+                palette.image(leaf, R.id.small_leaf, if (pill) Role.ON_PRIMARY else Role.MUTED)
+                cell.addView(R.id.day_dots, leaf)
+            }
             for ((track, done) in d.dots.take(3)) {
                 val dot = RemoteViews(pkg, R.layout.widget_dot_small)
-                dot.setImageViewResource(R.id.small_dot, dot(track, done))
+                val icon = when {
+                    !pill -> dot(track, done)
+                    done -> R.drawable.widget_dot_on_primary
+                    else -> R.drawable.widget_ring_on_primary
+                }
+                dot.setImageViewResource(R.id.small_dot, icon)
                 cell.addView(R.id.day_dots, dot)
             }
             open(cell, R.id.day_cell, d.date)
@@ -236,8 +251,8 @@ class TodayWidgetViews(
     private fun pill(text: String): RemoteViews {
         val v = RemoteViews(pkg, R.layout.widget_pill)
         v.setTextViewText(R.id.pill, text)
-        palette.background(v, R.id.pill, Role.PRIMARY_SOFT)
-        palette.text(v, R.id.pill, Role.PRIMARY)
+        palette.background(v, R.id.pill, R.drawable.widget_pill_dynamic)
+        palette.text(v, R.id.pill, Role.ON_PRIMARY_CONTAINER)
         v.setOnClickPendingIntent(R.id.pill, WidgetLaunch.setup(context))
         return v
     }
