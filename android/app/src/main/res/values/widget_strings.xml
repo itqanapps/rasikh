@@ -9,4 +9,10 @@
     <string name="widget_preview_new_range">البقرة 1–5</string>
     <string name="widget_preview_near_range">الملك 1–22</string>
     <string name="widget_preview_far_range">النبأ 1–40</string>
+    <string name="widget_config_title">Widget settings</string>
+    <string name="widget_config_colors">Colors from wallpaper</string>
+    <string name="widget_config_colors_hint">The widget takes its colors from the phone\'s wallpaper instead of the app\'s teal.</string>
+    <string name="widget_config_old_android">Wallpaper colors need Android 12 or later.</string>
+    <string name="widget_config_save">Save</string>
+    <string name="widget_config_done">Done</string>
 </resources>

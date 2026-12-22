@@ -2,9 +2,6 @@ import 'package:rasikh/features/widgets/widget_bridge.dart';
 
 /// Records snapshots saved for the home-screen widget.
 class FakeHomeWidget implements HomeWidgetBridge {
-  FakeHomeWidget({this.dynamicColors = true});
-
-  bool dynamicColors;
   final saved = <String>[];
   WidgetLaunch? launch;
 
@@ -17,7 +14,4 @@ class FakeHomeWidget implements HomeWidgetBridge {
     launch = null;
     return l;
   }
-
-  @override
-  Future<bool> supportsDynamicColors() async => dynamicColors;
 }

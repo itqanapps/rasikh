@@ -40,7 +40,6 @@ Map<String, Object?> buildWidgetSnapshot({
   required TodayView view,
   required AppSettings settings,
   required AppLocalizations l10n,
-  bool dynamicColors = false,
   int days = widgetSnapshotDays,
 }) {
   final b = _Builder(view, settings, l10n);
@@ -48,7 +47,6 @@ Map<String, Object?> buildWidgetSnapshot({
     'version': widgetSnapshotVersion,
     'language': settings.language.name,
     'rtl': settings.language == AppLanguage.ar,
-    'dynamicColors': dynamicColors,
     'appName': l10n.appTitle,
     'stale': l10n.widgetStale,
     'days': [for (var i = 0; i < days; i++) b.day(view.today.addDays(i))],

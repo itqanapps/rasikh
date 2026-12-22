@@ -9,4 +9,10 @@
     <string name="widget_preview_new_range">البقرة ١–٥</string>
     <string name="widget_preview_near_range">الملك ١–٢٢</string>
     <string name="widget_preview_far_range">النبأ ١–٤٠</string>
+    <string name="widget_config_title">إعدادات الأداة</string>
+    <string name="widget_config_colors">ألوان من الخلفية</string>
+    <string name="widget_config_colors_hint">تأخذ الأداة ألوانها من خلفية الهاتف بدل ألوان التطبيق.</string>
+    <string name="widget_config_old_android">ألوان الخلفية تتطلّب أندرويد ١٢ أو أحدث.</string>
+    <string name="widget_config_save">حفظ</string>
+    <string name="widget_config_done">تم</string>
 </resources>

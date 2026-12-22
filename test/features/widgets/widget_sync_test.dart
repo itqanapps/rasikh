@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
@@ -54,10 +53,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(today(widget)['count'], '2');
 
-    await SettingsRepository(db).set(SettingKeys.widgetDynamicColors, true);
-    await tester.pumpAndSettle();
-    expect(last(widget)['dynamicColors'], isTrue);
-
     // An unrelated setting changes nothing shown: no new write.
     final count = widget.saved.length;
     await SettingsRepository(db).set(SettingKeys.estimatedCompletion, true);
@@ -90,14 +85,9 @@ void main() {
     expect(find.byType(OnboardingScreen), findsOneWidget);
   });
 
-  testWidgets('wallpaper colors switch in More, only where supported', (
+  testWidgets('widget colors are set on the widget, not in More', (
     tester,
   ) async {
-    Future<void> openMore() async {
-      await tester.tap(find.text('المزيد').last);
-      await tester.pumpAndSettle();
-    }
-
     final db = memoryDatabase();
     await seedStarter(db);
     final widget = FakeHomeWidget();
@@ -106,33 +96,9 @@ void main() {
       db,
       overrides: [homeWidgetProvider.overrideWithValue(widget)],
     );
-    await openMore();
-    final row = find.text('ألوان الأداة من الخلفية');
-    expect(row, findsOneWidget);
-    final settings = await SettingsRepository(db).load();
-    expect(settings.widgetDynamicColors, isFalse);
-    await tester.ensureVisible(row);
-    await tester.tap(row);
-    await tester.pumpAndSettle();
-    expect((await SettingsRepository(db).load()).widgetDynamicColors, isTrue);
-    expect(last(widget)['dynamicColors'], isTrue);
-  });
-
-  testWidgets('no wallpaper colors switch below Android 12', (tester) async {
-    final db = memoryDatabase();
-    await seedStarter(db);
-    await pumpApp(
-      tester,
-      db,
-      overrides: [
-        homeWidgetProvider.overrideWithValue(
-          FakeHomeWidget(dynamicColors: false),
-        ),
-      ],
-    );
     await tester.tap(find.text('المزيد').last);
     await tester.pumpAndSettle();
     expect(find.text('ألوان الأداة من الخلفية'), findsNothing);
-    expect(find.byType(Switch), findsWidgets);
+    expect(last(widget).containsKey('dynamicColors'), isFalse);
   });
 }

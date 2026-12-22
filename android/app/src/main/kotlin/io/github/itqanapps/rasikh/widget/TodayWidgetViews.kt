@@ -19,9 +19,10 @@ class TodayWidgetViews(
     private val context: Context,
     private val snapshot: WidgetSnapshot?,
     private val size: WidgetSize,
+    dynamicColors: Boolean,
 ) {
     private val pkg = context.packageName
-    private val palette = WidgetPalette(snapshot?.dynamicColors == true)
+    private val palette = WidgetPalette(dynamicColors)
     private val root = RemoteViews(pkg, R.layout.widget_today)
 
     fun build(day: WidgetDay?): RemoteViews {

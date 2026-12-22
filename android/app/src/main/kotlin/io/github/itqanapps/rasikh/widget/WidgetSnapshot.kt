@@ -9,8 +9,8 @@ import org.json.JSONObject
  * localized. The widget only picks the entry for the current date.
  */
 class WidgetSnapshot(
+    val language: String?,
     val rtl: Boolean,
-    val dynamicColors: Boolean,
     val appName: String,
     val stale: String,
     val days: List<WidgetDay>,
@@ -28,8 +28,8 @@ class WidgetSnapshot(
                 val o = JSONObject(json)
                 if (o.optInt("version") != VERSION) return null
                 WidgetSnapshot(
+                    language = o.text("language"),
                     rtl = o.optBoolean("rtl", true),
-                    dynamicColors = o.optBoolean("dynamicColors"),
                     appName = o.optString("appName"),
                     stale = o.optString("stale"),
                     days = o.optJSONArray("days").objects().map(WidgetDay::from),

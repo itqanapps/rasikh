@@ -44,6 +44,14 @@ class TodayWidgetProvider : AppWidgetProvider() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) render(context, manager, intArrayOf(id))
     }
 
+    override fun onDeleted(context: Context, ids: IntArray) {
+        WidgetStore.forget(context, ids)
+    }
+
+    override fun onRestored(context: Context, oldIds: IntArray, newIds: IntArray) {
+        WidgetStore.move(context, oldIds, newIds)
+    }
+
     override fun onDisabled(context: Context) {
         WidgetStore.cancelMidnight(context)
     }
@@ -66,7 +74,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
             snapshot: WidgetSnapshot?,
             day: WidgetDay?,
         ): RemoteViews {
-            fun build(size: WidgetSize) = TodayWidgetViews(context, snapshot, size).build(day)
+            val colors = WidgetStore.dynamicColors(context, id)
+            fun build(size: WidgetSize) = TodayWidgetViews(context, snapshot, size, colors).build(day)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 return RemoteViews(
                     mapOf(

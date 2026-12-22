@@ -85,7 +85,7 @@ void main() {
     final s = snapshot();
     expect(s['version'], widgetSnapshotVersion);
     expect(s['rtl'], isTrue);
-    expect(s['dynamicColors'], isFalse);
+    expect(s.containsKey('dynamicColors'), isFalse);
     expect(days(s).map((d) => d['date']), [
       for (var i = 0; i < 8; i++) testToday.addDays(i).toIso(),
     ]);

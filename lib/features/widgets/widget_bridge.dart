@@ -61,9 +61,6 @@ abstract interface class HomeWidgetBridge {
   /// The tap that opened or resumed the app from the widget, once; null
   /// when the app was not opened from the widget.
   Future<WidgetLaunch?> takeLaunch();
-
-  /// Whether the system offers wallpaper colors to widgets (Android 12+).
-  Future<bool> supportsDynamicColors();
 }
 
 /// No widget on this platform.
@@ -75,9 +72,6 @@ final class NoHomeWidget implements HomeWidgetBridge {
 
   @override
   Future<WidgetLaunch?> takeLaunch() async => null;
-
-  @override
-  Future<bool> supportsDynamicColors() async => false;
 }
 
 /// The Android widget, over the `rasikh/widget` channel.
@@ -107,24 +101,9 @@ final class ChannelHomeWidget implements HomeWidgetBridge {
       return null;
     }
   }
-
-  @override
-  Future<bool> supportsDynamicColors() async {
-    try {
-      return await _channel.invokeMethod<bool>('supportsDynamicColors') ??
-          false;
-    } on Object {
-      return false;
-    }
-  }
 }
 
 /// The widget bridge. Overridden in `main` on Android.
 final homeWidgetProvider = Provider<HomeWidgetBridge>(
   (ref) => const NoHomeWidget(),
-);
-
-/// Whether the wallpaper-colors switch applies on this device.
-final widgetDynamicColorsSupportedProvider = FutureProvider<bool>(
-  (ref) => ref.watch(homeWidgetProvider).supportsDynamicColors(),
 );

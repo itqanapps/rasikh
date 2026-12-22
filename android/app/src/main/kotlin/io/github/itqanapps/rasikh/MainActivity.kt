@@ -67,8 +67,6 @@ class MainActivity : FlutterActivity() {
                     result.success(widgetLaunch)
                     widgetLaunch = null
                 }
-                "supportsDynamicColors" ->
-                    result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
                 else -> result.notImplemented()
             }
         }

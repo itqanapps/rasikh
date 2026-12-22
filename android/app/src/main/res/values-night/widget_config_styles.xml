@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget settings screen: a calm card in the app's teal, dark. -->
+    <style name="WidgetConfigTheme" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@drawable/widget_config_bg</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="android:colorAccent">@color/widget_primary</item>
+        <item name="android:colorControlActivated">@color/widget_primary</item>
+    </style>
+</resources>

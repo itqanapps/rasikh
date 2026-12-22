@@ -10,7 +10,6 @@ import '../../shared/format/digits.dart';
 import '../../shared/format/formatters.dart';
 import '../../shared/widgets/list_card.dart';
 import '../../shared/widgets/segmented_control.dart';
-import '../widgets/widget_bridge.dart';
 import 'settings_sheets.dart';
 
 /// Stores a setting.
@@ -64,22 +63,6 @@ class DisplaySettings extends ConsumerWidget {
               selected: s.themeMode,
               onChanged: (v) => _set(ref, SettingKeys.themeMode, v),
             ),
-            if (ref.watch(widgetDynamicColorsSupportedProvider).value ?? false)
-              ListRow(
-                title: l10n.settingsWidgetColors,
-                subtitle: l10n.settingsWidgetColorsHint,
-                chevron: false,
-                onTap: () => _set(
-                  ref,
-                  SettingKeys.widgetDynamicColors,
-                  !s.widgetDynamicColors,
-                ),
-                trailing: Switch(
-                  value: s.widgetDynamicColors,
-                  onChanged: (v) =>
-                      _set(ref, SettingKeys.widgetDynamicColors, v),
-                ),
-              ),
           ],
         ),
       ],

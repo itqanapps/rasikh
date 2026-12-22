@@ -2120,11 +2120,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetTomorrow => 'غدًا';
-
-  @override
-  String get settingsWidgetColors => 'ألوان الأداة من الخلفية';
-
-  @override
-  String get settingsWidgetColorsHint =>
-      'أداة الشاشة الرئيسية تأخذ ألوانها من خلفية الهاتف.';
 }

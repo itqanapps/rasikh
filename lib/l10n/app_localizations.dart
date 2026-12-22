@@ -3412,18 +3412,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'غدًا'**
   String get widgetTomorrow;
-
-  /// Settings switch: the home-screen widget uses the wallpaper colors (Material You) instead of the app's teal.
-  ///
-  /// In ar, this message translates to:
-  /// **'ألوان الأداة من الخلفية'**
-  String get settingsWidgetColors;
-
-  /// Settings switch subtitle.
-  ///
-  /// In ar, this message translates to:
-  /// **'أداة الشاشة الرئيسية تأخذ ألوانها من خلفية الهاتف.'**
-  String get settingsWidgetColorsHint;
 }
 
 class _AppLocalizationsDelegate

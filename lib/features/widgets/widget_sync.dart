@@ -22,14 +22,12 @@ final widgetSyncProvider = Provider<void>((ref) {
   if (view == null) return;
   final writer = ref.read(_writerProvider);
   final language = settings.language;
-  final dynamicColors = settings.widgetDynamicColors;
   unawaited(
     writer.write(() {
       final snapshot = buildWidgetSnapshot(
         view: view,
         settings: settings,
         l10n: lookupAppLocalizations(Locale(language.name)),
-        dynamicColors: dynamicColors,
       );
       return jsonEncode(snapshot);
     }),

@@ -2095,11 +2095,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetTomorrow => 'Tomorrow';
-
-  @override
-  String get settingsWidgetColors => 'Widget colors from wallpaper';
-
-  @override
-  String get settingsWidgetColorsHint =>
-      'The home-screen widget takes its colors from the phone\'s wallpaper.';
 }
