@@ -5,51 +5,59 @@ import android.widget.RemoteViews
 import io.github.itqanapps.rasikh.R
 
 /**
- * Colors the widget can take from the wallpaper, as color resources from
- * values-v31 (light) and values-night-v31 (dark).
+ * Widget colors as color resources: [teal] from values/values-night,
+ * [dynamic] (wallpaper, Material You) from values-v31/values-night-v31.
  */
-enum class Role(val color: Int) {
-    INK(R.color.widget_dyn_ink),
-    MUTED(R.color.widget_dyn_muted),
-    PRIMARY(R.color.widget_dyn_primary),
-    ON_PRIMARY(R.color.widget_dyn_on_primary),
-    ON_PRIMARY_CONTAINER(R.color.widget_dyn_on_primary_container),
-    SEPARATOR(R.color.widget_dyn_separator),
-    LINE(R.color.widget_dyn_line),
+enum class Role(val teal: Int, val dynamic: Int) {
+    INK(R.color.widget_ink, R.color.widget_dyn_ink),
+    MUTED(R.color.widget_muted, R.color.widget_dyn_muted),
+    PRIMARY(R.color.widget_primary, R.color.widget_dyn_primary),
+    LEAF(R.color.widget_leaf, R.color.widget_dyn_primary),
+    ON_PRIMARY(R.color.widget_surface, R.color.widget_dyn_on_primary),
+    PILL_TEXT(R.color.widget_primary, R.color.widget_dyn_on_primary_container),
+    SEPARATOR(R.color.widget_separator, R.color.widget_dyn_separator),
+    LINE(R.color.widget_line, R.color.widget_dyn_line),
+
+    /** The logo mark keeps its color in both modes. */
+    MARK(R.color.widget_mark, R.color.widget_mark),
 }
 
 /**
- * Applies wallpaper (Material You) colors over the teal defaults of the
- * layouts. Colors are resources, resolved by the launcher when it draws
- * the widget, so they follow the system light/dark theme. Does nothing
- * when off or below Android 12. Track dots and the logo mark keep their
- * colors.
+ * Colors the widget in teal or wallpaper colors. Every call sets the
+ * property in both modes: the launcher reapplies a new render onto the
+ * views it already shows, so a value left to the layout default would keep
+ * whatever an earlier render set. Colors are resources, resolved by the
+ * launcher when it draws, so they follow the system light/dark theme.
+ * Below Android 12 only teal exists and the layout defaults are never
+ * changed, so colors are left as they are.
  */
 class WidgetPalette(enabled: Boolean) {
     val dynamic = enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
+    private fun color(role: Role) = if (dynamic) role.dynamic else role.teal
+
     fun text(views: RemoteViews, id: Int, role: Role) {
-        if (dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            views.setColor(id, "setTextColor", role.color)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            views.setColor(id, "setTextColor", color(role))
         }
     }
 
     /** A plain color view (separator, line). */
     fun fill(views: RemoteViews, id: Int, role: Role) {
-        if (dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            views.setColor(id, "setBackgroundColor", role.color)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            views.setColor(id, "setBackgroundColor", color(role))
         }
     }
 
-    /** Tints a vector icon. */
+    /** Tints a single-color vector icon. */
     fun image(views: RemoteViews, id: Int, role: Role) {
-        if (dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            views.setColorStateList(id, "setImageTintList", role.color)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            views.setColorStateList(id, "setImageTintList", color(role))
         }
     }
 
-    /** Swaps the background for its wallpaper-colored [drawable] (drawable-v31). */
-    fun background(views: RemoteViews, id: Int, drawable: Int) {
-        if (dynamic) views.setInt(id, "setBackgroundResource", drawable)
+    /** Sets the [teal] background, or its wallpaper-colored [dynamic] one (drawable-v31). */
+    fun background(views: RemoteViews, id: Int, teal: Int, dynamic: Int) {
+        views.setInt(id, "setBackgroundResource", if (this.dynamic) dynamic else teal)
     }
 }

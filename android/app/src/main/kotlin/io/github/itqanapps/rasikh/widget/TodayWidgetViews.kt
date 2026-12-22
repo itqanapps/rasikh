@@ -31,9 +31,15 @@ class TodayWidgetViews(
             "setLayoutDirection",
             if (snapshot?.rtl != false) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
         )
-        palette.background(root, android.R.id.background, R.drawable.widget_bg_dynamic)
+        // The launcher reapplies this onto the views it shows, so the frame
+        // is reset in full: colors, header and content gravity.
+        palette.background(root, android.R.id.background, R.drawable.widget_bg, R.drawable.widget_bg_dynamic)
         palette.text(root, R.id.widget_title, Role.INK)
         palette.text(root, R.id.widget_header_text, Role.MUTED)
+        root.setViewVisibility(R.id.widget_header, View.VISIBLE)
+        root.setViewVisibility(R.id.widget_header_text, View.GONE)
+        root.setViewVisibility(R.id.widget_header_icon, View.GONE)
+        root.setInt(R.id.widget_content, "setGravity", android.view.Gravity.START or android.view.Gravity.TOP)
         root.removeAllViews(R.id.widget_content)
         root.setOnClickPendingIntent(android.R.id.background, WidgetLaunch.today(context))
 
@@ -141,7 +147,7 @@ class TodayWidgetViews(
         }
         if (icon != null) {
             root.setImageViewResource(R.id.widget_header_icon, icon)
-            if (icon == R.drawable.widget_ic_leaf) palette.image(root, R.id.widget_header_icon, Role.PRIMARY)
+            palette.image(root, R.id.widget_header_icon, if (icon == R.drawable.widget_ic_leaf) Role.LEAF else Role.MARK)
             root.setViewVisibility(R.id.widget_header_icon, View.VISIBLE)
         }
     }
@@ -213,8 +219,7 @@ class TodayWidgetViews(
             palette.text(cell, R.id.day_weekday, if (pill) Role.ON_PRIMARY else Role.MUTED)
             palette.text(cell, R.id.day_number, if (pill) Role.ON_PRIMARY else Role.INK)
             if (d.current) {
-                cell.setInt(R.id.day_cell, "setBackgroundResource", R.drawable.widget_day_current)
-                palette.background(cell, R.id.day_cell, R.drawable.widget_day_current_dynamic)
+                palette.background(cell, R.id.day_cell, R.drawable.widget_day_current, R.drawable.widget_day_current_dynamic)
             }
             // Dimming would cost the pill its contrast; it stands out anyway.
             if ((d.after || d.rest) && !pill) cell.setFloat(R.id.day_cell, "setAlpha", 0.7f)
@@ -255,8 +260,8 @@ class TodayWidgetViews(
     private fun pill(text: String): RemoteViews {
         val v = RemoteViews(pkg, R.layout.widget_pill)
         v.setTextViewText(R.id.pill, text)
-        palette.background(v, R.id.pill, R.drawable.widget_pill_dynamic)
-        palette.text(v, R.id.pill, Role.ON_PRIMARY_CONTAINER)
+        palette.background(v, R.id.pill, R.drawable.widget_pill, R.drawable.widget_pill_dynamic)
+        palette.text(v, R.id.pill, Role.PILL_TEXT)
         v.setOnClickPendingIntent(R.id.pill, WidgetLaunch.setup(context))
         return v
     }
