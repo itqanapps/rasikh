@@ -2095,4 +2095,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetTomorrow => 'Tomorrow';
+
+  @override
+  String get widgetTodayShort => 'Today';
 }

@@ -75,6 +75,7 @@ class _Builder {
         'date': date.toIso(),
         'state': WidgetDayState.noPlan.name,
         'title': l10n.appTitle,
+        'shortTitle': l10n.appTitle,
         'heading': l10n.todayNoPlan,
         'body': l10n.todayNoPlanBody,
         'action': l10n.todaySetUpPlan,
@@ -95,6 +96,7 @@ class _Builder {
       'date': date.toIso(),
       'state': state.name,
       'title': rest ? l10n.restDayTitle : l10n.todayWird,
+      'shortTitle': rest ? l10n.restDayTitle : l10n.widgetTodayShort,
       'heading': state == WidgetDayState.done ? l10n.todayAllDoneShort : null,
       'body': switch (state) {
         WidgetDayState.done => l10n.todayAllDone,

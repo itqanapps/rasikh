@@ -45,6 +45,8 @@ class WidgetDay(
     val date: String,
     val state: String,
     val title: String,
+    /** The title for widgets two cells wide. */
+    val shortTitle: String,
     val heading: String?,
     val body: String?,
     val action: String?,
@@ -63,6 +65,7 @@ class WidgetDay(
             date = o.optString("date"),
             state = o.optString("state"),
             title = o.optString("title"),
+            shortTitle = o.optString("shortTitle").ifEmpty { o.optString("title") },
             heading = o.text("heading"),
             body = o.text("body"),
             action = o.text("action"),

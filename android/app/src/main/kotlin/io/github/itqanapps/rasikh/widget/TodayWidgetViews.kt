@@ -56,13 +56,13 @@ class TodayWidgetViews(
 
     private fun tasks(day: WidgetDay) {
         if (size == WidgetSize.SMALL) {
-            header(day.title, icon = R.drawable.widget_ic_mark)
+            header(title(day), icon = R.drawable.widget_ic_mark)
             add(count(day.count, day.ofTotal))
             add(muted(day.leftToday))
             for (task in day.tasks.filter { !it.done }.take(2)) add(shortRow(task))
             return
         }
-        header(day.title, text = day.remaining)
+        header(title(day), text = day.remaining)
         if (size == WidgetSize.LARGE) add(week(day))
         taskRows(day)
         footer(day)
@@ -76,7 +76,7 @@ class TodayWidgetViews(
             return
         }
         if (size == WidgetSize.LARGE) {
-            header(day.title, text = day.doneCount)
+            header(title(day), text = day.doneCount)
             add(week(day))
             add(spacer())
         } else {
@@ -92,7 +92,7 @@ class TodayWidgetViews(
     }
 
     private fun rest(day: WidgetDay) {
-        header(day.title, icon = R.drawable.widget_ic_leaf)
+        header(title(day), icon = R.drawable.widget_ic_leaf)
         val next = day.next
         if (size == WidgetSize.SMALL) {
             add(spacer())
@@ -113,7 +113,7 @@ class TodayWidgetViews(
     }
 
     private fun empty(day: WidgetDay) {
-        header(day.title, icon = R.drawable.widget_ic_mark)
+        header(title(day), icon = R.drawable.widget_ic_mark)
         if (size == WidgetSize.LARGE) add(week(day))
         day.body?.let { add(muted(it)) }
         if (size == WidgetSize.LARGE) footer(day)
@@ -121,7 +121,7 @@ class TodayWidgetViews(
 
     private fun noPlan(day: WidgetDay) {
         root.setOnClickPendingIntent(android.R.id.background, WidgetLaunch.setup(context))
-        header(day.title, icon = R.drawable.widget_ic_mark)
+        header(title(day), icon = R.drawable.widget_ic_mark)
         day.heading?.let { add(strong(it)) }
         day.body?.let { add(muted(it)) }
         add(spacer())
@@ -129,6 +129,9 @@ class TodayWidgetViews(
     }
 
     // Parts
+
+    /** The day's title; the short one when two cells wide. */
+    private fun title(day: WidgetDay) = if (size == WidgetSize.SMALL) day.shortTitle else day.title
 
     private fun header(title: String, text: String? = null, icon: Int? = null) {
         root.setTextViewText(R.id.widget_title, title)

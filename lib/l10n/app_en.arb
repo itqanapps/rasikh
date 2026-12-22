@@ -552,5 +552,6 @@
   "widgetCount": "{done} of {total}",
   "widgetMoreTasks": "+{count} more",
   "widgetStale": "Open the app to see today's portion.",
-  "widgetTomorrow": "Tomorrow"
+  "widgetTomorrow": "Tomorrow",
+  "widgetTodayShort": "Today"
 }

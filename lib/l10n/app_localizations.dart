@@ -3412,6 +3412,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'غدًا'**
   String get widgetTomorrow;
+
+  /// Home-screen widget title when the widget is only two cells wide, where the full title (todayWird) does not fit in English.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم'**
+  String get widgetTodayShort;
 }
 
 class _AppLocalizationsDelegate

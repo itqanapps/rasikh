@@ -2120,4 +2120,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetTomorrow => 'غدًا';
+
+  @override
+  String get widgetTodayShort => 'ورد اليوم';
 }

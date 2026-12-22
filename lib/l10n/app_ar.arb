@@ -2830,5 +2830,9 @@
   "widgetTomorrow": "غدًا",
   "@widgetTomorrow": {
     "description": "Large home-screen widget footer: label of the next day's task when it is tomorrow. Starts the line (capitalized in English)."
+  },
+  "widgetTodayShort": "ورد اليوم",
+  "@widgetTodayShort": {
+    "description": "Home-screen widget title when the widget is only two cells wide, where the full title (todayWird) does not fit in English."
   }
 }

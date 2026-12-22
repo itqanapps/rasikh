@@ -95,6 +95,7 @@ void main() {
     final today = days(snapshot()).first;
     expect(today['state'], 'tasks');
     expect(today['title'], 'ورد اليوم');
+    expect(today['shortTitle'], 'ورد اليوم');
     expect(today['count'], '٣');
     expect(today['ofTotal'], 'من ٣');
     expect(today['remaining'], 'متبقٍ ٣ من ٣');
@@ -176,6 +177,7 @@ void main() {
     final today = days(s).first;
     expect(today['state'], 'rest');
     expect(today['title'], 'يوم راحة');
+    expect(today['shortTitle'], 'يوم راحة');
     expect(today['body'], startsWith('لا مهام اليوم.'));
     expect(tasksOf(today), isEmpty);
     final next = today['next']! as Map<String, Object?>;
@@ -282,6 +284,8 @@ void main() {
     expect(s['language'], 'en');
     final today = days(s).first;
     expect(today['title'], "Today's portion");
+    // Two cells wide shows the short title.
+    expect(today['shortTitle'], 'Today');
     expect(today['remaining'], '3 of 3 left');
     expect(tasksOf(today).first['label'], 'New memorization');
     // Surah names stay in Arabic script, digits follow the setting.
