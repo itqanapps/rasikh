@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget settings: ring style preview. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:pathData="M20,5 A15,15 0 1,1 20,35 A15,15 0 1,1 20,5"
+        android:strokeWidth="6"
+        android:strokeColor="@color/widget_line" />
+    <path
+        android:pathData="M20,5 A15,15 0 1,1 20,35 A15,15 0 1,1 20,5"
+        android:strokeWidth="6"
+        android:strokeColor="@color/widget_primary"
+        android:trimPathEnd="0.4" />
+</vector>

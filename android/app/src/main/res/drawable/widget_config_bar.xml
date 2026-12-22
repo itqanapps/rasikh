@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget settings: bar style preview; filled from the start edge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="40dp"
+    android:autoMirrored="true"
+    android:viewportWidth="56"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/widget_line"
+        android:pathData="M8,15 H48 A4,4 0 0,1 52,19 V21 A4,4 0 0,1 48,25 H8 A4,4 0 0,1 4,21 V19 A4,4 0 0,1 8,15 Z" />
+    <path
+        android:fillColor="@color/widget_primary"
+        android:pathData="M8,15 H26 V25 H8 A4,4 0 0,1 4,21 V19 A4,4 0 0,1 8,15 Z" />
+</vector>
