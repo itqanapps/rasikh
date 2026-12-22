@@ -18,7 +18,7 @@ String unitName(
   int unit,
   String Function(int) n,
 ) => switch (division) {
-  QuranDivision.surah => l10n.surahUnit(surahName(unit)),
+  QuranDivision.surah => l10n.surahUnit(l10n.surahName(unit)),
   QuranDivision.juz => l10n.juzCell(n(unit)),
   _ => l10n.hizbCell(n(unit)),
 };

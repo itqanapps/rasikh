@@ -54,7 +54,7 @@ class _StartPointSheetState extends State<_StartPointSheet> {
               children: [
                 Text(l10n.rangeSurah),
                 const Spacer(),
-                QuranText(surahName(_surah), fontSize: 20, bold: true),
+                QuranText(l10n.surahName(_surah), fontSize: 20, bold: true),
               ],
             ),
           ),

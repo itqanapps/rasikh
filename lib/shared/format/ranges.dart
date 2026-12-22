@@ -12,18 +12,33 @@ final _marks = RegExp(
 const _nameOverrides = {34: 'سبأ', 78: 'النبأ'};
 
 /// The Arabic name of [surah] (1..114) for display: without diacritics, as
-/// in «الملك». Surah names stay in Arabic script in every locale.
-String surahName(int surah) =>
+/// in «الملك».
+String arabicSurahName(int surah) =>
     _nameOverrides[surah] ??
     Quran.surah(surah).nameAr
         .replaceAll('\u0627\u0653', '\u0622')
         .replaceAll(_marks, '');
 
+/// The transliterated name of [surah] (1..114), as in "Al-Mulk".
+String latinSurahName(int surah) => Quran.surah(surah).nameEn;
+
+/// Surah names in the UI language.
+extension SurahNames on AppLocalizations {
+  /// Whether surah names and ranges are in Arabic script (Arabic UI) rather
+  /// than transliterated.
+  bool get arabicSurahNames => localeName == 'ar';
+
+  /// The name of [surah] (1..114): Arabic in the Arabic UI («الملك»),
+  /// transliterated otherwise ("Al-Mulk").
+  String surahName(int surah) =>
+      arabicSurahNames ? arabicSurahName(surah) : latinSurahName(surah);
+}
+
 /// Formats ayah ranges, page spans and amounts for display.
 ///
 /// Ranges read like «الملك ١٣–٢٢», «الملك» (whole surah) or
-/// «التحريم ١ – الملك ١٢» (across surahs). Every number goes through the
-/// digit style.
+/// «التحريم ١ – الملك ١٢» (across surahs); in English "Al-Mulk 13–22".
+/// Every number goes through the digit style.
 class RangeFormatter {
   /// Creates a formatter for [l10n] and [digits].
   const RangeFormatter(this.l10n, this.digits, {this.layout = madaniLayout});
@@ -40,6 +55,7 @@ class RangeFormatter {
     final to = AyahRef.fromIndex(range.end);
     final startsSurah = from.ayah == 1;
     final endsSurah = to.ayah == Quran.surah(to.surah).ayahCount;
+    String surahName(int surah) => l10n.surahName(surah);
     if (from.surah == to.surah) {
       final name = surahName(from.surah);
       if (startsSurah && endsSurah) return name;

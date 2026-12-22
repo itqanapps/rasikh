@@ -118,14 +118,14 @@ class _PortionRow extends ConsumerWidget {
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           QuranText(
-            surahName(juzFirstSurah(portion.number!)),
+            l10n.surahName(juzFirstSurah(portion.number!)),
             fontSize: 14,
             color: c.muted,
           ),
         ],
       ),
       PortionKind.surah => QuranText(
-        surahName(portion.number!),
+        l10n.surahName(portion.number!),
         fontSize: 18,
         bold: true,
       ),

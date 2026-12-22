@@ -129,7 +129,7 @@ class _SurahRow extends ConsumerWidget {
     final c = context.colors;
     final ayahs = Quran.surah(surah).ayahCount;
     return Semantics(
-      label: l10n.surahCell(ref.number(surah), surahName(surah)),
+      label: l10n.surahCell(ref.number(surah), l10n.surahName(surah)),
       selected: selected,
       button: true,
       excludeSemantics: true,
@@ -158,7 +158,7 @@ class _SurahRow extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: QuranText(
-                    surahName(surah),
+                    l10n.surahName(surah),
                     fontSize: 18,
                     bold: selected,
                   ),

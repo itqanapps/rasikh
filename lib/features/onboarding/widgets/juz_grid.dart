@@ -30,10 +30,10 @@ class JuzGrid extends ConsumerWidget {
         for (var n = 1; n <= 30; n++)
           _JuzCell(
             number: ref.number(n),
-            firstSurah: surahName(juzFirstSurah(n)),
+            firstSurah: l10n.surahName(juzFirstSurah(n)),
             semantics: l10n.juzCellStart(
               ref.number(n),
-              surahName(juzFirstSurah(n)),
+              l10n.surahName(juzFirstSurah(n)),
             ),
             selected: selected.contains(n),
             onTap: () => onToggle(n),

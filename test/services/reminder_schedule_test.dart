@@ -45,9 +45,9 @@ void main() {
       );
       expect(
         en.body([...busy, revision(span(2, 1, 5), track: Track.far)]),
-        'Memorize: الملك 1–10, plus 2 revisions',
+        'Memorize: Al-Mulk 1–10, plus 2 revisions',
       );
-      expect(en.body(busy), 'Memorize: الملك 1–10, plus one revision');
+      expect(en.body(busy), 'Memorize: Al-Mulk 1–10, plus one revision');
     });
 
     test('new memorization only', () {
@@ -62,7 +62,7 @@ void main() {
         ]),
         'مراجعة: البقرة ١–٥، التحريم',
       );
-      expect(en.body([revision(span(67, 1, 30))]), 'Revise: الملك');
+      expect(en.body([revision(span(67, 1, 30))]), 'Revise: Al-Mulk');
     });
   });
 

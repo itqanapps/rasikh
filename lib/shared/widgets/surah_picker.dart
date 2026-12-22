@@ -67,7 +67,7 @@ class _SurahListState extends ConsumerState<_SurahList> {
                       style: TextStyle(color: c.muted),
                     ),
                   ),
-                  title: QuranText(surahName(s.number), fontSize: 18),
+                  title: QuranText(l10n.surahName(s.number), fontSize: 18),
                   trailing: Text(
                     l10n.ayahCount(s.ayahCount, ref.number(s.ayahCount)),
                     style: TextStyle(color: c.muted, fontSize: 12),

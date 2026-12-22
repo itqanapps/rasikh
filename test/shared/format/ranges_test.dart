@@ -14,18 +14,24 @@ void main() {
 
   group('surahName', () {
     test('drops diacritics and keeps the madda', () {
-      expect(surahName(67), 'الملك');
-      expect(surahName(3), 'آل عمران');
-      expect(surahName(5), 'المائدة');
-      expect(surahName(34), 'سبأ');
-      expect(surahName(55), 'الرحمن');
+      expect(arabicSurahName(67), 'الملك');
+      expect(arabicSurahName(3), 'آل عمران');
+      expect(arabicSurahName(5), 'المائدة');
+      expect(arabicSurahName(34), 'سبأ');
+      expect(arabicSurahName(55), 'الرحمن');
+    });
+
+    test('follows the UI language', () {
+      expect(AppLocalizationsAr().surahName(2), 'البقرة');
+      expect(AppLocalizationsEn().surahName(2), 'Al-Baqarah');
+      expect(AppLocalizationsEn().surahName(1), 'Al-Fātihah');
     });
   });
 
   group('range', () {
     test('inside one surah', () {
       expect(ar.range(span(67, 13, 67, 22)), 'الملك ١٣–٢٢');
-      expect(en.range(span(67, 13, 67, 22)), 'الملك 13–22');
+      expect(en.range(span(67, 13, 67, 22)), 'Al-Mulk 13–22');
     });
 
     test('whole surah and single ayah', () {
@@ -36,6 +42,7 @@ void main() {
     test('across surahs', () {
       expect(ar.range(span(66, 1, 67, 12)), 'التحريم ١ – الملك ١٢');
       expect(ar.range(span(66, 1, 67, 30)), 'التحريم – الملك');
+      expect(en.range(span(66, 1, 67, 12)), 'At-Taḥrīm 1 – Al-Mulk 12');
     });
   });
 
@@ -48,7 +55,7 @@ void main() {
       Quran.surah(82).range,
     ]);
     expect(ar.ranges(set), 'البقرة ١–٥، الملك، و٣ مقاطع أخرى');
-    expect(en.ranges(set), 'البقرة 1–5, الملك, and 3 more ranges');
+    expect(en.ranges(set), 'Al-Baqarah 1–5, Al-Mulk, and 3 more ranges');
     expect(
       ar.ranges(RangeSet([span(2, 1, 2, 5), Quran.surah(67).range])),
       'البقرة ١–٥، الملك',

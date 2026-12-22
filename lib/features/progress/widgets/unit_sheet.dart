@@ -90,7 +90,11 @@ class _UnitSheet extends ConsumerWidget {
     }
 
     final title = division == QuranDivision.surah
-        ? QuranText(l10n.surahUnit(surahName(unit)), fontSize: 24, bold: true)
+        ? QuranText(
+            l10n.surahUnit(l10n.surahName(unit)),
+            fontSize: 24,
+            bold: true,
+          )
         : Text(
             unitName(l10n, division, unit, ref.number),
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),

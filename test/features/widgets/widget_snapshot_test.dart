@@ -289,7 +289,7 @@ void main() {
     expect(today['remaining'], '3 of 3 left');
     expect(tasksOf(today).first['label'], 'New memorization');
     // Surah names stay in Arabic script, digits follow the setting.
-    expect(tasksOf(today).first['range'], 'البقرة 1–5');
+    expect(tasksOf(today).first['range'], 'Al-Baqarah 1–5');
     final week = (today['week']! as List).cast<Map<String, Object?>>();
     expect(week.last['day'], '19');
     expect(week.last['weekday'], 'Sat');

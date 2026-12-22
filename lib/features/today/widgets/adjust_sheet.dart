@@ -5,6 +5,7 @@ import 'package:rasikh_core/rasikh_core.dart';
 import '../../../app/theme/typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
+import '../../../shared/format/ranges.dart';
 import '../../../shared/widgets/range_picker_sheet.dart';
 import '../today_actions.dart';
 import '../today_view.dart';
@@ -44,7 +45,8 @@ Future<void> showAdjustSheet(
       .complete(task, view.today, actual: actual);
 }
 
-/// The suggestion sentence with the range set in the Quran font.
+/// The suggestion sentence with the range set in the Quran font (Arabic UI
+/// only; transliterated ranges are plain UI text).
 class _SuggestionText extends StatelessWidget {
   const _SuggestionText({required this.text, required this.range});
 
@@ -54,7 +56,9 @@ class _SuggestionText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = text.indexOf(range);
-    if (at < 0) return Text(text);
+    if (at < 0 || !AppLocalizations.of(context).arabicSurahNames) {
+      return Text(text);
+    }
     return Text.rich(
       TextSpan(
         children: [

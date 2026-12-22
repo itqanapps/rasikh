@@ -239,7 +239,7 @@ class _SurahButton extends StatelessWidget {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: QuranText(
-                    surahName(surah),
+                    AppLocalizations.of(context).surahName(surah),
                     fontSize: 20,
                     bold: true,
                     maxLines: 1,
