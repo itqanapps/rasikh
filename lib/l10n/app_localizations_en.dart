@@ -2071,4 +2071,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get summaryEmptyRevision => 'No rules yet. Add a revision rule.';
+
+  @override
+  String get widgetLeftToday => 'left today';
+
+  @override
+  String widgetOfTotal(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String widgetCount(String done, String total) {
+    return '$done of $total';
+  }
+
+  @override
+  String widgetMoreTasks(String count) {
+    return '+$count more';
+  }
+
+  @override
+  String get widgetStale => 'Open the app to see today\'s portion.';
+
+  @override
+  String get settingsWidgetColors => 'Widget colors from wallpaper';
+
+  @override
+  String get settingsWidgetColorsHint =>
+      'The home-screen widget takes its colors from the phone\'s wallpaper.';
 }

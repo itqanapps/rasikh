@@ -2096,4 +2096,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get summaryEmptyRevision => 'لا قواعد بعد. أضف قاعدة مراجعة.';
+
+  @override
+  String get widgetLeftToday => 'متبقٍ اليوم';
+
+  @override
+  String widgetOfTotal(String total) {
+    return 'من $total';
+  }
+
+  @override
+  String widgetCount(String done, String total) {
+    return '$done من $total';
+  }
+
+  @override
+  String widgetMoreTasks(String count) {
+    return 'و$count أخرى';
+  }
+
+  @override
+  String get widgetStale => 'افتح التطبيق لعرض ورد اليوم.';
+
+  @override
+  String get settingsWidgetColors => 'ألوان الأداة من الخلفية';
+
+  @override
+  String get settingsWidgetColorsHint =>
+      'أداة الشاشة الرئيسية تأخذ ألوانها من خلفية الهاتف.';
 }

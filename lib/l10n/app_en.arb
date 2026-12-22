@@ -546,5 +546,12 @@
   "recommendedWhyHafiz": "Because you know the whole Quran: a khatm every month, about a juz a day.",
   "planWholeMemorized": "You've memorized the whole Quran, so your plan is now for revision.",
   "planNewTurnOff": "Turn off new memorization",
-  "summaryEmptyRevision": "No rules yet. Add a revision rule."
+  "summaryEmptyRevision": "No rules yet. Add a revision rule.",
+  "widgetLeftToday": "left today",
+  "widgetOfTotal": "of {total}",
+  "widgetCount": "{done} of {total}",
+  "widgetMoreTasks": "+{count} more",
+  "widgetStale": "Open the app to see today's portion.",
+  "settingsWidgetColors": "Widget colors from wallpaper",
+  "settingsWidgetColorsHint": "The home-screen widget takes its colors from the phone's wallpaper."
 }

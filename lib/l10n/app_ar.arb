@@ -2788,5 +2788,51 @@
   "summaryEmptyRevision": "لا قواعد بعد. أضف قاعدة مراجعة.",
   "@summaryEmptyRevision": {
     "description": "Plan summary with no rules, when the whole Quran is memorized."
+  },
+  "widgetLeftToday": "متبقٍ اليوم",
+  "@widgetLeftToday": {
+    "description": "Home-screen widget, small size: under the big count of tasks left."
+  },
+  "widgetOfTotal": "من {total}",
+  "@widgetOfTotal": {
+    "description": "Home-screen widget, small size: after the big count of tasks left, e.g. «٢ من ٣». Number is formatted.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetCount": "{done} من {total}",
+  "@widgetCount": {
+    "description": "Home-screen widget: tasks done out of all, e.g. «٣ من ٣». Numbers are formatted.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetMoreTasks": "و{count} أخرى",
+  "@widgetMoreTasks": {
+    "description": "Home-screen widget: more tasks than shown, e.g. «و١ أخرى». Number is formatted.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetStale": "افتح التطبيق لعرض ورد اليوم.",
+  "@widgetStale": {
+    "description": "Home-screen widget when its saved data is too old to show."
+  },
+  "settingsWidgetColors": "ألوان الأداة من الخلفية",
+  "@settingsWidgetColors": {
+    "description": "Settings switch: the home-screen widget uses the wallpaper colors (Material You) instead of the app's teal."
+  },
+  "settingsWidgetColorsHint": "أداة الشاشة الرئيسية تأخذ ألوانها من خلفية الهاتف.",
+  "@settingsWidgetColorsHint": {
+    "description": "Settings switch subtitle."
   }
 }

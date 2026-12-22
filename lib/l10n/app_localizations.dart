@@ -3376,6 +3376,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا قواعد بعد. أضف قاعدة مراجعة.'**
   String get summaryEmptyRevision;
+
+  /// Home-screen widget, small size: under the big count of tasks left.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقٍ اليوم'**
+  String get widgetLeftToday;
+
+  /// Home-screen widget, small size: after the big count of tasks left, e.g. «٢ من ٣». Number is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {total}'**
+  String widgetOfTotal(String total);
+
+  /// Home-screen widget: tasks done out of all, e.g. «٣ من ٣». Numbers are formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total}'**
+  String widgetCount(String done, String total);
+
+  /// Home-screen widget: more tasks than shown, e.g. «و١ أخرى». Number is formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'و{count} أخرى'**
+  String widgetMoreTasks(String count);
+
+  /// Home-screen widget when its saved data is too old to show.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح التطبيق لعرض ورد اليوم.'**
+  String get widgetStale;
+
+  /// Settings switch: the home-screen widget uses the wallpaper colors (Material You) instead of the app's teal.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألوان الأداة من الخلفية'**
+  String get settingsWidgetColors;
+
+  /// Settings switch subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أداة الشاشة الرئيسية تأخذ ألوانها من خلفية الهاتف.'**
+  String get settingsWidgetColorsHint;
 }
 
 class _AppLocalizationsDelegate
