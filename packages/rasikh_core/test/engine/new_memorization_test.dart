@@ -141,6 +141,25 @@ void main() {
       expect(newTask(fiveAyahs, log, day2), isNull);
     });
 
+    test('no task once the last unmemorized part is memorized', () {
+      final log = Log()
+        ..imported(day1, AyahRange(1, surah(113).end))
+        ..memorized(day1, surah(114));
+      expect(wholeQuranMemorized(log.events), isTrue);
+      expect(newTask(fiveAyahs, log, day2), isNull);
+      final days = projectDays(fiveAyahs, log.events, day2, 14);
+      expect(
+        days.where((d) => d.taskFor(Track.newMemorization) != null),
+        isEmpty,
+      );
+    });
+
+    test('whole Quran memorized only when every ayah is', () {
+      final log = Log()..imported(day1, AyahRange(1, surah(113).end));
+      expect(wholeQuranMemorized(log.events), isFalse);
+      expect(memorizedRanges(log.events).size, surah(113).end);
+    });
+
     test('memorizing again after unmarking', () {
       final log = Log()
         ..memorized(day1, surah(1))

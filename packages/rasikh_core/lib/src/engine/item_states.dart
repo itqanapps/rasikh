@@ -6,6 +6,7 @@ import '../plan/selector.dart';
 import '../quran/madani_layout.dart';
 import '../quran/mushaf_layout.dart';
 import '../quran/quran.dart';
+import '../quran/range_set.dart';
 import 'activity.dart';
 import 'ayah_facts.dart';
 import 'event_view.dart';
@@ -171,3 +172,13 @@ QuranStates deriveStates(
   }
   return QuranStates._(date, states, layout);
 }
+
+/// Everything memorized after all of [events].
+RangeSet memorizedRanges(Iterable<Event> events) {
+  final facts = AyahFacts(sortEvents(events));
+  return facts.where(facts.isMemorized);
+}
+
+/// Whether [events] leave the whole Quran memorized.
+bool wholeQuranMemorized(Iterable<Event> events) =>
+    memorizedRanges(events).size == Quran.ayahCount;
