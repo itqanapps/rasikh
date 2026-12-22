@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Today\'s portion</string>
+    <string name="widget_description">Today\'s tasks, what is left, and the week at a glance.</string>
+    <string name="widget_preview_remaining">2 of 3 left</string>
+    <string name="widget_preview_new">New memorization</string>
+    <string name="widget_preview_near">Near revision</string>
+    <string name="widget_preview_far">Far revision</string>
+    <string name="widget_preview_new_range">البقرة 1–5</string>
+    <string name="widget_preview_near_range">الملك 1–22</string>
+    <string name="widget_preview_far_range">النبأ 1–40</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen widget, dark. Same tokens as the app theme. -->
+    <color name="widget_surface">#171B20</color>
+    <color name="widget_ink">#E8EAED</color>
+    <color name="widget_muted">#9AA3AE</color>
+    <color name="widget_primary">#4FB3A6</color>
+    <color name="widget_primary_soft">#16322F</color>
+    <color name="widget_separator">#3A414A</color>
+    <color name="widget_line">#2A3038</color>
+    <color name="widget_leaf">#4FB3A6</color>
+    <color name="widget_mark">#00B6A6</color>
+    <color name="track_new">#7CC7BB</color>
+    <color name="track_near">#4FB3A6</color>
+    <color name="track_far">#2F6F67</color>
+</resources>

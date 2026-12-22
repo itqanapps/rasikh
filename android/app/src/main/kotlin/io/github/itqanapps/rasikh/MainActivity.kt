@@ -6,13 +6,30 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import io.github.itqanapps.rasikh.widget.WidgetLaunch
+import io.github.itqanapps.rasikh.widget.WidgetStore
 
 class MainActivity : FlutterActivity() {
+    /** A home-screen widget tap not yet picked up by the app. */
+    private var widgetLaunch: Map<String, String>? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) widgetLaunch = WidgetLaunch.parse(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        WidgetLaunch.parse(intent)?.let { widgetLaunch = it }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
@@ -35,6 +52,23 @@ class MainActivity : FlutterActivity() {
                 "armedReminders" -> result.success(
                     armedReminders(call.argument<List<Int>>("ids") ?: emptyList()),
                 )
+                else -> result.notImplemented()
+            }
+        }
+        MethodChannel(messenger, "rasikh/widget").setMethodCallHandler { call, result ->
+            when (call.method) {
+                // Stores the widget snapshot (JSON) and redraws the widgets.
+                "save" -> {
+                    WidgetStore.save(applicationContext, call.arguments as String)
+                    result.success(null)
+                }
+                // The widget tap that opened the app, once.
+                "takeLaunch" -> {
+                    result.success(widgetLaunch)
+                    widgetLaunch = null
+                }
+                "supportsDynamicColors" ->
+                    result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
                 else -> result.notImplemented()
             }
         }

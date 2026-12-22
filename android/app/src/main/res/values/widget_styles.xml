@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Surah names and ranges. Amiri from API 26 (values-v26). -->
+    <style name="WidgetQuran">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/widget_ink</item>
+    </style>
+    <style name="WidgetTitle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/widget_ink</item>
+    </style>
+    <style name="WidgetMuted">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/widget_muted</item>
+    </style>
+    <style name="WidgetStrong">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/widget_ink</item>
+    </style>
+    <style name="WidgetBody">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/widget_ink</item>
+    </style>
+</resources>
