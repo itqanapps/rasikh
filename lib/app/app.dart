@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/widgets/widget_launch.dart';
+import '../features/widgets/widget_sync.dart';
 import '../l10n/app_localizations.dart';
 import '../services/reminder_sync.dart';
 import 'preferences.dart';
@@ -16,6 +18,8 @@ class RasikhApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final arabic = locale.languageCode == 'ar';
     ref.watch(reminderSyncProvider);
+    ref.watch(widgetSyncProvider);
+    ref.watch(widgetLaunchProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

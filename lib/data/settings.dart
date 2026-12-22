@@ -248,6 +248,15 @@ abstract final class SettingKeys {
     _formatInstant,
   );
 
+  /// The home-screen widget follows the wallpaper colors (Android 12+)
+  /// instead of the app's teal. Off by default.
+  static const widgetDynamicColors = Setting<bool>(
+    'widgetDynamicColors',
+    false,
+    _parseBool,
+    _boolToString,
+  );
+
   /// Settings that belong to this installation rather than to the user's
   /// data: not exported, and kept when a backup is imported.
   static const deviceOnly = [
@@ -258,6 +267,7 @@ abstract final class SettingKeys {
     updateSkipped,
     reminderWipedAt,
     reminderNoteDismissedAt,
+    widgetDynamicColors,
   ];
 }
 
@@ -302,4 +312,5 @@ final class AppSettings {
   DateTime? get reminderWipedAt => get(SettingKeys.reminderWipedAt);
   DateTime? get reminderNoteDismissedAt =>
       get(SettingKeys.reminderNoteDismissedAt);
+  bool get widgetDynamicColors => get(SettingKeys.widgetDynamicColors);
 }
