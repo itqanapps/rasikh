@@ -341,6 +341,12 @@ abstract class AppLocalizations {
   /// **'محفوظ سابقًا'**
   String get eventImported;
 
+  /// History row label: material marked as known but needing revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'محفوظ سابقًا، يحتاج مراجعة'**
+  String get eventImportedWeak;
+
   /// History row label: material marked as not memorized.
   ///
   /// In ar, this message translates to:
@@ -1361,6 +1367,60 @@ abstract class AppLocalizations {
   /// **'أُزيل من المحفوظ.'**
   String get unitUnmarkedDone;
 
+  /// Unit sheet action on established («راسخ») material: mark it as needing revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج مراجعة'**
+  String get unitMarkNeedsRevision;
+
+  /// Snack bar after marking a unit as needing revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُلِّم أنه يحتاج مراجعة.'**
+  String get unitNeedsRevisionDone;
+
+  /// Unit sheet: question before marking a unit as memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تحفظه؟'**
+  String get unitHowKnownTitle;
+
+  /// Unit sheet choice: memorized now (default).
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظته الآن'**
+  String get unitKnownNew;
+
+  /// Unit sheet choice hint: memorized now.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبقى في المراجعة القريبة حتى يثبت.'**
+  String get unitKnownNewHint;
+
+  /// Unit sheet choice: known well (the established state's name).
+  ///
+  /// In ar, this message translates to:
+  /// **'راسخ'**
+  String get unitKnownSolid;
+
+  /// Unit sheet choice hint: known well.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحفظه جيدًا، فيدخل المراجعة البعيدة.'**
+  String get unitKnownSolidHint;
+
+  /// Unit sheet choice: known but needing revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج مراجعة'**
+  String get unitKnownWeak;
+
+  /// Unit sheet choice hint: known but needing revision.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحفظه لكنه يحتاج مراجعة، فيظهر كذلك حتى تراجعه.'**
+  String get unitKnownWeakHint;
+
   /// Stats page title.
   ///
   /// In ar, this message translates to:
@@ -1460,7 +1520,7 @@ abstract class AppLocalizations {
   /// Info tip explaining the states.
   ///
   /// In ar, this message translates to:
-  /// **'«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته.'**
+  /// **'«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته، أو علّمته كذلك.'**
   String get statsStatesInfo;
 
   /// Stats section: estimated completion date.

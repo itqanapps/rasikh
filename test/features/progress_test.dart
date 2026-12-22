@@ -8,6 +8,7 @@ import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
 import 'package:rasikh/shared/format/digits.dart';
 import 'package:rasikh/features/progress/widgets/map_style.dart';
+import 'package:rasikh/shared/widgets/choice_card.dart';
 import 'package:rasikh/features/progress/widgets/unit_state_shape.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
@@ -227,17 +228,119 @@ void main() {
     expect(find.text('سورة الملك'), findsOneWidget);
     expect(find.text('لا شيء بعد'), findsNWidgets(2));
     await tap(tester, find.text('تحديد كمحفوظ'));
+    expect(find.text('كيف تحفظه؟'), findsOneWidget);
+    await tap(tester, find.widgetWithText(ChoiceCard, 'حفظته الآن'));
 
-    final imported = (await EventsRepository(
+    final memorized = (await EventsRepository(
       db,
-    ).all()).whereType<Imported>().last;
-    expect(imported.range, Quran.surah(67).range);
-    expect(imported.date, testToday);
-    expect(imported.strength, Strength.solid);
-    expect(find.bySemanticsLabel('سورة الملك، راسخ'), findsOneWidget);
+    ).all()).whereType<Memorized>().last;
+    expect(memorized.range, Quran.surah(67).range);
+    expect(memorized.date, testToday);
+    expect(find.bySemanticsLabel('سورة الملك، قيد التثبيت'), findsOneWidget);
 
     await tap(tester, find.text('تراجع'));
     expect(find.bySemanticsLabel('سورة الملك، لم يبدأ'), findsOneWidget);
+  });
+
+  testWidgets('cell sheet marks a surah memorized as Rasikh or weak', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    Future<Imported> markAs(String label, String choice) async {
+      await tap(tester, find.bySemanticsLabel('$label، لم يبدأ'));
+      await tap(tester, find.text('تحديد كمحفوظ'));
+      await tap(tester, find.widgetWithText(ChoiceCard, choice));
+      return (await EventsRepository(db).all()).whereType<Imported>().last;
+    }
+
+    final solid = await markAs('سورة الملك', 'راسخ');
+    expect(solid.range, Quran.surah(67).range);
+    expect(solid.strength, Strength.solid);
+    expect(find.bySemanticsLabel('سورة الملك، راسخ'), findsOneWidget);
+    await tap(tester, find.text('تراجع'));
+
+    final weak = await markAs('سورة القلم', 'يحتاج مراجعة');
+    expect(weak.range, Quran.surah(68).range);
+    expect(weak.strength, Strength.weak);
+    expect(find.bySemanticsLabel('سورة القلم، يحتاج مراجعة'), findsOneWidget);
+  });
+
+  testWidgets('established material can be marked as needing revision', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    // Only for established units: not for consolidating al-Fatiha.
+    await tap(tester, find.bySemanticsLabel('سورة الفاتحة، قيد التثبيت'));
+    expect(find.widgetWithText(OutlinedButton, 'يحتاج مراجعة'), findsNothing);
+    Navigator.of(tester.element(find.text('سورة الفاتحة'))).pop();
+    await tester.pumpAndSettle();
+
+    await tap(tester, find.bySemanticsLabel('سورة الناس، راسخ'));
+    await tap(tester, find.widgetWithText(OutlinedButton, 'يحتاج مراجعة'));
+    final weak = (await EventsRepository(db).all()).whereType<Imported>().last;
+    expect(weak.range, Quran.surah(114).range);
+    expect(weak.strength, Strength.weak);
+    expect(find.text('عُلِّم أنه يحتاج مراجعة.'), findsOneWidget);
+    expect(find.bySemanticsLabel('سورة الناس، يحتاج مراجعة'), findsOneWidget);
+
+    // A strength mark is not a memorization date.
+    await tap(tester, find.bySemanticsLabel('سورة الناس، يحتاج مراجعة'));
+    expect(find.textContaining('(اليوم)'), findsNothing);
+    expect(find.widgetWithText(OutlinedButton, 'يحتاج مراجعة'), findsNothing);
+    Navigator.of(tester.element(find.text('سورة الناس'))).pop();
+    await tester.pumpAndSettle();
+
+    await tap(tester, find.text('تراجع'));
+    expect(find.bySemanticsLabel('سورة الناس، راسخ'), findsOneWidget);
+    expect(
+      (await EventsRepository(db).all()).whereType<Imported>(),
+      hasLength(1),
+    );
+  });
+
+  testWidgets('a partial unit offers needs revision when its part is Rasikh', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    await EventsRepository(db).add(
+      Imported(
+        id: 'i2',
+        date: LocalDate(2026, 12, 10),
+        createdAt: DateTime.utc(2026, 12, 10, 1),
+        range: AyahRange(AyahRef(2, 1).index, AyahRef(2, 5).index),
+        strength: Strength.solid,
+      ),
+    );
+    await pumpApp(tester, db);
+    await openProgress(tester);
+
+    // Al-Baqarah 1-5 known well: partial, but its memorized part is Rasikh.
+    await tap(tester, find.bySemanticsLabel('سورة البقرة، جزئي'));
+    await tap(tester, find.widgetWithText(OutlinedButton, 'يحتاج مراجعة'));
+    final weak = (await EventsRepository(db).all()).whereType<Imported>().last;
+    expect(weak.range, AyahRange(AyahRef(2, 1).index, AyahRef(2, 5).index));
+    expect(weak.strength, Strength.weak);
+
+    await tap(tester, find.text('جزء'));
+    // Juz 1: only consolidating al-Fatiha 1-7 is memorized.
+    await tap(tester, find.bySemanticsLabel('الجزء ١، جزئي'));
+    expect(find.widgetWithText(OutlinedButton, 'يحتاج مراجعة'), findsNothing);
+    Navigator.of(tester.element(find.text('الجزء ١'))).pop();
+    await tester.pumpAndSettle();
+
+    // Hizb 59 is the first half of juz 30: wholly established.
+    await tap(tester, find.text('حزب'));
+    await tap(tester, find.bySemanticsLabel('الحزب ٥٩، راسخ'));
+    expect(find.widgetWithText(OutlinedButton, 'يحتاج مراجعة'), findsOneWidget);
   });
 
   testWidgets('cell sheet records a revision and unmarks', (tester) async {

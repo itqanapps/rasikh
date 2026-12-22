@@ -244,6 +244,10 @@
   "@eventImported": {
     "description": "History row label: material imported as already memorized."
   },
+  "eventImportedWeak": "محفوظ سابقًا، يحتاج مراجعة",
+  "@eventImportedWeak": {
+    "description": "History row label: material marked as known but needing revision."
+  },
   "eventUnmarked": "أُزيل من المحفوظ",
   "@eventUnmarked": {
     "description": "History row label: material marked as not memorized."
@@ -1130,6 +1134,42 @@
   "@unitUnmarkedDone": {
     "description": "Snack bar after marking a unit as not memorized."
   },
+  "unitMarkNeedsRevision": "يحتاج مراجعة",
+  "@unitMarkNeedsRevision": {
+    "description": "Unit sheet action on established («راسخ») material: mark it as needing revision."
+  },
+  "unitNeedsRevisionDone": "عُلِّم أنه يحتاج مراجعة.",
+  "@unitNeedsRevisionDone": {
+    "description": "Snack bar after marking a unit as needing revision."
+  },
+  "unitHowKnownTitle": "كيف تحفظه؟",
+  "@unitHowKnownTitle": {
+    "description": "Unit sheet: question before marking a unit as memorized."
+  },
+  "unitKnownNew": "حفظته الآن",
+  "@unitKnownNew": {
+    "description": "Unit sheet choice: memorized now (default)."
+  },
+  "unitKnownNewHint": "يبقى في المراجعة القريبة حتى يثبت.",
+  "@unitKnownNewHint": {
+    "description": "Unit sheet choice hint: memorized now."
+  },
+  "unitKnownSolid": "راسخ",
+  "@unitKnownSolid": {
+    "description": "Unit sheet choice: known well (the established state's name)."
+  },
+  "unitKnownSolidHint": "تحفظه جيدًا، فيدخل المراجعة البعيدة.",
+  "@unitKnownSolidHint": {
+    "description": "Unit sheet choice hint: known well."
+  },
+  "unitKnownWeak": "يحتاج مراجعة",
+  "@unitKnownWeak": {
+    "description": "Unit sheet choice: known but needing revision."
+  },
+  "unitKnownWeakHint": "تحفظه لكنه يحتاج مراجعة، فيظهر كذلك حتى تراجعه.",
+  "@unitKnownWeakHint": {
+    "description": "Unit sheet choice hint: known but needing revision."
+  },
   "statsTitle": "الإحصاءات",
   "@statsTitle": {
     "description": "Stats page title."
@@ -1225,7 +1265,7 @@
   "@statsStatesSubtitle": {
     "description": "Stats section subtitle."
   },
-  "statsStatesInfo": "«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته.",
+  "statsStatesInfo": "«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته، أو علّمته كذلك.",
   "@statsStatesInfo": {
     "description": "Info tip explaining the states."
   },

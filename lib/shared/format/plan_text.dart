@@ -26,6 +26,7 @@ extension PlanText on AppLocalizations {
         Memorized() => trackNew,
         Revised(source: RevisionSource.map) => eventRevisedFree,
         Revised(:final ruleId) => isNearRule(ruleId) ? trackNear : trackFar,
+        Imported(strength: Strength.weak) => eventImportedWeak,
         Imported() => eventImported,
         Unmarked() => eventUnmarked,
         Skipped(:final track) => eventSkipped(trackName(track)),

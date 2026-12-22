@@ -10,6 +10,7 @@ class UnitInfo {
     required this.range,
     required this.state,
     required this.memorized,
+    this.memorizedEstablished = false,
     this.lastMemorized,
     this.lastRevised,
     this.nextPlanned,
@@ -20,6 +21,10 @@ class UnitInfo {
 
   /// The memorized part of [range].
   final RangeSet memorized;
+
+  /// Whether the memorized part is not empty and all of it is established
+  /// («راسخ»), so it can be marked as needing revision.
+  final bool memorizedEstablished;
 
   /// Latest day material of the unit was memorized or marked as known.
   final LocalDate? lastMemorized;
@@ -141,10 +146,22 @@ class ProgressView {
     LocalDate? lastMemorized;
     LocalDate? lastRevised;
     LocalDate? latest(LocalDate? a, LocalDate b) => a == null || b > a ? b : a;
-    for (final e in events) {
-      if (e is! RangeEvent || e.range.intersect(range) == null) continue;
-      if (e.date > today) continue;
+    // Memorized so far while replaying, to tell a strength mark on known
+    // material («يحتاج مراجعة») from memorizing it.
+    var known = RangeSet.empty;
+    for (final e in [...events]..sort(Event.compare)) {
+      if (e is! RangeEvent || e.date > today) continue;
+      final eventSet = RangeSet.single(e.range);
+      final remark = e is Imported && eventSet.subtract(known).isEmpty;
+      known = e is Unmarked
+          ? known.subtract(eventSet)
+          : e is Revised
+          ? known
+          : known.union(eventSet);
+      if (e.range.intersect(range) == null) continue;
       switch (e) {
+        case Imported() when remark:
+          break;
         case Memorized() || Imported():
           lastMemorized = latest(lastMemorized, e.date);
         case Revised():
@@ -166,6 +183,14 @@ class ProgressView {
       range: range,
       state: unitState(division, unit),
       memorized: memorizedPart,
+      memorizedEstablished:
+          memorizedPart.isNotEmpty &&
+          memorizedPart.ranges.every((r) {
+            for (var a = r.start; a <= r.end; a++) {
+              if (states.stateOf(a) != ItemState.established) return false;
+            }
+            return true;
+          }),
       // A mark of "not memorized" clears the dates shown for the unit.
       lastMemorized: memorizedPart.isEmpty ? null : lastMemorized,
       lastRevised: memorizedPart.isEmpty ? null : lastRevised,

@@ -186,6 +186,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventImported => 'Memorized before';
 
   @override
+  String get eventImportedWeak => 'Memorized before, needs revision';
+
+  @override
   String get eventUnmarked => 'Unmarked';
 
   @override
@@ -825,6 +828,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitUnmarkedDone => 'Removed from memorized.';
 
   @override
+  String get unitMarkNeedsRevision => 'Needs revision';
+
+  @override
+  String get unitNeedsRevisionDone => 'Marked as needing revision.';
+
+  @override
+  String get unitHowKnownTitle => 'How well do you know it?';
+
+  @override
+  String get unitKnownNew => 'Just memorized';
+
+  @override
+  String get unitKnownNewHint => 'Stays in near revision until it settles.';
+
+  @override
+  String get unitKnownSolid => 'Rasikh';
+
+  @override
+  String get unitKnownSolidHint =>
+      'You know it well, so it joins far revision.';
+
+  @override
+  String get unitKnownWeak => 'Needs revision';
+
+  @override
+  String get unitKnownWeakHint =>
+      'Known, but shown as needing revision until you revise it.';
+
+  @override
   String get statsTitle => 'Stats';
 
   @override
@@ -897,7 +929,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsStatesInfo =>
-      '\"Consolidating\": memorized recently, still in near revision. \"Rasikh\": firmly rooted, solid in memory and revised on time. \"Needs revision\": longer than its cycle since it was last revised.';
+      '\"Consolidating\": memorized recently, still in near revision. \"Rasikh\": firmly rooted, solid in memory and revised on time. \"Needs revision\": longer than its cycle since it was last revised, or marked so by you.';
 
   @override
   String get statsEstimateTitle => 'Estimated completion';

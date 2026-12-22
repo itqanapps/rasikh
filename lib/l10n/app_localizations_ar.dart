@@ -195,6 +195,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventImported => 'محفوظ سابقًا';
 
   @override
+  String get eventImportedWeak => 'محفوظ سابقًا، يحتاج مراجعة';
+
+  @override
   String get eventUnmarked => 'أُزيل من المحفوظ';
 
   @override
@@ -847,6 +850,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unitUnmarkedDone => 'أُزيل من المحفوظ.';
 
   @override
+  String get unitMarkNeedsRevision => 'يحتاج مراجعة';
+
+  @override
+  String get unitNeedsRevisionDone => 'عُلِّم أنه يحتاج مراجعة.';
+
+  @override
+  String get unitHowKnownTitle => 'كيف تحفظه؟';
+
+  @override
+  String get unitKnownNew => 'حفظته الآن';
+
+  @override
+  String get unitKnownNewHint => 'يبقى في المراجعة القريبة حتى يثبت.';
+
+  @override
+  String get unitKnownSolid => 'راسخ';
+
+  @override
+  String get unitKnownSolidHint => 'تحفظه جيدًا، فيدخل المراجعة البعيدة.';
+
+  @override
+  String get unitKnownWeak => 'يحتاج مراجعة';
+
+  @override
+  String get unitKnownWeakHint =>
+      'تحفظه لكنه يحتاج مراجعة، فيظهر كذلك حتى تراجعه.';
+
+  @override
   String get statsTitle => 'الإحصاءات';
 
   @override
@@ -922,7 +953,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statsStatesInfo =>
-      '«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته.';
+      '«قيد التثبيت»: حُفظ حديثًا وما زال في المراجعة القريبة. «راسخ»: ثبت ويُراجع في موعده. «يحتاج مراجعة»: مرّت عليه مدة أطول من دورته، أو علّمته كذلك.';
 
   @override
   String get statsEstimateTitle => 'التاريخ المتوقع للختم';

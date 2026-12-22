@@ -9,6 +9,18 @@ final progressActionsProvider = Provider(
   (ref) => ProgressActions(ref.watch(eventsRepositoryProvider)),
 );
 
+/// How well material marked as memorized from the map is known.
+enum MemorizedAs {
+  /// Memorized now (`Memorized`): consolidating, in near revision.
+  justMemorized,
+
+  /// Known well (`Imported`, solid): straight to far revision.
+  solid,
+
+  /// Known but needing revision (`Imported`, weak): due until revised.
+  weak,
+}
+
 /// Changes made from the memorization map. Each returns the events it
 /// added so the change can be undone.
 class ProgressActions {
@@ -16,22 +28,45 @@ class ProgressActions {
 
   final EventsRepository _events;
 
-  /// Marks the not yet memorized parts of a unit as known (`Imported`,
-  /// solid): material the user already knows, not today's memorization.
+  /// Marks the not yet memorized parts of a unit as memorized, as well
+  /// [known] as the user chose.
   Future<List<Event>> markMemorized(
     AyahRange unit,
     RangeSet memorized,
-    LocalDate date,
-  ) => _add([
+    LocalDate date, {
+    MemorizedAs known = MemorizedAs.justMemorized,
+  }) => _add([
     for (final r in RangeSet([unit]).subtract(memorized).ranges)
-      (id, at) => Imported(
-        id: id,
-        date: date,
-        createdAt: at,
-        range: r,
-        strength: Strength.solid,
-      ),
+      (id, at) => switch (known) {
+        MemorizedAs.justMemorized => Memorized(
+          id: id,
+          date: date,
+          createdAt: at,
+          range: r,
+        ),
+        MemorizedAs.solid || MemorizedAs.weak => Imported(
+          id: id,
+          date: date,
+          createdAt: at,
+          range: r,
+          strength: known == MemorizedAs.solid ? Strength.solid : Strength.weak,
+        ),
+      },
   ]);
+
+  /// Marks memorized material as needing revision (`Imported`, weak): it
+  /// is due until it is next revised.
+  Future<List<Event>> markNeedsRevision(RangeSet memorized, LocalDate date) =>
+      _add([
+        for (final r in memorized.ranges)
+          (id, at) => Imported(
+            id: id,
+            date: date,
+            createdAt: at,
+            range: r,
+            strength: Strength.weak,
+          ),
+      ]);
 
   /// Marks [ranges] as known well (`Imported`, solid), e.g. from the
   /// Progress empty state.

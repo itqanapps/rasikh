@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/format/formatters.dart';
 import '../../../shared/format/ranges.dart';
 import '../../../shared/widgets/app_sheet.dart';
+import '../../../shared/widgets/choice_card.dart';
 import '../../../shared/widgets/quran_text.dart';
 import '../../../shared/widgets/snack.dart';
 import '../progress_actions.dart';
@@ -31,7 +32,7 @@ Future<void> showUnitSheet(
   );
 }
 
-class _UnitSheet extends ConsumerWidget {
+class _UnitSheet extends ConsumerStatefulWidget {
   const _UnitSheet({
     required this.division,
     required this.unit,
@@ -45,7 +46,19 @@ class _UnitSheet extends ConsumerWidget {
   final ScaffoldMessengerState messenger;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_UnitSheet> createState() => _UnitSheetState();
+}
+
+class _UnitSheetState extends ConsumerState<_UnitSheet> {
+  /// Whether "mark as memorized" was tapped and the sheet asks how well
+  /// the unit is known.
+  var _choosing = false;
+
+  QuranDivision get division => widget.division;
+  int get unit => widget.unit;
+
+  @override
+  Widget build(BuildContext context) {
     final view = ref.watch(progressViewProvider).value;
     if (view == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
@@ -82,7 +95,7 @@ class _UnitSheet extends ConsumerWidget {
       Navigator.pop(context);
       final added = await action();
       showSnack(
-        messenger,
+        widget.messenger,
         message,
         actionLabel: l10n.undo,
         onAction: () => actions.undo(added),
@@ -155,42 +168,96 @@ class _UnitSheet extends ConsumerWidget {
                 : ahead(info.nextPlanned!),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              if (info.memorized.isNotEmpty)
-                OutlinedButton(
-                  onPressed: () => run(
-                    () => actions.markRevised(info.memorized, today),
-                    l10n.unitRevisedDone,
-                  ),
-                  child: Text(l10n.unitMarkRevised),
+          if (_choosing)
+            _KnownChoices(
+              onChoose: (known) => run(
+                () => actions.markMemorized(
+                  info.range,
+                  info.memorized,
+                  today,
+                  known: known,
                 ),
-              if (!info.fullyMemorized)
-                OutlinedButton(
-                  onPressed: () => run(
-                    () => actions.markMemorized(
-                      info.range,
-                      info.memorized,
-                      today,
+                l10n.unitMemorizedDone,
+              ),
+            )
+          else
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                if (info.memorized.isNotEmpty)
+                  OutlinedButton(
+                    onPressed: () => run(
+                      () => actions.markRevised(info.memorized, today),
+                      l10n.unitRevisedDone,
                     ),
-                    l10n.unitMemorizedDone,
+                    child: Text(l10n.unitMarkRevised),
                   ),
-                  child: Text(l10n.unitMarkMemorized),
-                ),
-              if (info.memorized.isNotEmpty)
-                OutlinedButton(
-                  onPressed: () => run(
-                    () => actions.markNotMemorized(info.range, today),
-                    l10n.unitUnmarkedDone,
+                if (info.memorizedEstablished)
+                  OutlinedButton(
+                    onPressed: () => run(
+                      () => actions.markNeedsRevision(info.memorized, today),
+                      l10n.unitNeedsRevisionDone,
+                    ),
+                    child: Text(l10n.unitMarkNeedsRevision),
                   ),
-                  child: Text(l10n.unitMarkNotMemorized),
-                ),
-            ],
-          ),
+                if (!info.fullyMemorized)
+                  OutlinedButton(
+                    onPressed: () => setState(() => _choosing = true),
+                    child: Text(l10n.unitMarkMemorized),
+                  ),
+                if (info.memorized.isNotEmpty)
+                  OutlinedButton(
+                    onPressed: () => run(
+                      () => actions.markNotMemorized(info.range, today),
+                      l10n.unitUnmarkedDone,
+                    ),
+                    child: Text(l10n.unitMarkNotMemorized),
+                  ),
+              ],
+            ),
         ],
       ),
+    );
+  }
+}
+
+/// How well the unit being marked as memorized is known; the first choice
+/// (just memorized) is the usual one.
+class _KnownChoices extends StatelessWidget {
+  const _KnownChoices({required this.onChoose});
+
+  final ValueChanged<MemorizedAs> onChoose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final choices = [
+      (MemorizedAs.justMemorized, l10n.unitKnownNew, l10n.unitKnownNewHint),
+      (MemorizedAs.solid, l10n.unitKnownSolid, l10n.unitKnownSolidHint),
+      (MemorizedAs.weak, l10n.unitKnownWeak, l10n.unitKnownWeakHint),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.unitHowKnownTitle,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+        ),
+        for (final (known, title, hint) in choices)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: ChoiceCard(
+              title: title,
+              description: hint,
+              selected: false,
+              onTap: () => onChoose(known),
+            ),
+          ),
+      ],
     );
   }
 }
