@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rasikh_core/rasikh_core.dart';
 
 import '../../../app/theme/theme.dart';
+import '../../../data/providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../today_actions.dart';
 import '../today_view.dart';
@@ -24,6 +25,9 @@ class TodayMenu extends ConsumerWidget {
     final view = this.view;
     final plan = view?.plan;
     final hasRest = view?.dateRestOn(view.today) != null;
+    // Resting from new memorization means nothing with the whole Quran
+    // memorized.
+    final whole = ref.watch(wholeQuranMemorizedProvider);
 
     PopupMenuItem<_MenuAction> item(
       _MenuAction value,
@@ -62,11 +66,12 @@ class TodayMenu extends ConsumerWidget {
       itemBuilder: (_) => [
         if (plan != null && !hasRest) ...[
           item(_MenuAction.restFull, l10n.menuRestFull, l10n.menuRestFullHint),
-          item(
-            _MenuAction.restNoNew,
-            l10n.menuRestNoNew,
-            l10n.menuRestNoNewHint,
-          ),
+          if (!whole)
+            item(
+              _MenuAction.restNoNew,
+              l10n.menuRestNoNew,
+              l10n.menuRestNoNewHint,
+            ),
         ],
         if (plan != null && hasRest)
           item(_MenuAction.restUndo, l10n.menuRestUndo),

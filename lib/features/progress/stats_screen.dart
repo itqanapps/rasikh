@@ -172,10 +172,10 @@ class _Estimate extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final track = view.plan.newTrack;
     final String text;
-    if (!view.hasPlan || !track.enabled) {
-      text = l10n.statsEstimateOff;
-    } else if (view.memorizedAyahs == Quran.ayahCount) {
+    if (view.memorizedAyahs == Quran.ayahCount) {
       text = l10n.statsEstimateDone;
+    } else if (!view.hasPlan || !track.enabled) {
+      text = l10n.statsEstimateOff;
     } else {
       final date = view.estimatedCompletion();
       text = date == null

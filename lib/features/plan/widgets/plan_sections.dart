@@ -21,9 +21,17 @@ import 'rest_date_sheet.dart';
 
 /// The plan in plain language, on a soft primary background.
 class PlanSummaryCard extends ConsumerWidget {
-  const PlanSummaryCard({super.key, required this.plan, this.stepPages});
+  const PlanSummaryCard({
+    super.key,
+    required this.plan,
+    this.stepPages,
+    this.wholeQuran = false,
+  });
 
   final Plan plan;
+
+  /// Whether the whole Quran is memorized: new memorization is left out.
+  final bool wholeQuran;
 
   /// Planned pages per day of rotation rules (by rule id); defaults to
   /// those of the plan being edited.
@@ -39,6 +47,7 @@ class PlanSummaryCard extends ConsumerWidget {
       ref.rangeFormatter(context),
       weekStart: ref.watch(settingsProvider.select((s) => s.weekStart)),
       stepPages: stepPages ?? ref.watch(rotationStepsProvider),
+      wholeQuran: wholeQuran,
     );
     final text = Color.lerp(c.primary, c.ink, 0.35)!;
     final style = TextStyle(fontSize: 14, height: 1.7, color: text);
@@ -51,7 +60,11 @@ class PlanSummaryCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (lines.isEmpty) Text(l10n.summaryEmpty, style: style),
+          if (lines.isEmpty)
+            Text(
+              wholeQuran ? l10n.summaryEmptyRevision : l10n.summaryEmpty,
+              style: style,
+            ),
           for (final line in lines)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),

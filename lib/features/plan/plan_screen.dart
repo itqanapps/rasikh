@@ -96,6 +96,7 @@ class _Editor extends ConsumerWidget {
     final fmt = ref.rangeFormatter(context);
     final c = context.colors;
     final track = plan.newTrack;
+    final whole = ref.watch(wholeQuranMemorizedProvider);
     final amount = !track.enabled
         ? l10n.planNewOff
         : track.unit == AmountUnit.ayahs
@@ -108,22 +109,24 @@ class _Editor extends ConsumerWidget {
         PlanSection(
           top: AppSpacing.sm,
           header: SectionHeader(title: l10n.planSummaryTitle),
-          child: PlanSummaryCard(plan: plan),
+          child: PlanSummaryCard(plan: plan, wholeQuran: whole),
         ),
         PlanSection(
           header: SectionHeader(
             title: l10n.planNewTitle,
-            subtitle: l10n.planNewSubtitle,
+            subtitle: whole ? null : l10n.planNewSubtitle,
           ),
-          child: ListCard(
-            children: [
-              ListRow(
-                title: l10n.planNewAmount,
-                value: amount,
-                onTap: () => showNewTrackSheet(context, track),
-              ),
-            ],
-          ),
+          child: whole
+              ? _WholeMemorized(track: track)
+              : ListCard(
+                  children: [
+                    ListRow(
+                      title: l10n.planNewAmount,
+                      value: amount,
+                      onTap: () => showNewTrackSheet(context, track),
+                    ),
+                  ],
+                ),
         ),
         PlanSection(
           header: SectionHeader(
@@ -179,6 +182,62 @@ class _Editor extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The new-memorization section once the whole Quran is memorized: a calm
+/// line, and a way to turn new memorization off if it is still on.
+class _WholeMemorized extends ConsumerWidget {
+  const _WholeMemorized({required this.track});
+
+  final NewTrack track;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    return Container(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        16,
+        14,
+        16,
+        track.enabled ? 4 : 14,
+      ),
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border.all(color: c.line),
+        borderRadius: BorderRadius.circular(AppRadii.cardSmall),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.planWholeMemorized,
+            style: const TextStyle(fontSize: 15, height: 1.7),
+          ),
+          if (track.enabled)
+            TextButton(
+              onPressed: () => ref
+                  .read(planDraftProvider.notifier)
+                  .update(
+                    (plan) => plan.copyWith(
+                      newTrack: NewTrack(
+                        enabled: false,
+                        unit: track.unit,
+                        value: track.value,
+                        startAt: track.startAt,
+                      ),
+                    ),
+                  ),
+              style: TextButton.styleFrom(
+                foregroundColor: c.primary,
+                padding: EdgeInsets.zero,
+              ),
+              child: Text(l10n.planNewTurnOff),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -36,6 +36,12 @@ final eventsProvider = StreamProvider<List<Event>>(
   (ref) => ref.watch(eventsRepositoryProvider).watchAll(),
 );
 
+/// Whether the event log leaves the whole Quran memorized; false while the
+/// log is loading.
+final wholeQuranMemorizedProvider = Provider<bool>(
+  (ref) => wholeQuranMemorized(ref.watch(eventsProvider).value ?? const []),
+);
+
 /// The active plan, or null before one is set up.
 final activePlanProvider = StreamProvider<Plan?>(
   (ref) => ref.watch(planRepositoryProvider).watchActive(),

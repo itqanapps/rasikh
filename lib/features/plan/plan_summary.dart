@@ -24,20 +24,22 @@ class SummaryLine {
 /// وراجع ما حفظته في آخر ٣ أيام حفظ.».
 ///
 /// [stepPages] gives the planned pages per day of rotation rules (by rule
-/// id), when known from a projection.
+/// id), when known from a projection. With [wholeQuran] memorized there is
+/// nothing new to memorize, so new memorization is left out.
 List<SummaryLine> summarizePlan(
   Plan plan,
   AppLocalizations l10n,
   RangeFormatter fmt, {
   int weekStart = DateTime.sunday,
   Map<String, double> stepPages = const {},
+  bool wholeQuran = false,
 }) {
   final digits = fmt.digits;
 
   // New memorization and near rules, grouped by cadence (daily first).
   final groups = <Cadence, List<String>>{};
   final track = plan.newTrack;
-  if (track.enabled) {
+  if (track.enabled && !wholeQuran) {
     final amount = track.unit == AmountUnit.ayahs
         ? fmt.ayahCount(track.value)
         : fmt.pageCount(track.value.toDouble());
