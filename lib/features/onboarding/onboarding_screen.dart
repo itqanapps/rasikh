@@ -39,6 +39,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       for (final step in OnboardingStep.values)
         if (switch (step) {
           OnboardingStep.strength => draft.portions.isNotEmpty,
+          OnboardingStep.newMemorization => !draft.wholeQuran,
           OnboardingStep.preset => draft.personalize,
           _ => true,
         })
@@ -76,7 +77,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       final draft = ref.read(onboardingProvider);
       await controller.finish(
         planName: draft.personalize
-            ? l10n.presetName(draft.preset)
+            ? l10n.presetName(draft.chosenPreset)
             : recommendedPlanName(l10n, draft.recommendation),
       );
       done = true;

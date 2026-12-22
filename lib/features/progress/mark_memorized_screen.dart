@@ -11,6 +11,7 @@ import '../../shared/widgets/segmented_control.dart';
 import '../onboarding/widgets/juz_grid.dart';
 import '../onboarding/widgets/onboarding_page.dart';
 import '../onboarding/widgets/surah_checklist.dart';
+import '../onboarding/widgets/whole_quran_card.dart';
 import 'progress_actions.dart';
 
 /// Opens the page for marking juz or surahs as memorized (known well).
@@ -59,6 +60,16 @@ class _MarkMemorizedScreenState extends ConsumerState<MarkMemorizedScreen> {
     for (final s in _surahs) Quran.surah(s).range,
   ]);
 
+  bool get _whole => _picked.size == Quran.ayahCount;
+
+  /// Picks every juz, or clears the selection if it is the whole Quran.
+  void _toggleWhole() => setState(() {
+    final whole = _whole;
+    _juz.clear();
+    _surahs.clear();
+    if (!whole) _juz.addAll([for (var j = 1; j <= 30; j++) j]);
+  });
+
   Future<void> _save() async {
     setState(() => _saving = true);
     await ref
@@ -68,6 +79,7 @@ class _MarkMemorizedScreenState extends ConsumerState<MarkMemorizedScreen> {
   }
 
   String _summary(AppLocalizations l10n) {
+    if (_whole) return l10n.importSelected(l10n.importWholeQuran);
     final parts = [
       if (_juz.isNotEmpty) l10n.juzCount(_juz.length, ref.number(_juz.length)),
       if (_surahs.isNotEmpty)
@@ -134,6 +146,7 @@ class _MarkMemorizedScreenState extends ConsumerState<MarkMemorizedScreen> {
           title: l10n.importTitle,
           subtitle: l10n.importSubtitle,
           body: [
+            WholeQuranCard(selected: _whole, onToggle: _toggleWhole),
             SegmentedControl<_PickBy>(
               segments: [
                 Segment(_PickBy.juz, l10n.importByJuz),

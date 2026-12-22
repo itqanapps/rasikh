@@ -69,6 +69,8 @@ class RecommendedStep extends ConsumerWidget {
               Text(
                 draft.memorizeNew == false && draft.portions.isEmpty
                     ? l10n.recommendedWhyNothing
+                    : draft.wholeQuran
+                    ? l10n.recommendedWhyHafiz
                     : _why(l10n, recommendation),
                 style: TextStyle(fontSize: 13, color: c.muted, height: 1.6),
               ),

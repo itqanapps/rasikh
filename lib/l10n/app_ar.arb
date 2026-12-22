@@ -2760,5 +2760,33 @@
   "tourReplay": "إعادة جولة التعريف",
   "@tourReplay": {
     "description": "More: row that starts the app tour again."
+  },
+  "importWholeTitle": "أحفظ القرآن كاملًا",
+  "@importWholeTitle": {
+    "description": "Setup and mark-memorized page: card that selects the whole Quran."
+  },
+  "importWholeHint": "تُحدَّد الأجزاء كلها دفعة واحدة، ويمكنك بعدها إلغاء ما شئت.",
+  "@importWholeHint": {
+    "description": "Hint under the whole-Quran card."
+  },
+  "importWholeQuran": "القرآن كاملًا",
+  "@importWholeQuran": {
+    "description": "Selection summary when the whole Quran is selected; inserted into importSelected."
+  },
+  "recommendedWhyHafiz": "لأنك تحفظ القرآن كاملًا: ختمة كل شهر، نحو جزء في اليوم.",
+  "@recommendedWhyHafiz": {
+    "description": "Setup: why the recommended plan, when the whole Quran is memorized."
+  },
+  "planWholeMemorized": "أتممت حفظ القرآن، فخطتك الآن للمراجعة.",
+  "@planWholeMemorized": {
+    "description": "Plan: new-memorization section once the whole Quran is memorized."
+  },
+  "planNewTurnOff": "إيقاف الحفظ الجديد",
+  "@planNewTurnOff": {
+    "description": "Plan: button that turns off new memorization once the whole Quran is memorized."
+  },
+  "summaryEmptyRevision": "لا قواعد بعد. أضف قاعدة مراجعة.",
+  "@summaryEmptyRevision": {
+    "description": "Plan summary with no rules, when the whole Quran is memorized."
   }
 }

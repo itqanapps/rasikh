@@ -14,11 +14,12 @@ import '../onboarding_controller.dart';
 import '../widgets/juz_grid.dart';
 import '../widgets/onboarding_page.dart';
 import '../widgets/surah_checklist.dart';
+import '../widgets/whole_quran_card.dart';
 
 enum _PickBy { juz, surah }
 
-/// Step 2: what is memorized already, by juz, by surah name or as custom
-/// ranges. How well each is known is asked in the next step.
+/// Step 2: what is memorized already: the whole Quran at once, or by juz,
+/// by surah name or as custom ranges. How well each is known is asked in the next step.
 class MemorizedStep extends ConsumerStatefulWidget {
   const MemorizedStep({super.key, required this.onNext});
 
@@ -52,6 +53,7 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
 
   String _summary(AppLocalizations l10n) {
     final d = ref.watch(onboardingProvider);
+    if (d.wholeQuran) return l10n.importSelected(l10n.importWholeQuran);
     final parts = [
       if (d.juz.isNotEmpty)
         l10n.juzCount(d.juz.length, ref.number(d.juz.length)),
@@ -124,6 +126,10 @@ class _MemorizedStepState extends ConsumerState<MemorizedStep> {
       title: l10n.importTitle,
       subtitle: l10n.importSubtitle,
       body: [
+        WholeQuranCard(
+          selected: draft.wholeQuran,
+          onToggle: controller.toggleWholeQuran,
+        ),
         SegmentedControl<_PickBy>(
           segments: [
             Segment(_PickBy.juz, l10n.importByJuz),

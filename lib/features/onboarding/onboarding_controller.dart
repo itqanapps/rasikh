@@ -63,6 +63,20 @@ class OnboardingController extends Notifier<OnboardingDraft> {
     portions: {for (final p in state.portions.keys) p: strength},
   );
 
+  /// Marks the whole Quran as memorized (every juz, keeping the strength
+  /// of juz picked before), or clears the selection if it covers the whole
+  /// Quran already.
+  void toggleWholeQuran() {
+    if (state.wholeQuran) return clearImport();
+    state = state.copyWith(
+      portions: {
+        for (var j = 1; j <= 30; j++)
+          ImportPortion.juz(j):
+              state.portions[ImportPortion.juz(j)] ?? Strength.solid,
+      },
+    );
+  }
+
   /// Clears everything marked as memorized.
   void clearImport() => state = state.copyWith(portions: const {});
 
@@ -92,7 +106,9 @@ class OnboardingController extends Notifier<OnboardingDraft> {
   /// recommended one's preset (or the preset chosen before).
   void personalize() => state = state.copyWith(
     personalize: true,
-    preset: state.personalize ? state.preset : state.recommendation.preset,
+    preset: state.personalize
+        ? state.chosenPreset
+        : state.recommendation.preset,
   );
 
   void toggleRestDay(int weekday) => state = state.copyWith(
@@ -198,6 +214,9 @@ enum OnboardingStep {
   /// How well each memorized portion is known; only when something was
   /// marked as memorized.
   strength,
+
+  /// Whether and how much to memorize; not when the whole Quran is
+  /// memorized.
   newMemorization,
 
   /// The recommended plan, with "Personalize" leading to [preset].

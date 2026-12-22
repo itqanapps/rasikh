@@ -539,5 +539,12 @@
   "tourProgressBody": "Your memorization map by surah, juz and hizb, and your statistics.",
   "tourPlanBody": "Your plan in plain words. Change the daily amount, the revision rules and rest days here.",
   "tourMoreBody": "History, settings, reminders and backups. You can replay this tour from here any time.",
-  "tourReplay": "Replay app tour"
+  "tourReplay": "Replay app tour",
+  "importWholeTitle": "I've memorized the whole Quran",
+  "importWholeHint": "Selects every juz at once; you can unselect any of them afterwards.",
+  "importWholeQuran": "the whole Quran",
+  "recommendedWhyHafiz": "Because you know the whole Quran: a khatm every month, about a juz a day.",
+  "planWholeMemorized": "You've memorized the whole Quran, so your plan is now for revision.",
+  "planNewTurnOff": "Turn off new memorization",
+  "summaryEmptyRevision": "No rules yet. Add a revision rule."
 }

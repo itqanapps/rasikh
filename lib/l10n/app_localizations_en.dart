@@ -2047,4 +2047,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourReplay => 'Replay app tour';
+
+  @override
+  String get importWholeTitle => 'I\'ve memorized the whole Quran';
+
+  @override
+  String get importWholeHint =>
+      'Selects every juz at once; you can unselect any of them afterwards.';
+
+  @override
+  String get importWholeQuran => 'the whole Quran';
+
+  @override
+  String get recommendedWhyHafiz =>
+      'Because you know the whole Quran: a khatm every month, about a juz a day.';
+
+  @override
+  String get planWholeMemorized =>
+      'You\'ve memorized the whole Quran, so your plan is now for revision.';
+
+  @override
+  String get planNewTurnOff => 'Turn off new memorization';
+
+  @override
+  String get summaryEmptyRevision => 'No rules yet. Add a revision rule.';
 }

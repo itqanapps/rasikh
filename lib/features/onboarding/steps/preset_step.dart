@@ -12,7 +12,8 @@ import '../widgets/onboarding_page.dart';
 import '../widgets/typical_day.dart';
 
 /// Step 4: revision preset, with a typical day computed by the engine from
-/// the answers so far.
+/// the answers so far. For the whole Quran only revision presets are
+/// offered.
 class PresetStep extends ConsumerWidget {
   const PresetStep({super.key, required this.onNext});
 
@@ -28,14 +29,14 @@ class PresetStep extends ConsumerWidget {
       title: l10n.presetTitle,
       subtitle: l10n.presetSubtitle,
       body: [
-        for (final preset in PlanPreset.values)
+        for (final preset in draft.presets)
           ChoiceCard(
             radio: true,
             title: l10n.presetName(preset),
             description: l10n.presetDescription(preset, ref.digits),
-            selected: draft.preset == preset,
+            selected: draft.chosenPreset == preset,
             onTap: () => controller.setPreset(preset),
-            footer: draft.preset == preset
+            footer: draft.chosenPreset == preset
                 ? TypicalDay(
                     day: draft.typicalDay(
                       ref.watch(todayProvider),

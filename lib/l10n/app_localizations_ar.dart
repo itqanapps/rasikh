@@ -2073,4 +2073,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourReplay => 'إعادة جولة التعريف';
+
+  @override
+  String get importWholeTitle => 'أحفظ القرآن كاملًا';
+
+  @override
+  String get importWholeHint =>
+      'تُحدَّد الأجزاء كلها دفعة واحدة، ويمكنك بعدها إلغاء ما شئت.';
+
+  @override
+  String get importWholeQuran => 'القرآن كاملًا';
+
+  @override
+  String get recommendedWhyHafiz =>
+      'لأنك تحفظ القرآن كاملًا: ختمة كل شهر، نحو جزء في اليوم.';
+
+  @override
+  String get planWholeMemorized => 'أتممت حفظ القرآن، فخطتك الآن للمراجعة.';
+
+  @override
+  String get planNewTurnOff => 'إيقاف الحفظ الجديد';
+
+  @override
+  String get summaryEmptyRevision => 'لا قواعد بعد. أضف قاعدة مراجعة.';
 }

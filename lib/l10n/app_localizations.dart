@@ -3334,6 +3334,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إعادة جولة التعريف'**
   String get tourReplay;
+
+  /// Setup and mark-memorized page: card that selects the whole Quran.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحفظ القرآن كاملًا'**
+  String get importWholeTitle;
+
+  /// Hint under the whole-Quran card.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحدَّد الأجزاء كلها دفعة واحدة، ويمكنك بعدها إلغاء ما شئت.'**
+  String get importWholeHint;
+
+  /// Selection summary when the whole Quran is selected; inserted into importSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرآن كاملًا'**
+  String get importWholeQuran;
+
+  /// Setup: why the recommended plan, when the whole Quran is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك تحفظ القرآن كاملًا: ختمة كل شهر، نحو جزء في اليوم.'**
+  String get recommendedWhyHafiz;
+
+  /// Plan: new-memorization section once the whole Quran is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتممت حفظ القرآن، فخطتك الآن للمراجعة.'**
+  String get planWholeMemorized;
+
+  /// Plan: button that turns off new memorization once the whole Quran is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الحفظ الجديد'**
+  String get planNewTurnOff;
+
+  /// Plan summary with no rules, when the whole Quran is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قواعد بعد. أضف قاعدة مراجعة.'**
+  String get summaryEmptyRevision;
 }
 
 class _AppLocalizationsDelegate

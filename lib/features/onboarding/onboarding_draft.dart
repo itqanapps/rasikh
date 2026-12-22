@@ -53,7 +53,16 @@ class OnboardingDraft {
   };
 
   /// Whether to memorize new material; null keeps the preset's default.
+  /// Kept as answered while [wholeQuran], when new memorization is off
+  /// anyway (see [newAnswer]).
   final bool? memorizeNew;
+
+  /// Whether everything marked as memorized covers the whole Quran.
+  bool get wholeQuran => imported.size == Quran.ayahCount;
+
+  /// The new-memorization answer that applies: off for the whole Quran,
+  /// else [memorizeNew].
+  bool? get newAnswer => wholeQuran ? false : memorizeNew;
   final AmountUnit unit;
   final int amount;
 
@@ -63,12 +72,28 @@ class OnboardingDraft {
   /// The preset chosen under "Personalize"; used only when [personalize].
   final PlanPreset preset;
 
+  /// Presets offered under "Personalize": revision-only ones for the whole
+  /// Quran, else all of them.
+  List<PlanPreset> get presets =>
+      wholeQuran ? revisionPresets : PlanPreset.values;
+
+  /// The presets without new memorization.
+  static const revisionPresets = [
+    PlanPreset.weeklyKhatm,
+    PlanPreset.monthlyKhatm,
+    PlanPreset.custom,
+  ];
+
+  /// [preset] if it is offered, else the recommended plan's preset.
+  PlanPreset get chosenPreset =>
+      presets.contains(preset) ? preset : recommendation.preset;
+
   /// Whether the user chose a preset instead of the recommended plan.
   final bool personalize;
 
   /// The plan recommended for these answers.
   RecommendedPlan get recommendation => recommendPlan(
-    memorizeNew: memorizeNew,
+    memorizeNew: newAnswer,
     memorizedPages: madaniLayout.pageWeight(imported),
   );
 
@@ -107,18 +132,19 @@ class OnboardingDraft {
 
   /// The plan setup creates: [preset] if given, else the chosen preset
   /// after "Personalize", else the recommended plan; with the answers
-  /// applied: new memorization (if answered) and weekday rest days.
+  /// applied: new memorization (if answered, and always off for the whole
+  /// Quran) and weekday rest days.
   Plan buildPlan({
     required String id,
     required String name,
     required LocalDate today,
     PlanPreset? preset,
   }) {
-    final chosen = preset ?? (personalize ? this.preset : null);
+    final chosen = preset ?? (personalize ? chosenPreset : null);
     final base =
         chosen?.build(id: id, name: name, createdAt: today) ??
         recommendation.build(id: id, name: name, createdAt: today);
-    final newTrack = switch (memorizeNew) {
+    final newTrack = switch (newAnswer) {
       null => base.newTrack,
       false => NewTrack.disabled,
       true => NewTrack(
