@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress widget states, light: the map colors of the app theme.
+         They stay fixed with wallpaper colors, so the widget matches the map. -->
+    <color name="widget_state_established">#0E5E57</color>
+    <color name="widget_state_consolidating">#3E9C8F</color>
+    <color name="widget_state_due">#E9A23B</color>
+    <!-- Due fill darkened toward ink: inner ring, corner dot and stripes. -->
+    <color name="widget_state_due_mark">#9E7231</color>
+    <color name="widget_state_not_started">#E6E8EB</color>
+    <!-- Outline of the not-started swatch: its grey is close to the surface. -->
+    <color name="widget_state_not_started_edge">#C9CED4</color>
+</resources>

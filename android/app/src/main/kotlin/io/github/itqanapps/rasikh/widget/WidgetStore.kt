@@ -16,6 +16,11 @@ object WidgetStore {
     private const val PREFS = "rasikh_widget"
     private const val KEY = "snapshot"
     private const val COLORS = "dynamicColors_"
+    private const val CHART = "chartStyle_"
+
+    /** Chart styles of the Progress widget. */
+    const val CHART_RING = "ring"
+    const val CHART_BAR = "bar"
 
     /** Sent by the midnight alarm to move the widgets to the new day. */
     const val ACTION_MIDNIGHT = "io.github.itqanapps.rasikh.widget.MIDNIGHT"
@@ -37,33 +42,68 @@ object WidgetStore {
         prefs(context).edit().putBoolean(COLORS + id, on).apply()
     }
 
+    /** The Progress widget [id]'s chart: [CHART_RING] (default) or [CHART_BAR]. */
+    fun chartStyle(context: Context, id: Int): String =
+        if (prefs(context).getString(CHART + id, null) == CHART_BAR) CHART_BAR else CHART_RING
+
+    fun setChartStyle(context: Context, id: Int, style: String) {
+        prefs(context).edit().putString(CHART + id, style).apply()
+    }
+
     /** Drops the settings of removed widgets. */
     fun forget(context: Context, ids: IntArray) {
         val edit = prefs(context).edit()
-        for (id in ids) edit.remove(COLORS + id)
+        for (id in ids) {
+            edit.remove(COLORS + id)
+            edit.remove(CHART + id)
+        }
         edit.apply()
     }
 
     /** Moves settings to the new ids after a backup is restored. */
     fun move(context: Context, oldIds: IntArray, newIds: IntArray) {
         val prefs = prefs(context)
-        val values = oldIds.map { prefs.getBoolean(COLORS + it, false) }
+        val colors = oldIds.map { prefs.getBoolean(COLORS + it, false) }
+        val charts = oldIds.map { prefs.getString(CHART + it, null) }
         val edit = prefs.edit()
-        for (id in oldIds) edit.remove(COLORS + id)
-        newIds.forEachIndexed { i, id -> if (values.getOrElse(i) { false }) edit.putBoolean(COLORS + id, true) }
+        for (id in oldIds) {
+            edit.remove(COLORS + id)
+            edit.remove(CHART + id)
+        }
+        newIds.forEachIndexed { i, id ->
+            if (colors.getOrElse(i) { false }) edit.putBoolean(COLORS + id, true)
+            charts.getOrNull(i)?.let { edit.putString(CHART + id, it) }
+        }
         edit.apply()
     }
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun ids(context: Context): IntArray = AppWidgetManager.getInstance(context)
-        .getAppWidgetIds(ComponentName(context, TodayWidgetProvider::class.java))
+    private fun ids(context: Context, provider: Class<*>): IntArray =
+        AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, provider))
 
-    /** Redraws every placed widget from the stored snapshot. */
+    /** Redraws every placed widget (Today and Progress) from the stored snapshot. */
     fun updateAll(context: Context) {
-        val ids = ids(context)
-        if (ids.isEmpty()) return
-        TodayWidgetProvider.render(context, AppWidgetManager.getInstance(context), ids)
+        val manager = AppWidgetManager.getInstance(context)
+        val today = ids(context, TodayWidgetProvider::class.java)
+        if (today.isNotEmpty()) TodayWidgetProvider.render(context, manager, today)
+        val progress = ids(context, ProgressWidgetProvider::class.java)
+        if (progress.isNotEmpty()) ProgressWidgetProvider.render(context, manager, progress)
+    }
+
+    /** Whether widget [id] is a Progress widget. */
+    fun isProgress(context: Context, id: Int): Boolean =
+        AppWidgetManager.getInstance(context).getAppWidgetInfo(id)?.provider?.className ==
+            ProgressWidgetProvider::class.java.name
+
+    /** Redraws widget [id], whichever kind it is. */
+    fun render(context: Context, id: Int) {
+        val manager = AppWidgetManager.getInstance(context)
+        if (isProgress(context, id)) {
+            ProgressWidgetProvider.render(context, manager, intArrayOf(id))
+        } else {
+            TodayWidgetProvider.render(context, manager, intArrayOf(id))
+        }
     }
 
     /**

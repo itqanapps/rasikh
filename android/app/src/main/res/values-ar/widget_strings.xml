@@ -15,4 +15,21 @@
     <string name="widget_config_old_android">ألوان الخلفية تتطلّب أندرويد ١٢ أو أحدث.</string>
     <string name="widget_config_save">حفظ</string>
     <string name="widget_config_done">تم</string>
+    <string name="widget_progress_label">التقدّم</string>
+    <string name="widget_progress_description">حال المحفوظ من المصحف في لمحة.</string>
+    <string name="widget_progress_preview_pages">٢٥٤ من ٦٠٤ صفحات</string>
+    <string name="widget_progress_preview_percent">٤٢٫١٪</string>
+    <string name="widget_progress_preview_share">من المصحف</string>
+    <string name="widget_progress_preview_established">راسخ</string>
+    <string name="widget_progress_preview_consolidating">قيد التثبيت</string>
+    <string name="widget_progress_preview_due">يحتاج مراجعة</string>
+    <string name="widget_progress_preview_not_started">لم يبدأ</string>
+    <string name="widget_progress_preview_established_pages">١٨٠ صفحة</string>
+    <string name="widget_progress_preview_consolidating_pages">٤٦ صفحة</string>
+    <string name="widget_progress_preview_due_pages">٢٨ صفحة</string>
+    <string name="widget_progress_preview_not_started_pages">٣٥٠ صفحة</string>
+    <string name="widget_progress_open">افتح التطبيق لعرض تقدّمك.</string>
+    <string name="widget_config_chart">شكل الرسم</string>
+    <string name="widget_config_chart_ring">حلقة</string>
+    <string name="widget_config_chart_bar">شريط</string>
 </resources>

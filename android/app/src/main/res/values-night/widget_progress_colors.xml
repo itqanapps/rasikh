@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Progress widget states, dark: the map colors of the app theme. -->
+    <color name="widget_state_established">#6CBDB0</color>
+    <color name="widget_state_consolidating">#2F8074</color>
+    <color name="widget_state_due">#D99A3C</color>
+    <color name="widget_state_due_mark">#946C32</color>
+    <color name="widget_state_not_started">#252B32</color>
+    <color name="widget_state_not_started_edge">#3A414A</color>
+</resources>

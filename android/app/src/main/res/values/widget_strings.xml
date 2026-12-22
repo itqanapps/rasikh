@@ -15,4 +15,21 @@
     <string name="widget_config_old_android">Wallpaper colors need Android 12 or later.</string>
     <string name="widget_config_save">Save</string>
     <string name="widget_config_done">Done</string>
+    <string name="widget_progress_label">Progress</string>
+    <string name="widget_progress_description">Your memorization of the mushaf at a glance.</string>
+    <string name="widget_progress_preview_pages">254 of 604 pages</string>
+    <string name="widget_progress_preview_percent" formatted="false">42.1%</string>
+    <string name="widget_progress_preview_share">of the mushaf</string>
+    <string name="widget_progress_preview_established">Rasikh</string>
+    <string name="widget_progress_preview_consolidating">Consolidating</string>
+    <string name="widget_progress_preview_due">Needs revision</string>
+    <string name="widget_progress_preview_not_started">Not started</string>
+    <string name="widget_progress_preview_established_pages">180 pages</string>
+    <string name="widget_progress_preview_consolidating_pages">46 pages</string>
+    <string name="widget_progress_preview_due_pages">28 pages</string>
+    <string name="widget_progress_preview_not_started_pages">350 pages</string>
+    <string name="widget_progress_open">Open the app to see your progress.</string>
+    <string name="widget_config_chart">Chart style</string>
+    <string name="widget_config_chart_ring">Ring</string>
+    <string name="widget_config_chart_bar">Bar</string>
 </resources>

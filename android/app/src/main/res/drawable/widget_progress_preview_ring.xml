@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview: a sample ring (180 / 46 / 28 / 350 pages). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="104dp"
+    android:height="104dp"
+    android:viewportWidth="112"
+    android:viewportHeight="112">
+    <path
+        android:pathData="M56,7 A49,49 0 1,1 56,105 A49,49 0 1,1 56,7"
+        android:strokeWidth="14"
+        android:strokeColor="@color/widget_state_established"
+        android:trimPathStart="0.004"
+        android:trimPathEnd="0.294" />
+    <path
+        android:pathData="M56,7 A49,49 0 1,1 56,105 A49,49 0 1,1 56,7"
+        android:strokeWidth="14"
+        android:strokeColor="@color/widget_state_consolidating"
+        android:trimPathStart="0.302"
+        android:trimPathEnd="0.370" />
+    <path
+        android:pathData="M56,7 A49,49 0 1,1 56,105 A49,49 0 1,1 56,7"
+        android:strokeWidth="14"
+        android:strokeColor="@color/widget_state_due"
+        android:trimPathStart="0.378"
+        android:trimPathEnd="0.416" />
+    <path
+        android:pathData="M56,7 A49,49 0 1,1 56,105 A49,49 0 1,1 56,7"
+        android:strokeWidth="14"
+        android:strokeColor="@color/widget_state_not_started"
+        android:trimPathStart="0.424"
+        android:trimPathEnd="0.996" />
+</vector>

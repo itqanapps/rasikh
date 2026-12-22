@@ -14,6 +14,8 @@ class WidgetSnapshot(
     val appName: String,
     val stale: String,
     val days: List<WidgetDay>,
+    /** The Progress widget's part; null in snapshots written before it. */
+    val progress: WidgetProgress?,
 ) {
     /** The entry for [date] (ISO yyyy-MM-dd), or null when not covered. */
     fun day(date: String): WidgetDay? = days.firstOrNull { it.date == date }
@@ -33,6 +35,7 @@ class WidgetSnapshot(
                     appName = o.optString("appName"),
                     stale = o.optString("stale"),
                     days = o.optJSONArray("days").objects().map(WidgetDay::from),
+                    progress = o.optJSONObject("progress")?.let(WidgetProgress::from),
                 )
             } catch (e: Exception) {
                 null
@@ -140,6 +143,62 @@ class WidgetWeekDay(
             dots = o.optJSONArray("dots").objects().map {
                 it.optString("track") to it.optBoolean("done")
             },
+        )
+    }
+}
+
+/**
+ * Pages of the whole mushaf per state, as on the Stats page, in its order
+ * (Rasikh, consolidating, needs revision, not started).
+ */
+class WidgetProgress(
+    /** Nothing memorized yet. */
+    val empty: Boolean,
+    val title: String,
+    /** Pages memorized out of the mushaf's, e.g. «٢٥٤ من ٦٠٤ صفحات». */
+    val pages: String,
+    val percent: String,
+    /** Under the percentage in the ring: «من المصحف». */
+    val share: String,
+    /** After the percentage in the bar style: «من المصحف محفوظ». */
+    val shareMemorized: String,
+    val states: List<WidgetStatePages>,
+    /** What a screen reader says for the chart. */
+    val description: String,
+    val emptyBody: String,
+    val emptyShort: String,
+    val action: String,
+) {
+    companion object {
+        fun from(o: JSONObject) = WidgetProgress(
+            empty = o.optBoolean("empty"),
+            title = o.optString("title"),
+            pages = o.optString("pages"),
+            percent = o.optString("percent"),
+            share = o.optString("share"),
+            shareMemorized = o.optString("shareMemorized"),
+            states = o.optJSONArray("states").objects().map(WidgetStatePages::from),
+            description = o.optString("description"),
+            emptyBody = o.optString("emptyBody"),
+            emptyShort = o.optString("emptyShort"),
+            action = o.optString("action"),
+        )
+    }
+}
+
+/** One state's share: [pages] to draw, [text] to show. */
+class WidgetStatePages(
+    val state: String,
+    val label: String,
+    val pages: Double,
+    val text: String,
+) {
+    companion object {
+        fun from(o: JSONObject) = WidgetStatePages(
+            state = o.optString("state"),
+            label = o.optString("label"),
+            pages = o.optDouble("pages", 0.0).takeIf { it.isFinite() && it > 0 } ?: 0.0,
+            text = o.optString("text"),
         )
     }
 }

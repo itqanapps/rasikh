@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Needs revision, as on the map: inner ring and a dot in the top end corner. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="12dp" android:height="12dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widget_state_due" />
+            <stroke android:width="1.5dp" android:color="@color/widget_state_due_mark" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+    <item
+        android:width="3dp"
+        android:height="3dp"
+        android:end="2.5dp"
+        android:gravity="top|end"
+        android:top="2.5dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/widget_state_due_mark" />
+        </shape>
+    </item>
+</layer-list>

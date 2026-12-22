@@ -67,8 +67,23 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/today_widget_info" />
         </receiver>
-        <!-- Settings of one Today widget: opens on placement below Android 12,
-             and from the launcher's widget settings. -->
+        <!-- Progress home-screen widget. Redrawn with every new snapshot,
+             when resized, after a reboot and after an app update. -->
+        <receiver
+            android:name=".widget.ProgressWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_progress_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/progress_widget_info" />
+        </receiver>
+        <!-- Settings of one Today or Progress widget: opens on placement
+             below Android 12, and from the launcher's widget settings. -->
         <activity
             android:name=".widget.WidgetConfigActivity"
             android:exported="true"

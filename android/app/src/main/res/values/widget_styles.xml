@@ -24,4 +24,15 @@
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/widget_ink</item>
     </style>
+    <!-- Progress widget: the memorized percentage. -->
+    <style name="WidgetPercent">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/widget_primary</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="WidgetLegend">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/widget_ink</item>
+    </style>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Progress chart is a bitmap drawn in both themes; the launcher
+         shows the one for the current theme from these, so a light/dark
+         switch needs no redraw. Values of android:visibility in XML:
+         0 = visible, 2 = gone. -->
+    <integer name="widget_light_visibility">0</integer>
+    <integer name="widget_dark_visibility">2</integer>
+</resources>

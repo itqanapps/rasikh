@@ -8,7 +8,8 @@ import io.github.itqanapps.rasikh.MainActivity
 
 /**
  * Taps on the widget open the app with a `rasikh-widget://open/<route>`
- * intent (route `today`, optionally with a date, or `setup`). The app asks
+ * intent (route `today`, optionally with a date, `setup`, `progress` or
+ * `mark-memorized`). The app asks
  * for it over the widget channel when it starts or resumes.
  */
 object WidgetLaunch {
@@ -18,6 +19,12 @@ object WidgetLaunch {
         open(context, "today", date)
 
     fun setup(context: Context): PendingIntent = open(context, "setup", null)
+
+    /** The Progress tab (the map). */
+    fun progress(context: Context): PendingIntent = open(context, "progress", null)
+
+    /** The page that marks material as memorized. */
+    fun markMemorized(context: Context): PendingIntent = open(context, "mark-memorized", null)
 
     private fun open(context: Context, route: String, date: String?): PendingIntent {
         val uri = Uri.Builder().scheme(SCHEME).authority("open").path(route)
