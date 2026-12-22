@@ -282,6 +282,20 @@ void main() {
       final task = farTask(buildDayPlan(plan, log.events, start.addDays(1)))!;
       expect(task.ranges, RangeSet.single(pages(1, 10)));
     });
+
+    test('a later weak mark keeps the cycle order and nothing is skipped', () {
+      final log = Log()
+        ..imported(start, juz(1)) // pages 1-21
+        ..imported(start, juz(30)); // pages 582-604
+      log.run(plan, start, 2); // pages 1-10, 11-20
+      // "Needs revision" on juz 30 mid-cycle.
+      log.imported(start.addDays(2), juz(30), strength: Strength.weak);
+      final days = log.run(plan, start.addDays(2), 3);
+      expect(farTask(days[0])!.ranges, RangeSet([pages(21), pages(582, 590)]));
+      expect(farTask(days[1])!.ranges, RangeSet.single(pages(591, 600)));
+      expect(farTask(days[2])!.ranges, RangeSet.single(pages(601, 604)));
+      expect(infoOf(farTask(days[2])!).cycle, 1);
+    });
   });
 
   group('missed days', () {

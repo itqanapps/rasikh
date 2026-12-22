@@ -65,11 +65,11 @@ final class CycleState {
 
 /// Replays the `Revised` events of rotation [rule] over its [pool].
 ///
-/// The first cycle's order puts weak imports never revised outside this rule
-/// first, then the rest of the pool; later cycles use mushaf order. A
-/// day's revisions count as one step ending at the furthest of them; a day
-/// that does not end after the previous one went back to the start and
-/// begins a new cycle. When the pointer reaches the pool end, a new cycle
+/// The first cycle's order puts weak imports from up to the rule's creation
+/// and never revised outside this rule first, then the rest of the pool;
+/// later cycles use mushaf order. A day's revisions count as one step
+/// ending at the furthest of them; a day that does not end after the
+/// previous one went back to the start and begins a new cycle. When the pointer reaches the pool end, a new cycle
 /// begins on the planning date.
 CycleState replayCycle(Rule rule, RangeSet pool, MaterialState state) {
   final front = _weakFront(rule, state).intersect(pool);
@@ -120,11 +120,17 @@ CycleState replayCycle(Rule rule, RangeSet pool, MaterialState state) {
   return pointer < order.length ? result : result.next(state.date, pool, state);
 }
 
-/// Weak imports not revised since, except by [rule] itself (its own
-/// revisions must not reorder the cycle it is walking).
+/// Weak imports dated up to the rule's creation and not revised since,
+/// except by [rule] itself.
+///
+/// Only events up to the creation day count, so nothing recorded during the
+/// first cycle (the rule's own revisions, a later weak mark, other
+/// revisions) reorders the cycle the rule is walking. A later weak mark
+/// shows as due on the map until revised instead.
 RangeSet _weakFront(Rule rule, MaterialState state) {
   var front = RangeSet.empty;
   for (final e in state.sorted) {
+    if (e.date > rule.createdAt) break;
     if (e is! RangeEvent) continue;
     final range = RangeSet.single(e.range);
     front = switch (e) {

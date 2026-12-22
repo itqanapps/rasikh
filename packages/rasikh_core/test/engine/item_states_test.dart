@@ -152,6 +152,16 @@ void main() {
     expect(stateAt(log, start.addDays(1), 1), ItemState.established);
   });
 
+  test('a weak mark makes established material due until revised', () {
+    final log = Log()..imported(start, surah(1));
+    expect(stateAt(log, start.addDays(1), 1), ItemState.established);
+    log.imported(start.addDays(2), surah(1), strength: Strength.weak);
+    expect(stateAt(log, start.addDays(1), 1), ItemState.established);
+    expect(stateAt(log, start.addDays(2), 1), ItemState.due);
+    log.revised(start.addDays(3), surah(1), source: RevisionSource.map);
+    expect(stateAt(log, start.addDays(3), 1), ItemState.established);
+  });
+
   group('unit aggregation', () {
     test('notStarted, partial, and the most urgent member', () {
       final log = Log()
