@@ -289,6 +289,10 @@ void main() {
     final week = (today['week']! as List).cast<Map<String, Object?>>();
     expect(week.last['day'], '19');
     expect(week.last['weekday'], 'Sat');
+    // The footer label starts its line; the heading reads it mid-sentence.
+    final next = today['next']! as Map<String, Object?>;
+    expect(next['day'], 'Tomorrow');
+    expect(next['heading'], 'Next: tomorrow');
 
     settings = settings.copyWith(SettingKeys.digits, DigitStyle.arabicIndic);
     final arabicDigits = days(snapshot(settings: settings)).first;

@@ -150,13 +150,13 @@ class _Builder {
   Map<String, Object?>? _nextUp(LocalDate date) {
     for (final day in view.projection) {
       if (day.date <= date || day.tasks.isEmpty) continue;
-      final dayLabel = day.date == date.addDays(1)
-          ? l10n.restTomorrow
-          : dates.short(day.date);
+      final tomorrow = day.date == date.addDays(1);
+      final dayLabel = tomorrow ? l10n.restTomorrow : dates.short(day.date);
       final task = _task(day.tasks.first, done: false);
       return {
         'date': day.date.toIso(),
-        'day': dayLabel,
+        // Starts the footer line, so capitalized.
+        'day': tomorrow ? l10n.widgetTomorrow : dayLabel,
         ...task.toJson(),
         'heading': l10n.restNextUp(dayLabel),
       };

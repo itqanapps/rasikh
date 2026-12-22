@@ -2094,6 +2094,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetStale => 'Open the app to see today\'s portion.';
 
   @override
+  String get widgetTomorrow => 'Tomorrow';
+
+  @override
   String get settingsWidgetColors => 'Widget colors from wallpaper';
 
   @override

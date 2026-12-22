@@ -3407,6 +3407,12 @@ abstract class AppLocalizations {
   /// **'افتح التطبيق لعرض ورد اليوم.'**
   String get widgetStale;
 
+  /// Large home-screen widget footer: label of the next day's task when it is tomorrow. Starts the line (capitalized in English).
+  ///
+  /// In ar, this message translates to:
+  /// **'غدًا'**
+  String get widgetTomorrow;
+
   /// Settings switch: the home-screen widget uses the wallpaper colors (Material You) instead of the app's teal.
   ///
   /// In ar, this message translates to:

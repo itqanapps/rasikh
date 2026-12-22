@@ -552,6 +552,7 @@
   "widgetCount": "{done} of {total}",
   "widgetMoreTasks": "+{count} more",
   "widgetStale": "Open the app to see today's portion.",
+  "widgetTomorrow": "Tomorrow",
   "settingsWidgetColors": "Widget colors from wallpaper",
   "settingsWidgetColorsHint": "The home-screen widget takes its colors from the phone's wallpaper."
 }

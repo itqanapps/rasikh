@@ -2827,6 +2827,10 @@
   "@widgetStale": {
     "description": "Home-screen widget when its saved data is too old to show."
   },
+  "widgetTomorrow": "غدًا",
+  "@widgetTomorrow": {
+    "description": "Large home-screen widget footer: label of the next day's task when it is tomorrow. Starts the line (capitalized in English)."
+  },
   "settingsWidgetColors": "ألوان الأداة من الخلفية",
   "@settingsWidgetColors": {
     "description": "Settings switch: the home-screen widget uses the wallpaper colors (Material You) instead of the app's teal."

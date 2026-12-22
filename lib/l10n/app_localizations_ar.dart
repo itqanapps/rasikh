@@ -2119,6 +2119,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get widgetStale => 'افتح التطبيق لعرض ورد اليوم.';
 
   @override
+  String get widgetTomorrow => 'غدًا';
+
+  @override
   String get settingsWidgetColors => 'ألوان الأداة من الخلفية';
 
   @override
