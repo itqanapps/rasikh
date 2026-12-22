@@ -4,7 +4,7 @@ import 'package:rasikh_core/rasikh_core.dart';
 
 import '../../services/diagnostics/log_error.dart';
 
-/// Where a tap on the home-screen widget asks the app to go.
+/// Where a tap on a home-screen widget asks the app to go.
 sealed class WidgetLaunch {
   const WidgetLaunch();
 
@@ -13,6 +13,10 @@ sealed class WidgetLaunch {
     switch (map?['route']) {
       case 'setup':
         return const SetupLaunch();
+      case 'progress':
+        return const ProgressLaunch();
+      case 'mark-memorized':
+        return const MarkMemorizedLaunch();
       case 'today':
         final date = map?['date'];
         return TodayLaunch(date is String ? _parseDate(date) : null);
@@ -51,6 +55,28 @@ final class SetupLaunch extends WidgetLaunch {
 
   @override
   int get hashCode => 0;
+}
+
+/// Open the Progress tab (the map).
+final class ProgressLaunch extends WidgetLaunch {
+  const ProgressLaunch();
+
+  @override
+  bool operator ==(Object other) => other is ProgressLaunch;
+
+  @override
+  int get hashCode => 1;
+}
+
+/// Open the page that marks material as memorized, over the Progress tab.
+final class MarkMemorizedLaunch extends WidgetLaunch {
+  const MarkMemorizedLaunch();
+
+  @override
+  bool operator ==(Object other) => other is MarkMemorizedLaunch;
+
+  @override
+  int get hashCode => 2;
 }
 
 /// The app's side of the home-screen widget.

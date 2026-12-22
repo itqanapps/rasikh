@@ -5,6 +5,9 @@ import 'package:rasikh/data/events_repository.dart';
 import 'package:rasikh/data/settings.dart';
 import 'package:rasikh/data/settings_repository.dart';
 import 'package:rasikh/features/onboarding/onboarding_screen.dart';
+import 'package:rasikh/features/progress/mark_memorized_screen.dart';
+import 'package:rasikh/features/progress/progress_screen.dart';
+import 'package:rasikh/features/today/today_screen.dart';
 import 'package:rasikh/features/today/today_controller.dart';
 import 'package:rasikh/features/widgets/widget_bridge.dart';
 import 'package:rasikh/shared/format/digits.dart';
@@ -83,6 +86,58 @@ void main() {
     );
     expect(today(widget)['state'], 'noPlan');
     expect(find.byType(OnboardingScreen), findsOneWidget);
+  });
+
+  testWidgets('the snapshot carries the Progress widget numbers', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    final widget = FakeHomeWidget();
+    await pumpApp(
+      tester,
+      db,
+      overrides: [homeWidgetProvider.overrideWithValue(widget)],
+    );
+    final progress = last(widget)['progress']! as Map<String, Object?>;
+    expect(progress['empty'], isFalse);
+    expect(progress['title'], 'التقدّم');
+  });
+
+  testWidgets('a tap on the Progress widget opens the map', (tester) async {
+    final db = memoryDatabase();
+    await seedStarter(db);
+    final widget = FakeHomeWidget()..launch = const ProgressLaunch();
+    await pumpApp(
+      tester,
+      db,
+      overrides: [homeWidgetProvider.overrideWithValue(widget)],
+    );
+    expect(find.byType(ProgressScreen), findsOneWidget);
+    expect(find.byType(TodayScreen), findsNothing);
+  });
+
+  testWidgets('the empty Progress widget opens the mark-memorized page', (
+    tester,
+  ) async {
+    final db = memoryDatabase();
+    await SettingsRepository(db).set(SettingKeys.onboardingDone, true);
+    final widget = FakeHomeWidget()..launch = const MarkMemorizedLaunch();
+    await pumpApp(
+      tester,
+      db,
+      overrides: [homeWidgetProvider.overrideWithValue(widget)],
+    );
+    expect(
+      (last(widget)['progress']! as Map<String, Object?>)['empty'],
+      isTrue,
+    );
+    expect(find.byType(MarkMemorizedScreen), findsOneWidget);
+    // Back leads to the map.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(MarkMemorizedScreen), findsNothing);
+    expect(find.byType(ProgressScreen), findsOneWidget);
   });
 
   testWidgets('widget colors are set on the widget, not in More', (
