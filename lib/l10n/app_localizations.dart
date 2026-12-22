@@ -3478,6 +3478,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ورد اليوم'**
   String get widgetTodayShort;
+
+  /// Progress home-screen widget: title.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدّم'**
+  String get widgetProgressTitle;
+
+  /// Progress widget header: memorized pages out of the mushaf's, e.g. «٢٥٤ من ٦٠٤ صفحات». Both are formatted; total already has its unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'{memorized} من {total}'**
+  String widgetProgressPages(String memorized, String total);
+
+  /// Progress widget, bar style: after the big percentage, e.g. «٤٢٪ من المصحف محفوظ».
+  ///
+  /// In ar, this message translates to:
+  /// **'من المصحف محفوظ'**
+  String get widgetProgressShareMemorized;
+
+  /// Progress widget: screen reader description of the chart. states is the list of states with their pages, joined by widgetListSeparator.
+  ///
+  /// In ar, this message translates to:
+  /// **'حال المحفوظ: {states}'**
+  String widgetProgressChart(String states);
+
+  /// Separator between items of a spoken list (Arabic comma and a space).
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get widgetListSeparator;
+
+  /// Progress widget: screen reader description of the empty chart, when nothing is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا محفوظ بعد'**
+  String get widgetProgressNothing;
+
+  /// Progress widget, wide, when nothing is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحدّد ما تحفظه بعد. حدّده مرة واحدة ليظهر تقدّمك هنا.'**
+  String get widgetProgressEmpty;
+
+  /// Progress widget, two cells wide, when nothing is memorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليظهر تقدّمك هنا، حدّد ما تحفظه من المصحف.'**
+  String get widgetProgressEmptyShort;
+
+  /// Progress widget button when nothing is memorized; opens the mark-memorized page.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد ما تحفظه'**
+  String get widgetProgressAction;
 }
 
 class _AppLocalizationsDelegate

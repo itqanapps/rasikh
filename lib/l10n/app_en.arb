@@ -563,5 +563,14 @@
   "widgetMoreTasks": "+{count} more",
   "widgetStale": "Open the app to see today's portion.",
   "widgetTomorrow": "Tomorrow",
-  "widgetTodayShort": "Today"
+  "widgetTodayShort": "Today",
+  "widgetProgressTitle": "Progress",
+  "widgetProgressPages": "{memorized} of {total}",
+  "widgetProgressShareMemorized": "of the mushaf memorized",
+  "widgetProgressChart": "State of your memorization: {states}",
+  "widgetListSeparator": ", ",
+  "widgetProgressNothing": "Nothing memorized yet",
+  "widgetProgressEmpty": "You haven't marked what you've memorized yet. Mark it once and your progress shows here.",
+  "widgetProgressEmptyShort": "Mark what you've memorized to see your progress here.",
+  "widgetProgressAction": "Mark memorized"
 }

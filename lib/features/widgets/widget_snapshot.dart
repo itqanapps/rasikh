@@ -6,7 +6,9 @@ import '../../shared/format/dates.dart';
 import '../../shared/format/digits.dart';
 import '../../shared/format/plan_text.dart';
 import '../../shared/format/ranges.dart';
+import '../progress/progress_view.dart';
 import '../today/today_view.dart';
+import 'widget_progress.dart';
 
 /// Version of the snapshot format read by the native widget.
 const widgetSnapshotVersion = 1;
@@ -36,10 +38,12 @@ enum WidgetDayState {
 /// Builds the home-screen widget snapshot: a JSON-ready map with one entry
 /// per day from [view]'s today on, every text already localized and
 /// formatted (digits, calendar), so the native side only lays it out.
+/// With [progress], it also carries the Progress widget's state split.
 Map<String, Object?> buildWidgetSnapshot({
   required TodayView view,
   required AppSettings settings,
   required AppLocalizations l10n,
+  ProgressView? progress,
   int days = widgetSnapshotDays,
 }) {
   final b = _Builder(view, settings, l10n);
@@ -50,6 +54,12 @@ Map<String, Object?> buildWidgetSnapshot({
     'appName': l10n.appTitle,
     'stale': l10n.widgetStale,
     'days': [for (var i = 0; i < days; i++) b.day(view.today.addDays(i))],
+    if (progress != null)
+      'progress': buildWidgetProgress(
+        view: progress,
+        settings: settings,
+        l10n: l10n,
+      ),
   };
 }
 

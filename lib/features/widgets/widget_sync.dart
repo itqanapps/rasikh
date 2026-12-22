@@ -8,18 +8,21 @@ import 'package:material_ui/material_ui.dart' show Locale;
 import '../../app/lifecycle.dart';
 import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../progress/progress_view.dart';
 import '../today/today_controller.dart';
 import 'widget_bridge.dart';
 import 'widget_snapshot.dart';
 
-/// Keeps the home-screen widget snapshot in step with the plan, the event
-/// log and the settings it shows. Watched by the app root, so it also runs
-/// on start, on resume and when the date changes (today moves on).
+/// Keeps the home-screen widget snapshot (Today and Progress widgets) in
+/// step with the plan, the event log and the settings it shows. Watched by
+/// the app root, so it also runs on start, on resume and when the date
+/// changes (today moves on).
 final widgetSyncProvider = Provider<void>((ref) {
   ref.watch(appResumeProvider);
   final view = ref.watch(todayViewProvider).value;
+  final progress = ref.watch(progressViewProvider).value;
   final settings = ref.watch(settingsProvider);
-  if (view == null) return;
+  if (view == null || progress == null) return;
   final writer = ref.read(_writerProvider);
   final language = settings.language;
   unawaited(
@@ -28,6 +31,7 @@ final widgetSyncProvider = Provider<void>((ref) {
         view: view,
         settings: settings,
         l10n: lookupAppLocalizations(Locale(language.name)),
+        progress: progress,
       );
       return jsonEncode(snapshot);
     }),

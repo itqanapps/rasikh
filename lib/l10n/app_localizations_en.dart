@@ -2130,4 +2130,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetTodayShort => 'Today';
+
+  @override
+  String get widgetProgressTitle => 'Progress';
+
+  @override
+  String widgetProgressPages(String memorized, String total) {
+    return '$memorized of $total';
+  }
+
+  @override
+  String get widgetProgressShareMemorized => 'of the mushaf memorized';
+
+  @override
+  String widgetProgressChart(String states) {
+    return 'State of your memorization: $states';
+  }
+
+  @override
+  String get widgetListSeparator => ', ';
+
+  @override
+  String get widgetProgressNothing => 'Nothing memorized yet';
+
+  @override
+  String get widgetProgressEmpty =>
+      'You haven\'t marked what you\'ve memorized yet. Mark it once and your progress shows here.';
+
+  @override
+  String get widgetProgressEmptyShort =>
+      'Mark what you\'ve memorized to see your progress here.';
+
+  @override
+  String get widgetProgressAction => 'Mark memorized';
 }

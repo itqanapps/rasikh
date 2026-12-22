@@ -2154,4 +2154,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetTodayShort => 'ورد اليوم';
+
+  @override
+  String get widgetProgressTitle => 'التقدّم';
+
+  @override
+  String widgetProgressPages(String memorized, String total) {
+    return '$memorized من $total';
+  }
+
+  @override
+  String get widgetProgressShareMemorized => 'من المصحف محفوظ';
+
+  @override
+  String widgetProgressChart(String states) {
+    return 'حال المحفوظ: $states';
+  }
+
+  @override
+  String get widgetListSeparator => '، ';
+
+  @override
+  String get widgetProgressNothing => 'لا محفوظ بعد';
+
+  @override
+  String get widgetProgressEmpty =>
+      'لم تحدّد ما تحفظه بعد. حدّده مرة واحدة ليظهر تقدّمك هنا.';
+
+  @override
+  String get widgetProgressEmptyShort =>
+      'ليظهر تقدّمك هنا، حدّد ما تحفظه من المصحف.';
+
+  @override
+  String get widgetProgressAction => 'حدّد ما تحفظه';
 }

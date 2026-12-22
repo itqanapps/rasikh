@@ -2874,5 +2874,54 @@
   "widgetTodayShort": "ورد اليوم",
   "@widgetTodayShort": {
     "description": "Home-screen widget title when the widget is only two cells wide, where the full title (todayWird) does not fit in English."
+  },
+  "widgetProgressTitle": "التقدّم",
+  "@widgetProgressTitle": {
+    "description": "Progress home-screen widget: title."
+  },
+  "widgetProgressPages": "{memorized} من {total}",
+  "@widgetProgressPages": {
+    "description": "Progress widget header: memorized pages out of the mushaf's, e.g. «٢٥٤ من ٦٠٤ صفحات». Both are formatted; total already has its unit.",
+    "placeholders": {
+      "memorized": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetProgressShareMemorized": "من المصحف محفوظ",
+  "@widgetProgressShareMemorized": {
+    "description": "Progress widget, bar style: after the big percentage, e.g. «٤٢٪ من المصحف محفوظ»."
+  },
+  "widgetProgressChart": "حال المحفوظ: {states}",
+  "@widgetProgressChart": {
+    "description": "Progress widget: screen reader description of the chart. states is the list of states with their pages, joined by widgetListSeparator.",
+    "placeholders": {
+      "states": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetListSeparator": "، ",
+  "@widgetListSeparator": {
+    "description": "Separator between items of a spoken list (Arabic comma and a space)."
+  },
+  "widgetProgressNothing": "لا محفوظ بعد",
+  "@widgetProgressNothing": {
+    "description": "Progress widget: screen reader description of the empty chart, when nothing is memorized."
+  },
+  "widgetProgressEmpty": "لم تحدّد ما تحفظه بعد. حدّده مرة واحدة ليظهر تقدّمك هنا.",
+  "@widgetProgressEmpty": {
+    "description": "Progress widget, wide, when nothing is memorized."
+  },
+  "widgetProgressEmptyShort": "ليظهر تقدّمك هنا، حدّد ما تحفظه من المصحف.",
+  "@widgetProgressEmptyShort": {
+    "description": "Progress widget, two cells wide, when nothing is memorized."
+  },
+  "widgetProgressAction": "حدّد ما تحفظه",
+  "@widgetProgressAction": {
+    "description": "Progress widget button when nothing is memorized; opens the mark-memorized page."
   }
 }
