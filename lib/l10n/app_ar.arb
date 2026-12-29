@@ -2161,7 +2161,7 @@
   "@importJsonHint": {
     "description": "Settings row subtitle."
   },
-  "dataNote": "كل بياناتك على هذا الجهاز فقط. لا حساب، ولا خوادم.",
+  "dataNote": "بياناتك على هذا الجهاز، وفي النسخ الاحتياطي لهاتفك إن كنت فعّلته. لا حساب، ولا خوادم.",
   "@dataNote": {
     "description": "Note under data rows."
   },

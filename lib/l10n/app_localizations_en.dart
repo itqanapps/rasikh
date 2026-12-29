@@ -1581,7 +1581,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataNote =>
-      'All your data stays on this device. No account, no servers.';
+      'Your data stays on this device, and in your phone\'s own backup if you turned it on. No account, no servers.';
 
   @override
   String get exportDone => 'File saved.';

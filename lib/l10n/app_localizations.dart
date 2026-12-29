@@ -2576,7 +2576,7 @@ abstract class AppLocalizations {
   /// Note under data rows.
   ///
   /// In ar, this message translates to:
-  /// **'كل بياناتك على هذا الجهاز فقط. لا حساب، ولا خوادم.'**
+  /// **'بياناتك على هذا الجهاز، وفي النسخ الاحتياطي لهاتفك إن كنت فعّلته. لا حساب، ولا خوادم.'**
   String get dataNote;
 
   /// Snack bar after export.

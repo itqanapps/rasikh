@@ -413,7 +413,7 @@
   "exportJson": "Export to a JSON file",
   "importJson": "Import from a JSON file",
   "importJsonHint": "Replaces all your current data",
-  "dataNote": "All your data stays on this device. No account, no servers.",
+  "dataNote": "Your data stays on this device, and in your phone's own backup if you turned it on. No account, no servers.",
   "exportDone": "File saved.",
   "exportFailed": "Could not save the file.",
   "importReadFailed": "Could not read the file.",

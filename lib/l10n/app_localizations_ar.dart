@@ -1601,7 +1601,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importJsonHint => 'يستبدل كل بياناتك الحالية';
 
   @override
-  String get dataNote => 'كل بياناتك على هذا الجهاز فقط. لا حساب، ولا خوادم.';
+  String get dataNote =>
+      'بياناتك على هذا الجهاز، وفي النسخ الاحتياطي لهاتفك إن كنت فعّلته. لا حساب، ولا خوادم.';
 
   @override
   String get exportDone => 'حُفظ الملف.';
