@@ -13,6 +13,13 @@
 /CLAUDE.md
 .claude/
 
+# Signing keys and local secrets, anywhere in the tree
+*.jks
+*.keystore
+*.p12
+key.properties
+.env*
+
 # Miscellaneous
 *.class
 *.log

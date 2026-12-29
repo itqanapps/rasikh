@@ -16,7 +16,7 @@ void attachErrorLog(ErrorLog? log) => _log = log;
 /// Only technical details belong here: callers pass the error itself, never
 /// plan or log content.
 void logError(String source, Object error, [StackTrace? stack]) {
-  debugPrint('[$source] $error');
+  if (kDebugMode) debugPrint('[$source] $error');
   unawaited(_log?.record(error, stack, source: source));
 }
 
