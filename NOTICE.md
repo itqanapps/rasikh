@@ -1,6 +1,15 @@
 # Third-party notices
 
-Rasikh is licensed under GPL-3.0-or-later (see `LICENSE`).
+Rasikh / راسخ
+Copyright (C) 2026 Itqan Apps and Rasikh contributors
+
+Rasikh is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version (SPDX-License-Identifier: GPL-3.0-or-later).
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License in `LICENSE` for more details.
+
 It includes or is derived from the following third-party works, each under its own license.
 
 ## Fonts (SIL Open Font License 1.1)
