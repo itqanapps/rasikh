@@ -1,7 +1,7 @@
 # Third-party notices
 
 Rasikh / راسخ
-Copyright (C) 2026 Itqan Apps and Rasikh contributors
+Copyright (C) 2026 Itqan Applications and Rasikh contributors
 
 Rasikh is free software: you can redistribute it and/or modify it under the terms of the GNU
 General Public License as published by the Free Software Foundation, either version 3 of the
