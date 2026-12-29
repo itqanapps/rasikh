@@ -11,6 +11,24 @@ A Quran memorization and revision tracker; plan new memorization, follow revisio
 
 Arabic-first (RTL), English supported, local-first (no account, works offline), free and open source.
 
+## Features
+
+- **A daily plan:** new memorization plus revision rules (near revision, far revision, khatm
+  cycles), built from ready presets or your own rules. Works for a full hafiz too.
+- **Today:** what to memorize and revise today. Mark it done, adjust the amount, skip, or make
+  the day a rest day.
+- **Memorization map:** the whole mushaf by surah, juz or hizb, showing what is rasikh,
+  what needs revision and what is not started.
+- **Progress and stats:** how much is memorized, how revision is going, and an
+  estimated completion date.
+- **History:** full entries log and every entry is editable.
+- **Daily reminders** at the time you choose.
+- **Home-screen widgets:** today's portion, and overall progress as a ring or a bar.
+- **Arabic and English**, with Arabic-Indic or Western digits, Hijri and/or Gregorian dates,
+  and light or dark theme.
+- **Export and import** all data as a JSON file.
+
+## Privacy
 
 Offline first; everything works without internet. No account, no ads, no tracking. All data
 stays on the device (and in the phone's own backup, if the user has turned it on) and can be
