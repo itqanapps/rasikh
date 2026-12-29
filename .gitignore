@@ -8,8 +8,8 @@
 *.swp
 .history
 
-# Private planning notes and assistant config (not published)
-/docs/
+# Private planning notes
+/planning/
 /CLAUDE.md
 .claude/
 

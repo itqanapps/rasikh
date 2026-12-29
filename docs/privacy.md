@@ -2,7 +2,7 @@
 
 Rasikh / راسخ, by Itqan Applications. Effective 2026-12-29.
 
-[العربية](#سياسة-الخصوصية)
+[العربية](#ar)
 
 Rasikh has no account, no ads, no analytics and no tracking. It does not use the advertising ID. Your plans, history and settings stay on your phone. The app goes online only to deliver a problem report you wrote and sent.
 
@@ -61,11 +61,13 @@ Email itqan.applications@gmail.com, or use the report form in the app.
 
 ---
 
-<div dir="rtl">
+<a id="ar"></a>
+
+<div dir="rtl" markdown="1">
 
 # سياسة الخصوصية
 
-راسخ، من Itqan Apps. تسري من 2026-12-29.
+راسخ، من Itqan Applications. تسري من 2026-12-29.
 
 راسخ بلا حساب ولا إعلانات ولا إحصاءات استخدام ولا تتبّع، ولا يستخدم المعرّف الإعلاني. خطتك وسجلّك وإعداداتك تبقى على هاتفك. لا يتصل التطبيق بالإنترنت إلا ليوصل رسالة إبلاغ كتبتها وأرسلتها بنفسك.
 

@@ -36,6 +36,8 @@ exported to a JSON file. The app connects only to send a problem
 report the user wrote and chose to send (in-app form, delivered to a
 [GlitchTip](https://glitchtip.com) project; the optional error log is shown before sending).
 
+Full details: [privacy policy](docs/privacy.md).
+
 ## Development
 
 Building, testing and project layout: see [DEVELOPMENT.md](DEVELOPMENT.md).
