@@ -56,12 +56,16 @@ android {
     //   store's own client handles updates. Only free dependencies.
     // - firebase: beta builds shared with testers through Firebase App
     //   Distribution, which also tells the app about new versions.
+    // - play: Google Play builds. Like fdroid: Play handles updates.
     flavorDimensions += "distribution"
     productFlavors {
         create("fdroid") {
             dimension = "distribution"
         }
         create("firebase") {
+            dimension = "distribution"
+        }
+        create("play") {
             dimension = "distribution"
         }
     }
