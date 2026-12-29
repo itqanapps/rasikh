@@ -1718,7 +1718,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutPackages => 'Package licenses';
 
   @override
-  String get aboutLegalese => 'GPL-3.0-or-later';
+  String get aboutLegalese => '© 2026 Itqan Applications\nGPL-3.0-or-later';
+
+  @override
+  String get aboutDeveloper => 'By Itqan Applications';
 
   @override
   String get aboutPrivacy =>

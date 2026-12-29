@@ -2792,8 +2792,14 @@ abstract class AppLocalizations {
   /// License page legalese.
   ///
   /// In ar, this message translates to:
-  /// **'رخصة GPL-3.0 أو أحدث'**
+  /// **'© 2026 Itqan Applications\nرخصة GPL-3.0 أو أحدث'**
   String get aboutLegalese;
+
+  /// Developer line under the version on the About screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'من Itqan Applications'**
+  String get aboutDeveloper;
 
   /// About note.
   ///

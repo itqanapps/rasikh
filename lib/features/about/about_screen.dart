@@ -84,6 +84,11 @@ class AboutScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: c.muted),
           ),
+          Text(
+            l10n.aboutDeveloper,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: c.muted),
+          ),
           const SizedBox(height: AppSpacing.md),
           Text(
             l10n.welcomeTagline,

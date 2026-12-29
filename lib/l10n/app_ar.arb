@@ -2337,9 +2337,13 @@
   "@aboutPackages": {
     "description": "Opens the license page."
   },
-  "aboutLegalese": "رخصة GPL-3.0 أو أحدث",
+  "aboutLegalese": "© 2026 Itqan Applications\nرخصة GPL-3.0 أو أحدث",
   "@aboutLegalese": {
     "description": "License page legalese."
+  },
+  "aboutDeveloper": "من Itqan Applications",
+  "@aboutDeveloper": {
+    "description": "Developer line under the version on the About screen."
   },
   "aboutPrivacy": "يعمل راسخ دون إنترنت، بلا حساب ولا تتبّع. لا يُرسل شيئًا إلا رسائل الإبلاغ التي ترسلها بنفسك.",
   "@aboutPrivacy": {

@@ -449,7 +449,11 @@
   "aboutCreditSqlite": "SQLite",
   "aboutCreditSqliteHint": "The database engine, in the public domain.",
   "aboutPackages": "Package licenses",
-  "aboutLegalese": "GPL-3.0-or-later",
+  "aboutLegalese": "© 2026 Itqan Applications\nGPL-3.0-or-later",
+  "aboutDeveloper": "By Itqan Applications",
+  "@aboutDeveloper": {
+    "description": "Developer line under the version on the About screen."
+  },
   "aboutPrivacy": "Rasikh works without internet, with no account and no tracking. Nothing is sent except the problem reports you choose to send.",
   "reminderTitle": "Today's plan",
   "reminderNew": "Memorize: {range}",
